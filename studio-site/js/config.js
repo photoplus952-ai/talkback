@@ -36,9 +36,9 @@ export const WELCOME = {
     shades: P(1082, 313, 200, 930, 0.95), tag: P(199, 795, 90, 1480, 0.85),
   } } },
   crop: { desktop: FULL, mobile: [120, 240, 1790, 640] },
-  badge: { x: 185, y: 271, size: 60, num: { x: 263, y: 283, size: 35 } },
+  badge: { x: 156, y: 271, size: 60, num: { x: 234, y: 283, size: 35 } },
   copy: {
-    lines: ['שלום ואיזה כיף שבאתם!', 'קתצ בלה בלה בלה כמיטב המסורת', 'ועוד רגע אתם בפרוטםוליו'],
+    lines: ['שלום ואיזה כיף שבאתם!', 'קצת בלה בלה בלה כמיטב המסורת', 'ועוד רגע אתם בפורטפוליו'],
     left: 395, top: 286, size: 20, lh: 25, weight: 500, color: COLORS.bright,
   },
   title: [
@@ -48,7 +48,7 @@ export const WELCOME = {
   // the smile under the glasses (drawn as a line, so it can be "signed")
   // the smile: a crescent like the rotated ')' in Figma (filled shape)
   smile: { x: 1411, y: 640, w: 245, h: 174 },
-  tagline: { text: 'IT ALL STARTS HERE', x: 199, y: 795, size: 35, w: 1062, line: { x: 187, y: 838, w: 487, h: 4 } },
+  tagline: { text: 'IT ALL STARTS HERE', under: 2, x: 150, y: 795, size: 35, w: 940, line: { y: 838, h: 4 } },
   // the glasses at rest (centre, width) — see objects/glasses.js
   glasses: { x: 1494, y: 491, w: 824 },
 };
@@ -60,16 +60,16 @@ export const PROCESS = {
     text: P(143, 333, 70, 180, 1.25), desk: P(931, 197, 42, 880, 1.15),
   } } },
   crop: { desktop: FULL, mobile: [120, 300, 1720, 720] },
-  badge: { x: 146, y: 333, size: 41, num: { x: 199, y: 343, size: 24 } },
+  badge: { x: 147, y: 333, size: 41, num: { x: 200, y: 343, size: 24 } },
   copy: {
-    lines: ['לפני שמתחילים, לתהליך נכון יש משקל חשוב.', 'להבין מה צריך ומה נכון לנו עסקית, ואיך אנחנו עובדים חכם.', 'חושבים את זה,  בונים את זה, ומעצבים מוצר יפה. נכון.'],
+    lines: ['לפני שמתחילים, לתהליך נכון יש משקל חשוב.', 'להבין מה צריך ומה נכון לנו עסקית, ואיך אנחנו עובדים חכם.', 'חושבים את זה, בונים את זה, ומעצבים מוצר יפה. נכון.'],
     left: 146, top: 432, size: 20, lh: 24, weight: 500, color: COLORS.bright,
   },
   title: [
     { text: 'TO THE', x: 143, y: 511, size: 150, ls: -16 },
     { text: 'PROCESS', x: 146, y: 648, size: 149, ls: -7.4 },
   ],
-  tagline: { text: 'FROM STRATEGY TO EXECUTION', x: 159, y: 790, size: 24, w: 734, line: { x: 160, y: 826, w: 369, h: 3 } },
+  tagline: { text: 'FROM STRATEGY TO EXECUTION', x: 145, y: 790, size: 24, w: 734, line: { y: 826, h: 3 } },
   // desk photo layers: frame px = deskX + refX * deskScale (layers are in the old frame's px)
   desk: { x: 931, y: 197, scale: 0.919, refY0: 826 },
   swatchPivot: { x: 186, y: 1318 },
@@ -84,6 +84,7 @@ export const RESULT = {
     type: P(138, 284, 70, 200, 1.3), devices: P(835, 290, 78, 850, 1.3), copy: P(1533, 553, 624, 1690, 1.6),
   } } },
   crop: { desktop: FULL, mobile: [110, 270, 1700, 700] },
+  badge: { x: 140, y: 206, size: 41, num: { x: 193, y: 214, size: 24 } },
   title: [
     { text: 'And the', x: 138, y: 284, size: 116, ls: -5.8, role: 'small' },
     { text: 'RESULT', x: 138, y: 388, size: 162, ls: -12, role: 'main' },
@@ -91,7 +92,7 @@ export const RESULT = {
     { text: 'THE RESULT', x: 138, y: 618, size: 109, ls: -5.4, role: 'echo', color: COLORS.echo2 },
   ],
   copy: {
-    lines: ['וכאן נכנס עיצוב טוב', 'כשזה קורה, התוצאה מדברת', 'לבד. אנחנו כאן כדי לתת לה', 'את השפה שלה'],
+    lines: ['וכאן נכנס עיצוב טוב', 'כשזה קורה, התוצאה מדברת', 'לבד. אנחנו כאן כדי לתת לה', 'את השפה שלה.'],
     right: 1774, top: 553, size: 20, lh: 25, weight: 500, color: COLORS.bright,
   },
   // device photo layers: frame px = x + refX * scale
@@ -107,12 +108,12 @@ export const WORKS = {
     head: P(134, 90, 70, 110, 1.35), copy: P(1100, 150, 120, 590, 1.25),
   } } },
   crop: { desktop: FULL, mobile: [60, 100, 1800, 950] },
-  badge: { x: 146, y: 90, size: 41, num: { x: 199, y: 98, size: 24 } },
+  badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
   title: [
     { text: 'ready', x: 138, y: 130, size: 116, ls: -5.8 },
     { text: 'TO SEE?', x: 134, y: 232, size: 162, ls: -8 },
   ],
-  tagline: { text: 'SELECTED WORKS', x: 1100, y: 150, size: 24, ls: 15.9, line: { x: 1101, y: 188, w: 260, h: 3 } },
+  tagline: { text: 'SELECTED WORKS', x: 1100, y: 150, size: 24, ls: 15.9, line: { y: 188, h: 3 } },
   copy: {
     lines: ['כמה מהעבודות שאנחנו גאים בהן.', 'לחצו על עבודה כדי לראות אותה בגדול.'],
     right: 1760, top: 220, size: 22, lh: 30, weight: 500, color: COLORS.bright,
@@ -137,35 +138,44 @@ export const WORKS = {
 
 /* ---------------------------------------------------------------- 05 */
 export const CONTACT = {
-  id: 'contact', index: '05', label: 'LET’S TALK', bg: '#ECEDFA',
+  id: 'contact', index: '05', label: 'SO LET’S TALK', bg: '#F1F1F7',
   layouts: { mobile: { crop: PORTRAIT, groups: {
-    head: P(134, 180, 70, 120, 1.15), photo: P(1250, 40, 680, 140, 1), glasses: P(755, 400, 690, 640, 0.9),
-    info: P(1080, 520, 81, 1000, 1.35),
+    head: P(132, 150, 60, 120, 0.86), info: P(138, 790, 70, 640, 1.25), form: P(1300, 220, 120, 950, 1.75),
   } } },
-  crop: { desktop: FULL, mobile: [110, 40, 1700, 1000] },
-  badge: { x: 146, y: 180, size: 41, num: { x: 199, y: 188, size: 24 } },
+  crop: { desktop: FULL },
+  badge: { x: 139, y: 150, size: 41, num: { x: 192, y: 158, size: 24 } },
+  // the same build as 01: a huge two-line title with the blue object on it
   title: [
-    { text: 'so let’s', x: 138, y: 290, size: 116, ls: -5.8, role: 'small' },
-    { text: 'TALK', x: 134, y: 393, size: 162, ls: -8, role: 'main' },
-    { text: 'TALK', x: 136, y: 538, size: 109, ls: -5.4, role: 'echo', color: COLORS.echo1 },
-    { text: 'TALK', x: 136, y: 629, size: 109, ls: -5.4, role: 'echo', color: COLORS.echo2 },
+    { text: 'so let’s', x: 140, y: 196, size: 180, ls: -9 },
+    { text: 'TALK', x: 132, y: 372, size: 300, ls: -15 },
   ],
-  tagline: { text: 'LET’S MAKE IT HAPPEN', x: 160, y: 810, size: 24, ls: 15.9, line: { x: 161, y: 848, w: 300, h: 3 } },
-  // newspaper photo; the headline on the paper is live text
-  photo: { src: 'assets/scene/contact.jpg', x: 1250, y: 40, w: 340, h: 426, paper: { x: 110, y: 96, w: 122 } },
+  // the handset rests on the title, the smile hangs under it like on 01
+  phone: { src: 'assets/scene/phone.png', x: 770, y: 86, w: 500 },
+  smile: { x: 1000, y: 402, w: 230 },
+  tagline: { text: 'LET’S MAKE IT HAPPEN', x: 138, y: 790, size: 26, w: 700, line: { y: 830, h: 4 } },
   copy: {
     lines: ['יש לכם רעיון? בואו נדבר.', 'נשמח לשמוע על הפרויקט הבא שלכם.'],
-    right: 1760, top: 520, size: 22, lh: 30, weight: 500, color: COLORS.bright,
+    left: 139, top: 870, size: 24, lh: 34, weight: 500, color: COLORS.bright,
   },
   // placeholders until the real details are provided
-  rows: [
-    { key: 'EMAIL', value: '[אימייל]', y: 610 },
-    { key: 'PHONE', value: '[טלפון]', y: 700 },
-    { key: 'INSTAGRAM', value: '[אינסטגרם]', y: 790 },
+  details: [
+    { key: 'EMAIL', value: '[אימייל]' },
+    { key: 'PHONE', value: '[טלפון]' },
+    { key: 'INSTAGRAM', value: '[אינסטגרם]' },
   ],
-  rowsBox: { x: 1080, w: 680 },
-  button: { text: 'שלחו הודעה', href: '#', x: 1452, y: 930 },
-  glasses: { x: 905, y: 470, w: 300, rot: -9 },
+  detailsBox: { x: 139, y: 970 },
+  // the form: real fields; sending needs a form service (see README)
+  form: {
+    x: 1300, y: 220, w: 480,
+    title: 'השאירו פרטים ונחזור אליכם',
+    fields: [
+      { id: 'name', label: 'שם מלא', type: 'text', autocomplete: 'name' },
+      { id: 'reach', label: 'טלפון או אימייל', type: 'text', autocomplete: 'email' },
+      { id: 'msg', label: 'ספרו לנו על הפרויקט', type: 'textarea' },
+    ],
+    send: 'שליחה',
+    sent: 'תודה! ההודעה נשלחה, נחזור אליכם בקרוב.',
+  },
 };
 
 export const SCENES = [WELCOME, PROCESS, RESULT, WORKS, CONTACT];
@@ -182,7 +192,7 @@ export const TIMING = {
   t23: [28, 37],
   result: { build: [34, 46], rest: 48 },
   t34: [51, 58],
-  works: { build: [55, 64], colour: [61, 76], rest: 80 },
+  works: { build: [56, 64], colour: [62, 76], rest: 80 },
   t45: [86, 91],
   contact: { build: [88, 97], rest: 99 },
 };

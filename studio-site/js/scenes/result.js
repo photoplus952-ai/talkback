@@ -5,7 +5,7 @@
  * Objects: the lid opens on its hinge, the screen loads block by block like a
  * site coming up, the phone turns toward the viewer, the glass star turns.
  */
-import { headline, copy, el } from '../core/text.js';
+import { headline, copy, badge, el } from '../core/text.js';
 import { photo, srHeading, depth, mapped, follower, hoverLift } from './common.js';
 import { LAYERS } from '../layers.generated.js';
 
@@ -23,6 +23,7 @@ export function createResult(stage, cfg) {
 
   const LG = (n) => stage.group(cfg.id, n, el('div', 'layout', art));
   const type = depth(LG('type'), 'type');
+  const bdg = badge(type, cfg.badge, cfg.index);
   const parts = cfg.title.map((t) => ({ t, w: headline(type, t) }));
   const small = parts.find((p) => p.t.role === 'small').w;
   const main = parts.find((p) => p.t.role === 'main').w;
@@ -60,6 +61,7 @@ export function createResult(stage, cfg) {
       // the stamp
       .fromTo(main.root, { scale: 1.6, opacity: 0, transformOrigin: '20% 60%' }, { scale: 0.97, opacity: 1, duration: 1.8, ease: 'power3.in' }, b0)
       .to(main.root, { scale: 1, duration: 1.6, ease: 'back.out(3)' }, b0 + 1.8)
+      .fromTo([bdg.root, bdg.num], { opacity: 0 }, { opacity: 1, duration: 1 }, b0 + 0.6)
       .fromTo(small.chars, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.6, stagger: 0.12, ease: 'back.out(2)' }, b0 + 1.2);
     echoes.forEach((e, i) => {
       tl.fromTo(e.w.root, { y: -(e.t.y - 388), opacity: 0 }, { y: 0, opacity: 1, duration: 2.6 + i * 0.6, ease: 'power3.out' }, b0 + 2 + i * 0.4);
@@ -76,8 +78,8 @@ export function createResult(stage, cfg) {
       .fromTo(star, { y: 60, rotateY: -70, rotate: -14, opacity: 0, scale: 0.85 }, { y: 0, rotateY: 0, rotate: 0, opacity: 1, scale: 1, duration: 4, ease: 'back.out(1.3)' }, b0 + 4.5);
 
     const [d0] = T.t34;
-    tl.to(s.cam, { scale: 0.86, duration: 6, ease: 'power2.in' }, d0)
-      .to(s.section, { autoAlpha: 0, duration: 2.5 }, d0 + 3.5);
+    tl.to(s.cam, { scale: 0.86, duration: 4.5, ease: 'power2.in' }, d0)
+      .to(s.section, { autoAlpha: 0, duration: 2 }, d0 + 2.5);
   }
 
   const fType = follower(type, (nx, ny) => ({ x: nx * -14, y: ny * -8 }), 1.1);

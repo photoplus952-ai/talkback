@@ -129,14 +129,14 @@ export function createWorks(stage, cfg) {
     const [d0] = T.t34;
     const [b0] = T.works.build;
     const [c0, c1] = T.works.colour;
-    tl.fromTo(s.section, { autoAlpha: 0 }, { autoAlpha: 1, duration: 2 }, d0 + 3)
+    tl.fromTo(s.section, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.5 }, d0 + 4)
       .fromTo(words.flatMap((w) => w.chars), { yPercent: 80, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 2, stagger: 0.12, ease: 'back.out(2)' }, b0)
       .fromTo([b.root, b.num], { opacity: 0 }, { opacity: 1, duration: 1 }, b0)
       .fromTo(tag.root, { opacity: 0, letterSpacing: '2px' }, { opacity: 1, letterSpacing: `${cfg.tagline.ls}px`, duration: 2.4, ease: 'expo.out' }, b0 + 1)
       .fromTo(tag.line, { scaleX: 0 }, { scaleX: 1, transformOrigin: '0 50%', duration: 2, ease: 'power2.out' }, b0 + 1.4)
       .fromTo(c.lines.map((l) => l.firstChild), { yPercent: 110 }, { yPercent: 0, duration: 1.8, stagger: 0.4, ease: 'power3.out' }, b0 + 1.6)
       // the wall rises row by row, works still in black and white
-      .fromTo(tiles, { y: 120, opacity: 0, rotate: (i) => (i % 2 ? 2 : -2) }, { y: 0, opacity: 1, rotate: 0, duration: 2.6, stagger: 0.25, ease: 'power3.out' }, d0 + 3.5)
+      .fromTo(tiles, { y: 120, opacity: 0, rotate: (i) => (i % 2 ? 2 : -2) }, { y: 0, opacity: 1, rotate: 0, duration: 2.6, stagger: 0.25, ease: 'power3.out' }, d0 + 5)
       // then colour runs through the wall, one work after another
       .fromTo(tiles.map((t) => t.querySelector('.c')), { clipPath: 'inset(0% 100% 0% 0%)' }, {
         clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, stagger: (c1 - c0 - 1.6) / (tiles.length - 1), ease: 'power2.inOut',

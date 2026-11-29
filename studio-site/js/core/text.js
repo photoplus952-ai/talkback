@@ -73,10 +73,14 @@ export function tagline(parent, o) {
     };
     fit(); document.fonts?.ready.then(fit); root._fit = fit;
   }
-  const line = o.line ? el('i', 'underline', parent, {
-    left: `${o.line.x}px`, top: `${o.line.y}px`, width: `${o.line.w}px`, height: `${o.line.h}px`,
-  }) : null;
-  return { root, line, words: [...root.querySelectorAll('.tw')] };
+  // the underline always starts at the line's left edge and spans its first word
+  const line = o.line ? el('i', 'underline', parent, { left: `${o.x}px`, top: `${o.line.y}px`, height: `${o.line.h}px` }) : null;
+  const words = [...root.querySelectorAll('.tw')];
+  if (line) {
+    const size = () => { const last = words[Math.min((o.under || 1), words.length) - 1]; line.style.width = `${last.offsetLeft + last.offsetWidth - words[0].offsetLeft}px`; };
+    size(); document.fonts?.ready.then(size); setTimeout(size, 600);
+  }
+  return { root, line, words };
 }
 
 /** the blue arrow square + scene number */

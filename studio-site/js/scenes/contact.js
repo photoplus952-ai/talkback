@@ -1,87 +1,107 @@
 /**
- * 05 LET'S TALK
- * The newspaper photo rises first; the headline on the paper is live text,
- * printed letter by letter. TALK is stamped like RESULT, its echoes slide out.
- * Contact rows rise one by one; hovering a row moves its arrow, clicking
- * copies the detail. The glasses come back and settle by the title.
+ * 05 SO LET'S TALK
+ * Built like screen 01: a huge two-line title with a cobalt object resting on
+ * it (a telephone handset instead of the sunglasses) and the smile under it.
+ * The handset drops in and rings; the smile is drawn; the form's lines draw
+ * themselves. Hovering the send button makes the phone ring again; sending
+ * lifts the handset off and shows a thank-you line.
  */
-import { headline, tagline, badge, copy, el, arrowSvg } from '../core/text.js';
-import { srHeading, depth, follower } from './common.js';
+import { headline, tagline, copy, badge, el, arrowSvg } from '../core/text.js';
+import { srHeading, follower } from './common.js';
 
 export function createContact(stage, cfg) {
   const s = stage.add(cfg, document.getElementById('scene-contact'));
   const art = s.art;
-  srHeading(s.section, 'let’s TALK');
+  srHeading(s.section, 'so let’s TALK');
 
   const LG = (n) => stage.group(cfg.id, n, el('div', 'layout', art));
-  const gHead = LG('head'); const gPhoto = LG('photo'); const gGl = LG('glasses'); const gInfo = LG('info');
+  const gHead = LG('head'); const gInfo = LG('info'); const gForm = LG('form');
+
+  // ---- head: badge, title, smile, phone ----
   const b = badge(gHead, cfg.badge, cfg.index);
-  const type = depth(gHead, 'type');
-  const parts = cfg.title.map((t) => ({ t, w: headline(type, t) }));
-  const small = parts.find((p) => p.t.role === 'small').w;
-  const main = parts.find((p) => p.t.role === 'main').w;
-  const echoes = parts.filter((p) => p.t.role === 'echo');
-  const tag = tagline(gHead, cfg.tagline);
+  const titleBox = el('div', 'depth', gHead);
+  const words = cfg.title.map((t) => headline(titleBox, t));
+  const S = cfg.smile;
+  const smile = el('div', 'smile', gHead, { left: `${S.x}px`, top: `${S.y}px`, width: `${S.w}px`, height: `${S.w * 174 / 245}px` });
+  smile.innerHTML = '<img src="assets/scene/smile.png" alt="">';
+  const Ph = cfg.phone;
+  const phone = el('div', 'phone', gHead, { left: `${Ph.x}px`, top: `${Ph.y}px`, width: `${Ph.w}px`, height: `${Ph.w * 456 / 694}px` });
+  phone.innerHTML = '<div class="float"><img src="assets/scene/phone.png" alt="שפופרת טלפון כחולה"></div>';
+  const float = phone.firstChild; const handset = float.firstChild;
 
-  // the glasses, back from the desk
-  const G = cfg.glasses;
-  const glasses = el('div', 'contact-glasses', gGl, { left: `${G.x - G.w / 2}px`, top: `${G.y - G.w * 0.225}px`, width: `${G.w}px`, height: `${G.w * 0.45}px`, rotate: `${G.rot}deg` });
-  glasses.innerHTML = '<img src="assets/scene/glasses.png" alt="">';
-
-  // newspaper photo
-  const P = cfg.photo;
-  const news = el('div', 'news', gPhoto, { left: `${P.x}px`, top: `${P.y}px`, width: `${P.w}px`, height: `${P.h}px` });
-  const img = el('img', '', news); img.src = P.src; img.alt = 'איש בחליפה כחולה יושב על כיסא ומחזיק עיתון שמסתיר את פניו';
-  const paper = el('div', 'paper', news, { left: `${P.paper.x}px`, top: `${P.paper.y}px`, width: `${P.paper.w}px` });
-  const p1 = el('span', 'p1', paper); p1.textContent = cfg.title[0].text;
-  const p2 = el('span', 'p2', paper); p2.textContent = cfg.title[1].text;
-
+  // ---- info: tagline, copy, details ----
+  const tag = tagline(gInfo, cfg.tagline);
   const c = copy(gInfo, cfg.copy);
-  const R = cfg.rowsBox;
-  const rows = cfg.rows.map((r) => {
-    const row = el('button', 'contact-row', gInfo, { left: `${R.x}px`, top: `${r.y}px`, width: `${R.w}px` });
-    row.type = 'button';
-    const k = el('span', 'k', row); k.textContent = r.key;
-    const v = el('span', 'v', row); v.textContent = r.value; v.dir = 'auto';
-    const a = el('span', 'row-arrow', row); a.innerHTML = arrowSvg();
-    row.setAttribute('aria-label', `${r.key}: ${r.value}. לחיצה מעתיקה`);
-    row.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(r.value); row.classList.add('copied'); setTimeout(() => row.classList.remove('copied'), 1400); } catch (_) { /* clipboard refused */ }
+  const D = cfg.detailsBox;
+  const details = el('div', 'details', gInfo, { left: `${D.x}px`, top: `${D.y}px` });
+  cfg.details.forEach((d) => {
+    const item = el('button', 'detail', details); item.type = 'button';
+    item.innerHTML = `<span class="k">${d.key}</span><span class="v" dir="auto">${d.value}</span>`;
+    item.setAttribute('aria-label', `${d.key}: ${d.value}. לחיצה מעתיקה`);
+    item.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(d.value); item.classList.add('copied'); setTimeout(() => item.classList.remove('copied'), 1400); } catch (_) { /* refused */ }
     });
-    return row;
   });
-  const btn = el('a', 'cta', gInfo, { left: `${cfg.button.x}px`, top: `${cfg.button.y}px` });
-  btn.href = cfg.button.href;
-  btn.innerHTML = `<span class="cta-arrow">${arrowSvg()}</span><span>${cfg.button.text}</span>`;
+
+  // ---- form ----
+  const F = cfg.form;
+  const form = el('form', 'cform', gForm, { left: `${F.x}px`, top: `${F.y}px`, width: `${F.w}px` });
+  form.dir = 'rtl'; form.lang = 'he'; form.noValidate = true;
+  const h = el('div', 'cform-title', form); h.textContent = F.title;
+  const fields = F.fields.map((f) => {
+    const wrap = el('label', `field ${f.type === 'textarea' ? 'tall' : ''}`, form);
+    const lab = el('span', 'lab', wrap); lab.textContent = f.label;
+    const input = el(f.type === 'textarea' ? 'textarea' : 'input', '', wrap);
+    input.id = `contact-${f.id}`; input.name = f.id; input.required = true;
+    if (f.type !== 'textarea') { input.type = f.type; input.autocomplete = f.autocomplete; } else input.rows = 2;
+    el('i', 'ul', wrap);
+    const sync = () => wrap.classList.toggle('filled', !!input.value);
+    input.addEventListener('input', sync);
+    return wrap;
+  });
+  const btn = el('button', 'cta', form); btn.type = 'submit';
+  btn.innerHTML = `<span>${F.send}</span><span class="cta-arrow">${arrowSvg()}</span>`;
+  const note = el('div', 'cform-note', form); note.setAttribute('role', 'status');
+
+  const ring = () => gsap.fromTo(handset, { rotation: 0 }, { keyframes: { rotation: [-4, 4, -3.5, 3.5, -2, 2, 0] }, duration: 0.7, ease: 'none', transformOrigin: '50% 60%' });
+  btn.addEventListener('pointerenter', ring);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const empty = fields.find((w) => !w.querySelector('input,textarea').value.trim());
+    if (empty) { empty.classList.add('err'); empty.querySelector('input,textarea').focus(); setTimeout(() => empty.classList.remove('err'), 1200); return; }
+    // no form service is connected yet: show the thank-you state
+    gsap.timeline()
+      .to(handset, { y: -40, rotation: -8, duration: 0.45, ease: 'power2.out' })
+      .to(handset, { y: 0, rotation: 0, duration: 0.9, ease: 'bounce.out' });
+    note.textContent = F.sent; form.classList.add('sent');
+  });
 
   function scroll(tl, T) {
     const [e0, e1] = T.t45;
     const [b0] = T.contact.build;
     tl.fromTo(s.section, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.5 }, e0 + 2.7)
       .fromTo(s.cam, { yPercent: 6 }, { yPercent: 0, duration: e1 - e0, ease: 'power3.out' }, e0 + 2.7)
-      .fromTo(news, { y: 80, opacity: 0, rotate: 3 }, { y: 0, opacity: 1, rotate: 0, duration: 2.4, ease: 'power3.out' }, b0)
-      .fromTo([p1, p2], { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.2, stagger: 0.5, ease: 'steps(6)' }, b0 + 1.8)
-      .fromTo(main.root, { scale: 1.6, opacity: 0, transformOrigin: '20% 60%' }, { scale: 0.97, opacity: 1, duration: 1.6, ease: 'power3.in' }, b0 + 0.6)
-      .to(main.root, { scale: 1, duration: 1.4, ease: 'back.out(3)' }, b0 + 2.2)
-      .fromTo(small.chars, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.4, stagger: 0.12, ease: 'back.out(2)' }, b0 + 1.4)
-      .fromTo([b.root, b.num], { opacity: 0 }, { opacity: 1, duration: 1 }, b0 + 1);
-    echoes.forEach((e, i) => {
-      tl.fromTo(e.w.root, { y: -(e.t.y - cfg.title[1].y), opacity: 0 }, { y: 0, opacity: 1, duration: 2.2 + i * 0.5, ease: 'power3.out' }, b0 + 2.4 + i * 0.3);
-    });
-    tl.fromTo(c.lines.map((l) => l.firstChild), { yPercent: 110 }, { yPercent: 0, duration: 1.8, stagger: 0.4, ease: 'power3.out' }, b0 + 2)
-      .fromTo(rows, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.8, stagger: 0.5, ease: 'power3.out' }, b0 + 2.6)
-      .fromTo(btn, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.6, ease: 'back.out(2)' }, b0 + 4.2)
-      .fromTo(tag.root, { opacity: 0, letterSpacing: '2px' }, { opacity: 1, letterSpacing: `${cfg.tagline.ls}px`, duration: 2.4, ease: 'expo.out' }, b0 + 3)
-      .fromTo(tag.line, { scaleX: 0 }, { scaleX: 1, transformOrigin: '0 50%', duration: 2, ease: 'power2.out' }, b0 + 3.4)
-      // the glasses return, open up and settle by the title
-      .fromTo(glasses, { y: -420, x: 260, rotate: 40, scaleX: 0.35, opacity: 0 }, { y: 0, x: 0, rotate: G.rot, scaleX: 1, opacity: 1, duration: 3.2, ease: 'power3.out' }, b0 + 3.4)
-      .fromTo(glasses, { scaleY: 0.85 }, { scaleY: 1, duration: 1.2, ease: 'elastic.out(1, 0.4)' }, b0 + 6.4);
+      .fromTo([b.root, b.num], { opacity: 0 }, { opacity: 1, duration: 1 }, b0)
+      .fromTo(words[0].chars, { yPercent: 60, rotate: (i) => (i % 2 ? 9 : -10), opacity: 0 }, { yPercent: 0, rotate: 0, opacity: 1, duration: 1.6, stagger: 0.1, ease: 'back.out(2)' }, b0)
+      .fromTo(words[1].root, { scale: 1.5, opacity: 0, transformOrigin: '20% 60%' }, { scale: 0.97, opacity: 1, duration: 1.4, ease: 'power3.in' }, b0 + 0.8)
+      .to(words[1].root, { scale: 1, duration: 1.3, ease: 'back.out(3)' }, b0 + 2.2)
+      // the handset drops onto the title, then rings
+      .fromTo(phone, { y: -420, rotate: -16, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 2.2, ease: 'bounce.out' }, b0 + 1)
+      .fromTo(handset, { rotation: 0 }, { keyframes: { rotation: [-4, 4, -3.5, 3.5, -2, 2, 0] }, duration: 1.4, ease: 'none', transformOrigin: '50% 60%' }, b0 + 3.3)
+      .fromTo(smile, { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power2.inOut' }, b0 + 3)
+      .fromTo(tag.root, { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.out' }, b0 + 2.6)
+      .fromTo(tag.line, { scaleX: 0 }, { scaleX: 1, transformOrigin: '0 50%', duration: 1.8, ease: 'power2.out' }, b0 + 2.8)
+      .fromTo(c.lines.map((l) => l.firstChild), { yPercent: 110 }, { yPercent: 0, duration: 1.6, stagger: 0.35, ease: 'power3.out' }, b0 + 3)
+      .fromTo(details.children, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, stagger: 0.25, ease: 'power3.out' }, b0 + 3.6)
+      .fromTo(h, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out' }, b0 + 2.4)
+      .fromTo(fields.map((f) => f.querySelector('.ul')), { scaleX: 0 }, { scaleX: 1, transformOrigin: '100% 50%', duration: 1.6, stagger: 0.35, ease: 'power2.inOut' }, b0 + 2.8)
+      .fromTo(fields.map((f) => f.querySelector('.lab')), { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.35 }, b0 + 3.2)
+      .fromTo(btn, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: 'back.out(2)' }, b0 + 4.4);
   }
 
-  const fNews = follower(news, (nx) => ({ x: nx * 14 }), 1.2);
-  const fType = follower(type, (nx, ny) => ({ x: nx * -14, y: ny * -8 }), 1.1);
-  const fG = follower(glasses.firstChild, (nx, ny) => ({ x: nx * 20, y: ny * 12, rotation: nx * 6 }), 1);
-  function pointer(nx, ny) { fNews(nx, ny); fType(nx, ny); fG(nx, ny); }
+  const fTitle = follower(titleBox, (nx, ny) => ({ x: nx * 14, y: ny * 8 }));
+  const fPhone = follower(float, (nx, ny) => ({ x: nx * 24, y: ny * 14 }), 1);
+  function pointer(nx, ny) { fTitle(nx, ny); fPhone(nx, ny); }
 
-  return { s, scroll, pointer, titles: [...small.chars, ...main.chars] };
+  return { s, scroll, pointer, titles: words.flatMap((w) => w.chars) };
 }

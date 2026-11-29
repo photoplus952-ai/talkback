@@ -109,22 +109,33 @@ html.spot-open { overflow: hidden; }
 }
 
 /* ---------------- 05 contact ---------------- */
-.news img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
-.news .paper { position: absolute; transform: rotate(-1.2deg); text-align: center; }
-.news .paper span { display: block; font-family: 'Archivo Black', 'Archivo', sans-serif; font-weight: 400; color: var(--cobalt); line-height: .9; }
-.news .p1 { font-size: 24px; letter-spacing: -1px; margin-top: 6px; }
-.news .p2 { font-size: 38px; letter-spacing: -1.5px; }
-.contact-row { height: 72px; padding: 0; border: 0; border-bottom: 2px solid rgba(0,36,170,.3); background: none; cursor: pointer; pointer-events: auto;
-  transition: border-color .3s; }
-.contact-row .k { position: absolute; left: 0; top: 24px; font: 500 22px 'Google Sans', sans-serif; letter-spacing: 10px; color: var(--ink); }
-.contact-row .v { position: absolute; right: 0; top: 12px; font: 500 34px 'Rubik', sans-serif; color: var(--cobalt); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-.contact-row .row-arrow { position: absolute; right: -54px; top: 18px; width: 34px; height: 34px; border-radius: 7px; background: var(--cobalt-bright);
-  opacity: 0; transform: translate(-10px, 10px); transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
-.contact-row .row-arrow svg { display: block; width: 100%; height: 100%; }
-.contact-row:hover, .contact-row:focus-visible { border-color: var(--cobalt-bright); outline: none; }
-.contact-row:hover .v { transform: translateX(-10px); }
-.contact-row:hover .row-arrow, .contact-row:focus-visible .row-arrow { opacity: 1; transform: none; }
-.contact-row.copied .k::after { content: '  ✓ הועתק'; letter-spacing: 0; color: var(--cobalt-bright); font-family: 'Rubik', sans-serif; }
+.phone { filter: drop-shadow(0 30px 26px rgba(10,18,64,.22)); }
+.phone .float, .phone img { display: block; width: 100%; height: 100%; }
+.details { display: flex; gap: 46px; }
+.detail { position: relative; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; text-align: left; }
+.detail .k { display: block; font: 500 16px 'Google Sans', sans-serif; letter-spacing: 6px; color: var(--ink); }
+.detail .v { display: block; font: 500 26px 'Google Sans', 'Rubik', sans-serif; color: var(--cobalt); margin-top: 6px; border-bottom: 2px solid transparent; transition: border-color .3s; }
+.detail:hover .v, .detail:focus-visible .v { border-color: var(--cobalt-bright); }
+.detail:focus-visible { outline: none; }
+.detail.copied .k::after { content: '  ✓ הועתק'; letter-spacing: 0; color: var(--cobalt-bright); }
+.cform { display: flex; flex-direction: column; gap: 30px; pointer-events: auto; }
+.cform-title { font: 700 34px 'Google Sans', 'Rubik', sans-serif; color: var(--cobalt); }
+.field { position: relative; display: block; padding-top: 30px; }
+.field .lab { position: absolute; right: 0; top: 42px; font: 400 22px 'Google Sans', 'Rubik', sans-serif; color: var(--ink); pointer-events: none;
+  transition: top .35s cubic-bezier(.2,.8,.2,1), font-size .35s, color .35s; }
+.field input, .field textarea { display: block; width: 100%; border: 0; background: none; padding: 8px 0 10px; font: 500 26px 'Google Sans', 'Rubik', sans-serif;
+  color: var(--cobalt); outline: none; resize: none; direction: rtl; }
+.field textarea { height: 92px; }
+.field .ul { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(0,36,170,.3); }
+.field .ul::after { content: ''; position: absolute; inset: 0; background: var(--cobalt-bright); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.field:focus-within .ul::after { transform: scaleX(1); }
+.field:focus-within .lab, .field.filled .lab { top: 0; font-size: 16px; color: var(--cobalt-bright); }
+.field.err .ul { background: #D4381C; }
+.field.err { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(8px); } 75% { transform: translateX(-8px); } }
+.cform .cta { align-self: flex-start; margin-top: 6px; border: 0; cursor: pointer; }
+.cform-note { min-height: 30px; font: 500 22px 'Google Sans', 'Rubik', sans-serif; color: var(--cobalt-bright); }
+.cform.sent .field, .cform.sent .cta { opacity: .45; pointer-events: none; }
 .cta { display: flex; align-items: center; gap: 14px; padding: 16px 34px 16px 28px; border-radius: 9px; background: var(--cobalt-bright); color: #fff;
   font: 700 22px 'Rubik', sans-serif; text-decoration: none; box-shadow: 0 8px 18px -6px rgba(8,56,222,.45); pointer-events: auto;
   transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }

@@ -11,7 +11,7 @@ import { srHeading, follower } from './common.js';
 export function createWelcome(stage, cfg) {
   const s = stage.add(cfg, document.getElementById('scene-welcome'));
   const art = s.art;
-  srHeading(s.section, 'Youre welcome. WE STARTING FROM HERE', 'h1');
+  srHeading(s.section, 'You’re welcome. IT ALL STARTS HERE', 'h1');
 
   const LG = (n) => stage.group(cfg.id, n, el('div', 'layout', art));
   const gHead = LG('head'); const gTitle = LG('title'); const gShades = LG('shades'); const gTag = LG('tag');
