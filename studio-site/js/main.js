@@ -50,7 +50,7 @@ function buildTimeline() {
 }
 
 /* soft lock: when scrolling stops near a resting moment, ease onto it */
-const snapPoints = [...ANCHORS, ...works.anchors(TIMING)].sort((a, b) => a - b);
+const snapPoints = [...ANCHORS].sort((a, b) => a - b);
 let snapTimer = 0; let snapping = false;
 function queueSnap() { clearTimeout(snapTimer); if (!snapping && st) snapTimer = setTimeout(trySnap, 170); }
 function trySnap() {
@@ -153,7 +153,6 @@ function frame() {
   if (leftTop && introDone && t < 0.3 && introTl) { leftTop = false; replaying = true; introTl.timeScale(1.6).restart(); }
   if (replaying && t > 0.8) { introTl.progress(1); replaying = false; }
   glasses.render(t, now, pointer);
-  works.render();
 }
 
 /* ---------------- boot ---------------- */

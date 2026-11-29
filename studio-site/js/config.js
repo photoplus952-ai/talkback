@@ -42,13 +42,13 @@ export const WELCOME = {
     left: 395, top: 286, size: 20, lh: 25, weight: 500, color: COLORS.bright,
   },
   title: [
-    { text: 'Youre', x: 150, y: 288, size: 278, ls: -21 },
+    { text: 'You’re', x: 150, y: 288, size: 278, ls: -21 },
     { text: 'welcome', x: 189, y: 506, size: 278, ls: -14 },
   ],
   // the smile under the glasses (drawn as a line, so it can be "signed")
   // the smile: a crescent like the rotated ')' in Figma (filled shape)
   smile: { x: 1411, y: 640, w: 245, h: 174 },
-  tagline: { text: 'WE STARTING FROM HERE', x: 199, y: 795, size: 35, w: 1062, line: { x: 187, y: 838, w: 487, h: 4 } },
+  tagline: { text: 'IT ALL STARTS HERE', x: 199, y: 795, size: 35, w: 1062, line: { x: 187, y: 838, w: 487, h: 4 } },
   // the glasses at rest (centre, width) — see objects/glasses.js
   glasses: { x: 1494, y: 491, w: 824 },
 };
@@ -87,8 +87,8 @@ export const RESULT = {
   title: [
     { text: 'And the', x: 138, y: 284, size: 116, ls: -5.8, role: 'small' },
     { text: 'RESULT', x: 138, y: 388, size: 162, ls: -12, role: 'main' },
-    { text: 'THR RESULT', x: 138, y: 527, size: 109, ls: -5.4, role: 'echo', color: COLORS.echo1 },
-    { text: 'THR RESULT', x: 138, y: 618, size: 109, ls: -5.4, role: 'echo', color: COLORS.echo2 },
+    { text: 'THE RESULT', x: 138, y: 527, size: 109, ls: -5.4, role: 'echo', color: COLORS.echo1 },
+    { text: 'THE RESULT', x: 138, y: 618, size: 109, ls: -5.4, role: 'echo', color: COLORS.echo2 },
   ],
   copy: {
     lines: ['וכאן נכנס עיצוב טוב', 'כשזה קורה, התוצאה מדברת', 'לבד. אנחנו כאן כדי לתת לה', 'את השפה שלה'],
@@ -102,36 +102,36 @@ export const RESULT = {
 
 /* ---------------------------------------------------------------- 04 */
 export const WORKS = {
-  id: 'works', index: '04', label: 'THE WORKS', bg: '#EEEEF8',
+  id: 'works', index: '04', label: 'READY TO SEE?', bg: '#EEEEF8',
   layouts: { mobile: { crop: PORTRAIT, groups: {
-    head: P(134, 110, 70, 140, 1.4), copy: P(1350, 196, 470, 640, 1.3),
-    gallery: [540 - 960 * 1.25, 720 - 390 * 1.25, 1.25], foot: P(160, 940, 40, 1460, 0.62),
+    head: P(134, 90, 70, 110, 1.35), copy: P(1100, 150, 120, 590, 1.25),
   } } },
   crop: { desktop: FULL, mobile: [60, 100, 1800, 950] },
-  badge: { x: 146, y: 110, size: 41, num: { x: 199, y: 118, size: 24 } },
+  badge: { x: 146, y: 90, size: 41, num: { x: 199, y: 98, size: 24 } },
   title: [
-    { text: 'the', x: 138, y: 160, size: 116, ls: -5.8 },
-    { text: 'WORKS', x: 134, y: 262, size: 162, ls: -8 },
+    { text: 'ready', x: 138, y: 130, size: 116, ls: -5.8 },
+    { text: 'TO SEE?', x: 134, y: 232, size: 162, ls: -8 },
   ],
-  bigOutline: { text: 'THE WORKS', x: 60, y: 560, size: 330, ls: -14 },
+  tagline: { text: 'SELECTED WORKS', x: 1100, y: 150, size: 24, ls: 15.9, line: { x: 1101, y: 188, w: 260, h: 3 } },
   copy: {
-    lines: ['כמה מהעבודות שאנחנו גאים בהן.', 'גללו כדי לעבור בין העבודות.'],
-    right: 1770, top: 196, size: 22, lh: 30, weight: 500, color: COLORS.bright,
+    lines: ['כמה מהעבודות שאנחנו גאים בהן.', 'לחצו על עבודה כדי לראות אותה בגדול.'],
+    right: 1760, top: 220, size: 22, lh: 30, weight: 500, color: COLORS.bright,
   },
-  tagline: { text: 'FROM IDEA TO IMPACT', x: 160, y: 958, size: 24, ls: 15.9, line: { x: 161, y: 996, w: 300, h: 3 } },
-  // the gallery. name / category are shown under the work in the middle
+  // the wall: every work whole, at its own proportions (ar = width / height)
+  wall: { desktop: { x: 120, y: 430, w: 1680, h: 600, rows: [6, 5] }, mobile: { x: 50, y: 760, w: 980, h: 1100, rows: [3, 3, 2, 3] } },
+  // the gallery: name / category show on hover and in the large view
   items: [
-    { src: 'assets/works/w1.webp', name: 'טוב לדעת', cat: 'קמפיין פרינט' },
-    { src: 'assets/works/w2.webp', name: 'FOREVER', cat: 'פוסטר מוצר' },
-    { src: 'assets/works/v1.mp4', poster: 'assets/works/v1.jpg', name: 'תנחתו', cat: 'סרטון פרסומי' },
-    { src: 'assets/works/w3.webp', name: 'FOREVER', cat: 'פוסטר מוצר' },
-    { src: 'assets/works/w4.webp', name: 'KIRMORE', cat: 'פלאייר' },
-    { src: 'assets/works/w5.webp', name: 'CHUMI SHENELZON', cat: 'מיתוג' },
-    { src: 'assets/works/v2.mp4', poster: 'assets/works/v2.jpg', name: 'שיחה', cat: 'לוגו מונפש' },
-    { src: 'assets/works/w6.webp', name: 'CHUMI SHENELZON', cat: 'אתר' },
-    { src: 'assets/works/w7.webp', name: 'KIRMORE', cat: 'פלאייר' },
-    { src: 'assets/works/w8.webp', name: 'ערוץ 14', cat: 'קורס עברית' },
-    { src: 'assets/works/w9.webp', name: 'ערוץ 14', cat: 'מוצרי קידום' },
+    { src: 'assets/works/w1.webp', name: 'טוב לדעת', cat: 'קמפיין פרינט', ar: 1 },
+    { src: 'assets/works/w2.webp', name: 'FOREVER', cat: 'פוסטר מוצר', ar: 0.707 },
+    { src: 'assets/works/v1.mp4', poster: 'assets/works/v1.jpg', name: 'תנחתו', cat: 'סרטון פרסומי', ar: 0.778 },
+    { src: 'assets/works/w3.webp', name: 'FOREVER', cat: 'פוסטר מוצר', ar: 0.922 },
+    { src: 'assets/works/w4.webp', name: 'KIRMORE', cat: 'פלאייר', ar: 1 },
+    { src: 'assets/works/w5.webp', name: 'CHUMI SHENELZON', cat: 'מיתוג', ar: 1.335 },
+    { src: 'assets/works/v2.mp4', poster: 'assets/works/v2.jpg', name: 'שיחה', cat: 'לוגו מונפש', ar: 1.778 },
+    { src: 'assets/works/w6.webp', name: 'CHUMI SHENELZON', cat: 'אתר', ar: 1.5 },
+    { src: 'assets/works/w7.webp', name: 'KIRMORE', cat: 'פלאייר', ar: 1.5 },
+    { src: 'assets/works/w8.webp', name: 'ערוץ 14', cat: 'קורס עברית', ar: 1.106 },
+    { src: 'assets/works/w9.webp', name: 'ערוץ 14', cat: 'מוצרי קידום', ar: 0.592 },
   ],
 };
 
@@ -145,7 +145,7 @@ export const CONTACT = {
   crop: { desktop: FULL, mobile: [110, 40, 1700, 1000] },
   badge: { x: 146, y: 180, size: 41, num: { x: 199, y: 188, size: 24 } },
   title: [
-    { text: 'let’s', x: 138, y: 290, size: 116, ls: -5.8, role: 'small' },
+    { text: 'so let’s', x: 138, y: 290, size: 116, ls: -5.8, role: 'small' },
     { text: 'TALK', x: 134, y: 393, size: 162, ls: -8, role: 'main' },
     { text: 'TALK', x: 136, y: 538, size: 109, ls: -5.4, role: 'echo', color: COLORS.echo1 },
     { text: 'TALK', x: 136, y: 629, size: 109, ls: -5.4, role: 'echo', color: COLORS.echo2 },
@@ -182,10 +182,10 @@ export const TIMING = {
   t23: [28, 37],
   result: { build: [34, 46], rest: 48 },
   t34: [51, 58],
-  works: { build: [55, 62], scrub: [62, 86] },
+  works: { build: [55, 64], colour: [61, 76], rest: 80 },
   t45: [86, 91],
   contact: { build: [88, 97], rest: 99 },
 };
 
 // resting moments used by the soft scroll lock and by the navigation
-export const ANCHORS = [0, TIMING.process.rest, TIMING.result.rest, TIMING.works.scrub[0], TIMING.contact.rest];
+export const ANCHORS = [0, TIMING.process.rest, TIMING.result.rest, TIMING.works.rest, TIMING.contact.rest];
