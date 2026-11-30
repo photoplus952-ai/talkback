@@ -31,6 +31,9 @@ export function createSkills(stage, cfg) {
   const words = cfg.title.map((t) => headline(gHead, t));
   const tag = tagline(gHead, cfg.tagline);
   const c = copy(gHead, cfg.copy);
+  const TL = cfg.tools;
+  const tools = el('div', 'sk-tools', gHead, { left: `${TL.x}px`, top: `${TL.y}px`, width: `${TL.w}px` });
+  tools.innerHTML = TL.groups.map((g) => `<div class="skt-g"><span class="skt-l">${g.label}</span><div class="skt-tags">${g.tags.map((t) => `<i dir="auto">${t}</i>`).join('')}</div></div>`).join('');
 
   const idx = el('div', 'skx', pan);
   const n2 = (i) => String(i + 1).padStart(2, '0');
@@ -81,10 +84,11 @@ export function createSkills(stage, cfg) {
       .fromTo(tag.root, { opacity: 0, letterSpacing: '2px' }, { opacity: 1, letterSpacing: `${cfg.tagline.ls}px`, duration: 2, ease: 'expo.out' }, b0 + 1)
       .fromTo(tag.line, { scaleX: 0 }, { scaleX: 1, transformOrigin: '0 50%', duration: 1.8, ease: 'power2.out' }, b0 + 1.3)
       .fromTo(c.lines.map((l) => l.firstChild), { yPercent: 110 }, { yPercent: 0, duration: 1.6, stagger: 0.35, ease: 'power3.out' }, b0 + 1.5)
+      .fromTo(tools.querySelectorAll('.skt-l, .skt-tags i'), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.08, ease: 'back.out(2)' }, b0 + 2)
       // the index: the top rule draws, then each row's word slides in from the left
       .fromTo(idx, { '--rule': 0 }, { '--rule': 1, duration: 1.8, ease: 'power2.inOut' }, b0 + 0.3)
       .fromTo(rows.map((r) => r.querySelector('.skx-w')), { xPercent: -30, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 1.6, stagger: 0.2, ease: 'power3.out' }, b0 + 0.6)
-      .fromTo(rows.map((r) => [r.querySelector('.skx-n'), r.querySelector('.skx-he'), r.querySelector('.skx-plus')]).flat(), { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.07 }, b0 + 1)
+      .fromTo(rows.map((r) => [r.querySelector('.skx-n'), r.querySelector('.skx-plus')]).flat(), { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.07 }, b0 + 1)
       // scrolling on opens the fields one after another
       .to(run, {
         p: 1, duration: s1 - s0, ease: 'none',
