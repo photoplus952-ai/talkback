@@ -2,12 +2,13 @@
  * Boot: builds the seven screens and the flying glasses, and one master
  * timeline that the scroll scrubs (so everything plays backwards too).
  */
-import { SCENES, TIMING, ANCHORS, FREE, WELCOME, PROCESS, RESULT, WORKS, CHANNEL, SKILLS, CONTACT } from './config.js';
+import { SCENES, TIMING, ANCHORS, SNAPS, FREE, WELCOME, PROCESS, RESULT, WORKS, MORE, CHANNEL, SKILLS, CONTACT } from './config.js';
 import { Stage } from './core/stage.js';
 import { createWelcome } from './scenes/welcome.js';
 import { createProcess } from './scenes/process.js';
 import { createResult } from './scenes/result.js';
 import { createWorks } from './scenes/works.js';
+import { createMore } from './scenes/more.js';
 import { createChannel } from './scenes/channel.js';
 import { createSkills } from './scenes/skills.js';
 import { createContact } from './scenes/contact.js';
@@ -25,10 +26,11 @@ const welcome = createWelcome(stage, WELCOME);
 const process = createProcess(stage, PROCESS);
 const result = createResult(stage, RESULT);
 const works = createWorks(stage, WORKS);
+const more = createMore(stage, MORE);
 const channel = createChannel(stage, CHANNEL);
 const skills = createSkills(stage, SKILLS);
 const contact = createContact(stage, CONTACT);
-const scenes = [welcome, process, result, works, channel, skills, contact];
+const scenes = [welcome, process, result, works, more, channel, skills, contact];
 
 /* reference overlay: ?ref=1 or Alt+R */
 function refOverlay(on) {
@@ -54,7 +56,7 @@ function buildTimeline() {
 }
 
 /* soft lock: when scrolling stops near a resting moment, ease onto it */
-const snapPoints = [...ANCHORS].sort((a, b) => a - b);
+const snapPoints = [...ANCHORS, ...SNAPS].sort((a, b) => a - b);
 let snapTimer = 0; let snapping = false;
 function queueSnap() { clearTimeout(snapTimer); if (!snapping && st) snapTimer = setTimeout(trySnap, 170); }
 function trySnap() {
@@ -121,7 +123,7 @@ if (!reduced) {
 
 /* headline letters lean toward the pointer (left/top offsets: GSAP owns transform) */
 const MAGNET = [
-  [-1, 6, welcome], [18, 28, process], [42, 51, result], [58, 80, works], [88, 98, channel], [102, 120, skills], [124, 132, contact],
+  [-1, 6, welcome], [18, 28, process], [42, 50, result], [58, 78, works], [100, 108, channel], [115, 130, skills], [138, 147, contact],
 ].map(([from, to, sc], gi) => ({ from, to, id: SCENES[gi].id, items: sc.titles.map((e) => ({ e, x: 0, y: 0 })), dirty: false }));
 function magnet(t) {
   for (const g of MAGNET) {

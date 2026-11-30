@@ -103,49 +103,50 @@ export const RESULT = {
 
 /* ---------------------------------------------------------------- 04 */
 export const WORKS = {
-  id: 'works', index: '04', label: 'READY TO SEE?', bg: '#EEEEF8',
-  layouts: { mobile: { crop: PORTRAIT, groups: {
-    head: P(134, 90, 60, 40, 1.3), copy: P(1100, 150, 60, 470, 1.25),
-  } } },
+  id: 'works', index: '04', label: 'SELECTED WORKS', bg: '#EEEEF8',
+  layouts: { mobile: { crop: PORTRAIT } },
   crop: { desktop: FULL },
   badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
-  title: [
-    { text: 'ready', x: 138, y: 130, size: 116, ls: -5.8 },
-    { text: 'TO SEE?', x: 134, y: 232, size: 162, ls: -8 },
-  ],
-  tagline: { text: 'SELECTED WORKS', x: 1100, y: 150, size: 24, ls: 15.9, line: { y: 188, h: 3 } },
-  copy: {
-    lines: ['גללו כדי לעבור בין הפרויקטים.', 'לחצו על פרויקט כדי לראות אותו בגדול.'],
-    left: 1100, top: 220, size: 22, lh: 30, weight: 500, color: COLORS.bright,
-  },
-  // the projects; a project can hold several pieces (ar = width / height)
+  tagline: 'SELECTED WORKS',
+  // the selected projects: one screen each. `word` is the huge name behind the works.
   projects: [
-    { name: 'CHUMI SHENELZON', cat: 'מיתוג ואתר', items: [
+    { word: 'CHUMI', name: 'CHUMI SHENELZON', cat: 'מיתוג ואתר', items: [
       { src: 'assets/works/w5.webp', ar: 1.335, cap: 'מיתוג' },
       { src: 'assets/works/w6.webp', ar: 1.5, cap: 'אתר' },
     ] },
-    { name: 'FOREVER', cat: 'פוסטרים למוצר', items: [
-      { src: 'assets/works/w2.webp', ar: 0.707 },
-      { src: 'assets/works/w3.webp', ar: 0.922 },
-    ] },
-    { name: 'שיחה', cat: 'לוגו מונפש', items: [
-      { src: 'assets/works/v2.mp4', poster: 'assets/works/v2.jpg', ar: 1.778 },
-    ] },
-    { name: 'טוב לדעת', cat: 'קמפיין פרינט', items: [
-      { src: 'assets/works/w1.webp', ar: 1 },
-    ] },
-    { name: 'KIRMORE', cat: 'פלאיירים', items: [
+    { word: 'KIRMORE', name: 'KIRMORE', cat: 'פלאיירים', items: [
       { src: 'assets/works/w4.webp', ar: 1 },
       { src: 'assets/works/w7.webp', ar: 1.5 },
     ] },
-    { name: 'תנחתו', cat: 'סרטון פרסומי', items: [
-      { src: 'assets/works/v1.mp4', poster: 'assets/works/v1.jpg', ar: 0.778 },
+    { word: 'FOREVER', name: 'FOREVER', cat: 'פוסטרים למוצר', items: [
+      { src: 'assets/works/w2.webp', ar: 0.707 },
+      { src: 'assets/works/w3.webp', ar: 0.922 },
     ] },
   ],
-  // the showcase: projects in one long row that moves sideways as you scroll (frame px)
-  show: {
-    desktop: { x: 138, y: 420, h: 480, gapIn: 22, gapOut: 150, view: 1644 },
-    mobile: { x: 60, y: 700, h: 980, gapIn: 24, gapOut: 120, view: 960 },
+  // where the works stand (frame px): side by side on a computer, one under the other on phones
+  stage: {
+    desktop: { box: [300, 190, 1320, 700], name: { top: 250, size: 300 }, vertical: false },
+    mobile: { box: [60, 560, 960, 1060], name: { top: 300, size: 190 }, vertical: true },
+  },
+};
+
+/* ---------------------------------------------------------------- 04b */
+export const MORE = {
+  id: 'more', index: '04', label: 'MORE WORKS', bg: '#EEEEF8',
+  layouts: { mobile: { crop: PORTRAIT } },
+  crop: { desktop: FULL },
+  badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
+  tagline: 'MORE WORKS',
+  word: 'MORE WORKS',
+  // the rest of the works, running in one strip
+  items: [
+    { src: 'assets/works/w1.webp', ar: 1, name: 'טוב לדעת', cat: 'קמפיין פרינט' },
+    { src: 'assets/works/v1.mp4', poster: 'assets/works/v1.jpg', ar: 0.778, name: 'תנחתו', cat: 'סרטון פרסומי' },
+    { src: 'assets/works/v2.mp4', poster: 'assets/works/v2.jpg', ar: 1.778, name: 'שיחה', cat: 'לוגו מונפש' },
+  ],
+  strip: {
+    desktop: { top: 340, h: 420, word: [150, 800], size: 250 },
+    mobile: { top: 640, h: 640, word: [300, 1400], size: 220 },
   },
 };
 
@@ -235,30 +236,33 @@ export const CONTACT = {
     { key: 'INSTAGRAM', value: '[אינסטגרם]' },
   ],
 };
-export const SCENES = [WELCOME, PROCESS, RESULT, WORKS, CHANNEL, SKILLS, CONTACT];
+export const SCENES = [WELCOME, PROCESS, RESULT, WORKS, CHANNEL, SKILLS, CONTACT]; // nav order (MORE belongs to 04)
 
 /**
  * Scroll script: one master timeline, 0..100, scrubbed by scroll.
  * rest = the moment each screen is shown exactly as designed.
  */
 export const TIMING = {
-  total: 131,
-  scrollLength: 14, // viewport heights
+  total: 146,
+  scrollLength: 16, // viewport heights
   t12: [4, 17],
   process: { build: [8, 20], rest: 23 },
   t23: [27, 36],
   result: { build: [33, 45], rest: 47 },
   t34: [50, 57],
-  works: { build: [55, 62], rest: 63, pan: [64, 77], colour: [60, 76] },
-  t4c: [80, 86],
-  channel: { build: [83, 92], rest: 94 },
-  tcs: [97, 102],
-  skills: { build: [100, 105], rest: 106, slide: [107, 117] },
-  tsc: [119, 124],
-  contact: { build: [121, 128], rest: 130 },
+  works: { build: [55, 61], rest: 62, pan: [63, 77] },
+  t4m: [79, 84],
+  more: { build: [82, 87], rest: 88 },
+  t4c: [91, 97],
+  channel: { build: [94, 103], rest: 105 },
+  tcs: [108, 113],
+  skills: { build: [111, 116], rest: 117, slide: [118, 128] },
+  tsc: [130, 135],
+  contact: { build: [132, 141], rest: 143 },
 };
 
-// resting moments used by the soft scroll lock and by the navigation
 export const ANCHORS = [0, TIMING.process.rest, TIMING.result.rest, TIMING.works.rest, TIMING.channel.rest, TIMING.skills.rest, TIMING.contact.rest];
 // stretches where the scroll moves content (gallery, cards): no snapping inside
-export const FREE = [[TIMING.works.rest + 0.5, TIMING.works.pan[1] + 1.5], [TIMING.skills.rest + 0.5, TIMING.skills.slide[1] + 1.5]];
+// extra resting moments for the soft lock (not in the nav)
+export const SNAPS = [(TIMING.works.pan[0] + TIMING.works.pan[1]) / 2, TIMING.works.pan[1], TIMING.more.rest];
+export const FREE = [[TIMING.skills.rest + 0.5, TIMING.skills.slide[1] + 1.5]];
