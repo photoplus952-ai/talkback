@@ -74,6 +74,6 @@ export function createCh14Tab(cfg) {
   cfgRef = cfg;
   tab = el('button', 'c14-tab', document.body); tab.type = 'button';
   tab.setAttribute('aria-label', 'CHANNEL 14: פתיחת העבודות של ערוץ 14');
-  tab.innerHTML = `<img src="${cfg.badgeLogo}" alt="">`;
+  tab.innerHTML = `<span class="c14-tab-t">CHANNEL 14</span><img src="${cfg.badgeLogo}" alt="">`;
   tab.addEventListener('click', openCh14);
 }

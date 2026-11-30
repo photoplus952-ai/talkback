@@ -450,3 +450,13 @@ html.spot-open .c14-tab { visibility: hidden; }
 .c14-tab:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 .c14-tab img { width: 58px; height: 58px; display: block; }
 @media (max-width: 759px) { .c14-tab { width: 64px; height: 82px; } .c14-tab img { width: 44px; height: 44px; } }
+
+/* Channel 14 tab, refined: a slim bookmark hanging from the top edge */
+.c14-tab { width: 58px !important; height: 200px !important; right: max(40px, env(safe-area-inset-right, 0px)) !important; padding: 0 0 12px !important; gap: 14px !important;
+  border-radius: 0 0 29px 29px !important; background: #0838DE !important; transform: translateY(-16px) !important; justify-content: flex-end !important; }
+.c14-tab img { width: 36px !important; height: 36px !important; flex: none; }
+.c14-tab-t { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font: 700 11px/1 'Google Sans', sans-serif !important; letter-spacing: 4px !important; color: rgba(255,255,255,.78); transition: color .3s; }
+.c14-tab::after { content: ''; position: absolute; left: 50%; bottom: -10px; width: 2px; height: 0; background: #0838DE; transform: translateX(-50%); transition: height .45s cubic-bezier(.2,.8,.2,1); }
+.c14-tab:hover, .c14-tab:focus-visible { transform: translateY(0) !important; background: #0024AA !important; }
+.c14-tab:hover .c14-tab-t, .c14-tab:focus-visible .c14-tab-t { color: #fff; }
+@media (max-width: 759px) { .c14-tab { width: 46px !important; height: 128px !important; right: 16px !important; gap: 10px !important; border-radius: 0 0 23px 23px !important; } .c14-tab img { width: 30px !important; height: 30px !important; } .c14-tab-t { font-size: 9px !important; letter-spacing: 3px !important; } }
