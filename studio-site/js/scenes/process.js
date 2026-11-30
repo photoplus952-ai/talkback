@@ -53,9 +53,6 @@ export function createProcess(stage, cfg) {
   const [the, proc] = cfg.title.map((t, i) => headline(text, { ...t, cls: i === 0 ? 'masked' : '' }));
   const tag = tagline(text, cfg.tagline);
 
-  // the Hebrew copy is right-aligned and ends exactly where the headline ends
-  const alignCopy = () => { const r = proc.root; c.root.style.left = 'auto'; c.root.style.textAlign = 'right'; c.root.style.right = `${1920 - (r.offsetLeft + r.offsetWidth)}px`; };
-  alignCopy(); document.fonts?.ready.then(alignCopy);
 
   function react(tl, el, at, push, settle = 'elastic.out(1, 0.35)') {
     tl.to(el, { ...push, duration: 0.5, ease: 'power2.out' }, at)

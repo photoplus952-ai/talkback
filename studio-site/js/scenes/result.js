@@ -24,15 +24,13 @@ export function createResult(stage, cfg) {
   const c = copy(LG('copy'), cfg.copy);
 
   const dev = mapped(LG('devices'), 'devices', cfg.devices);
-  // a straight front-view laptop drawn in code (the photo was shot at a tilt),
-  // with the site flat on its screen; the phone and the glass star stay photos
-  const L = cfg.laptop;
-  const lap = el('div', 'lap', dev, { left: `${L.x}px`, top: `${L.y}px`, width: `${L.w}px` });
-  lap.innerHTML = `<div class="lap-lid"><div class="lap-cam"></div><div class="lap-scr"><img src="assets/scene/screen-flat.webp" alt="" decoding="async"><i class="lap-dark"></i><i class="lap-glare"></i></div></div><div class="lap-base"><i></i></div>`;
-  const lid = lap.querySelector('.lap-lid'); const dark = lap.querySelector('.lap-dark'); const glare = lap.querySelector('.lap-glare');
+  // the photo mock-up exactly as shot (its own tilt), never stretched or skewed
+  photo(dev, 's3-base', 'dev-base');
+  const lid = depth(dev, 'lid');
+  photo(lid, 's3-lid', 'dev-lid');
+  const full = photo(lid, 's3-lid-screen');
   const phone = photo(dev, 's3-phone', 'dev-phone');
   const star = photo(dev, 's3-star', 'dev-star');
-  const full = lap.querySelector('.lap-scr img');
 
   function scroll(tl, T) {
     const [c0, c1] = T.t23;
@@ -48,12 +46,9 @@ export function createResult(stage, cfg) {
       tl.fromTo(e.w.root, { y: -(e.t.y - 388), opacity: 0 }, { y: 0, opacity: 1, duration: 2.6 + i * 0.6, ease: 'power3.out' }, b0 + 2 + i * 0.4);
     });
     tl.fromTo(c.lines.map((l) => l.firstChild), { yPercent: 110 }, { yPercent: 0, duration: 2, stagger: 0.4, ease: 'power3.out' }, b0 + 5)
-      // the laptop arrives closed and the lid rises from the hinge; the screen switches on as it opens
-      .fromTo(dev, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 3.5, ease: 'power3.out' }, c0 + 5)
-      .fromTo(lid, { scaleY: 0.03 }, { scaleY: 1, duration: 3.2, ease: 'power3.inOut', transformOrigin: '50% 100%' }, b0 - 0.6)
-      .fromTo(dark, { opacity: 1 }, { opacity: 0, duration: 1.8, ease: 'power2.out' }, b0 + 1.6)
-      .fromTo(full, { scale: 1.06 }, { scale: 1, duration: 2.4, ease: 'power3.out' }, b0 + 1.6)
-      .fromTo(glare, { xPercent: -120 }, { xPercent: 160, duration: 2, ease: 'power2.inOut' }, b0 + 2.4)
+      // the devices rise in whole; the screen switches on (light only, no change of shape)
+      .fromTo(dev, { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 3.5, ease: 'power3.out' }, c0 + 5)
+      .fromTo(full, { filter: 'brightness(0.2)' }, { filter: 'brightness(1)', duration: 2.2, ease: 'power2.out' }, b0 + 0.8)
       // the phone and the star are part of the same photo as the laptop's base, so they
       // never leave their place (that would show a gap); they answer in place instead
       .fromTo(phone, { scale: 1 }, { keyframes: { scale: [1, 1.045, 1] }, duration: 1.6, ease: 'power2.inOut' }, b0 + 2.9)

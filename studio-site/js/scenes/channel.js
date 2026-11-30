@@ -9,6 +9,7 @@ import { el, badge } from '../core/text.js';
 import { srHeading } from './common.js';
 import { openProject, playOnHover } from './spotlight.js';
 import { lay } from './works.js';
+import { openCh14 } from './ch14tab.js';
 
 export function createChannel(stage, cfg) {
   const s = stage.add(cfg, document.getElementById('scene-channel'));
@@ -34,6 +35,10 @@ export function createChannel(stage, cfg) {
   const meta = el('div', 'gw-meta ch-meta', art);
   meta.innerHTML = `<span class="n">${cfg.index}</span><b>${cfg.name}</b><span class="c" dir="rtl" lang="he">${cfg.cat}</span>`;
 
+  const see = el('button', 'c14-see ch-see', art); see.type = 'button';
+  see.innerHTML = 'SEE ALL <span aria-hidden="true">→</span>';
+  see.addEventListener('click', openCh14);
+
   const part = {
     layout() {
       const L = cfg.stage[stage.mode] || cfg.stage.desktop;
@@ -54,10 +59,11 @@ export function createChannel(stage, cfg) {
       .fromTo([b.root, b.num, tag, logo].filter(Boolean), { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.12 }, b0)
       .fromTo(name.children, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 2, stagger: 0.18, ease: 'power3.out' }, b0 + 0.2)
       .fromTo(pieces, { y: 120, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 2.2, stagger: 0.25, ease: 'power3.out' }, b0 + 0.8)
-      .fromTo(meta, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out' }, b0 + 1.6);
+      .fromTo(meta, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out' }, b0 + 1.6)
+      .fromTo(see, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'back.out(2)' }, b0 + 2);
 
     const [f0] = T.tcs;
-    tl.to([...pieces, meta], { y: -60, opacity: 0, duration: 2, stagger: 0.08, ease: 'power2.in' }, f0)
+    tl.to([...pieces, meta, see], { y: -60, opacity: 0, duration: 2, stagger: 0.08, ease: 'power2.in' }, f0)
       .to(name.children, { yPercent: -40, opacity: 0, duration: 2, stagger: 0.08, ease: 'power2.in' }, f0)
       .to(s.section, { autoAlpha: 0, duration: 1.6 }, f0 + 2);
   }

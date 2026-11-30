@@ -81,7 +81,7 @@ export const PROCESS = {
 export const RESULT = {
   id: 'result', index: '03', label: 'THE RESULT', bg: '#ECEDFA', ref: 'tools/ref/new-03.jpg',
   layouts: { mobile: { crop: PORTRAIT, groups: {
-    type: P(138, 284, 70, 200, 1.3), devices: P(870, 330, 60, 850, 1.3), copy: P(1533, 553, 624, 1690, 1.6),
+    type: P(138, 284, 70, 200, 1.3), devices: P(835, 290, 78, 850, 1.3), copy: P(1533, 553, 624, 1690, 1.6),
   } } },
   crop: { desktop: FULL, mobile: [110, 270, 1700, 700] },
   badge: { x: 140, y: 206, size: 41, num: { x: 193, y: 214, size: 24 } },
@@ -97,8 +97,6 @@ export const RESULT = {
   },
   // device photo layers: frame px = x + refX * scale
   devices: { x: 648, y: -260, scale: 0.848 },
-  // the code-drawn laptop, in the devices layer's px (the phone stands in front of its right side)
-  laptop: { x: 290, y: 710, w: 720 },
 };
 
 /* ---------------------------------------------------------------- 04 */
@@ -170,6 +168,8 @@ export const CHANNEL = {
   word: 'CHANNEL 14',
   name: 'CHANNEL 14',
   cat: 'עכשיו 14 · קורס עברית ומוצרי קידום',
+  // the tab's own page (top-right tab on every screen)
+  subtitle: 'עיצוב לשידור ולדיגיטל · עכשיו 14',
   items: [
     { src: 'assets/works/w8.webp', ar: 1.106, cap: 'קורס עברית' },
     { src: 'assets/works/w9.webp', ar: 0.592, cap: 'מוצרי קידום' },

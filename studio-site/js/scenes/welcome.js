@@ -27,9 +27,6 @@ export function createWelcome(stage, cfg) {
   svg.innerHTML = '<img src="assets/scene/smile.png" alt="">';
   const tag = tagline(gTag, cfg.tagline);
 
-  // the Hebrew copy is right-aligned and ends exactly where the headline ends
-  const alignCopy = () => { const r = words[0].root; c.root.style.left = 'auto'; c.root.style.textAlign = 'right'; c.root.style.right = `${1920 - (r.offsetLeft + r.offsetWidth)}px`; };
-  alignCopy(); document.fonts?.ready.then(alignCopy);
 
   function intro(tl) {
     tl.from(b.root, { scale: 0.4, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 0.9)

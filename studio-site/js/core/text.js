@@ -44,7 +44,7 @@ function splitWords(parent, text, cls, gap = false) {
 /** Hebrew copy, right aligned to `right`, one element per line */
 export function copy(parent, o) {
   const root = el('div', 'copy', parent, {
-    ...(o.left != null ? { left: `${o.left}px`, textAlign: 'left' } : { right: `${1920 - o.right}px` }), top: `${o.top}px`, fontFamily: FONTS.text, fontSize: `${o.size}px`,
+    ...(o.left != null ? { left: `${o.left}px` } : { right: `${1920 - o.right}px` }), textAlign: o.align || 'left', top: `${o.top}px`, fontFamily: FONTS.text, fontSize: `${o.size}px`,
     lineHeight: `${o.lh}px`, fontWeight: o.weight || 500, color: o.color || COLORS.bright,
   });
   root.dir = 'rtl';
