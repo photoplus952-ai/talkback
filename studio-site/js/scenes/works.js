@@ -15,7 +15,7 @@ const isVideo = (it) => it.src.endsWith('.mp4');
 const n2 = (i) => String(i + 1).padStart(2, '0');
 
 /** lay pieces into a box: side by side (or stacked) overlapping a little, tilted */
-function lay(items, [bx, by, bw, bh], vertical) {
+export function lay(items, [bx, by, bw, bh], vertical) {
   const n = items.length; const ov = n > 1 ? 60 : 0;
   if (vertical) {
     let w = bw * (n > 1 ? 0.86 : 0.94);

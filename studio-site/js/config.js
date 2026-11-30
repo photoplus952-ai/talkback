@@ -160,29 +160,24 @@ export const MORE = {
 
 /* ---------------------------------------------------------------- 05 */
 export const CHANNEL = {
-  id: 'channel', index: '05', label: 'ON AIR', bg: '#0024AA',
-  layouts: { mobile: { crop: PORTRAIT, groups: {
-    head: P(138, 150, 60, 110, 1.05), works: P(880, 160, 30, 960, 1.1),
-  } } },
+  id: 'channel', index: '05', label: 'CHANNEL 14', bg: '#0024AA',
+  layouts: { mobile: { crop: PORTRAIT } },
   crop: { desktop: FULL },
-  badge: { x: 138, y: 150, size: 41, num: { x: 191, y: 158, size: 24 } },
-  live: { x: 260, y: 150, text: 'LIVE' },
-  // a huge outlined 14 behind the works, and the megaphone calling out next to the title
-  big: null,
-  megaphone: { x: 560, y: 470, w: 300 },
-  title: [
-    { text: 'CHANNEL', x: 134, y: 214, size: 118, ls: -4, color: '#FFFFFF' },
-    { text: '14', x: 118, y: 300, size: 470, ls: -26, color: '#FFFFFF' },
-  ],
-  tagline: { text: 'ON AIR', x: 138, y: 820, size: 26, w: 300, color: '#FFFFFF', line: { y: 860, h: 4 } },
-  copy: {
-    lines: ['פרויקט נבחר: עיצוב עבור ערוץ 14.', 'קורס עברית, מוצרי קידום ועוד.'],
-    left: 138, top: 892, size: 24, lh: 34, weight: 500, color: '#DCE3FF',
-  },
+  badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
+  tagline: 'ON AIR',
+  // the channel's logo (top right) once the file is provided, e.g. 'assets/works/ch14-logo.png'
+  logo: null,
+  word: 'CHANNEL 14',
+  name: 'CHANNEL 14',
+  cat: 'עכשיו 14 · קורס עברית ומוצרי קידום',
   items: [
-    { src: 'assets/works/w8.webp', name: 'ערוץ 14', cat: 'קורס עברית', ar: 1.106, x: 960, y: 270, w: 600, rot: -3 },
-    { src: 'assets/works/w9.webp', name: 'ערוץ 14', cat: 'מוצרי קידום', ar: 0.592, x: 1440, y: 170, w: 380, rot: 4 },
+    { src: 'assets/works/w8.webp', ar: 1.106, cap: 'קורס עברית' },
+    { src: 'assets/works/w9.webp', ar: 0.592, cap: 'מוצרי קידום' },
   ],
+  stage: {
+    desktop: { box: [440, 350, 1040, 520], name: { top: 150, size: 210 }, vertical: false },
+    mobile: { box: [60, 540, 960, 960], name: { top: 300, size: 150 }, vertical: true },
+  },
 };
 
 /* ---------------------------------------------------------------- 06 */
@@ -214,39 +209,31 @@ export const SKILLS = {
 
 /* ---------------------------------------------------------------- 07 */
 export const CONTACT = {
-  id: 'contact', index: '07', label: 'SO LET’S TALK', bg: '#0838DE',
-  layouts: { mobile: { crop: PORTRAIT, groups: {
-    head: [470 - 960 * 0.72, 220, 0.72], form: [540 - 960 * 1.75, -260, 1.75],
-  } } },
+  id: 'contact', index: '07', label: 'LET’S TALK', bg: '#EEEEF8',
+  layouts: { mobile: { crop: PORTRAIT } },
   crop: { desktop: FULL },
-  // everything is centred on the page (cx); y = top of each line
-  cx: 960,
-  badge: { y: 40, size: 41, num: { size: 24 } },
-  title: [
-    { text: 'so let’s', y: 84, size: 120, ls: -6 },
-    { text: 'TALK', y: 186, size: 250, ls: -12 },
+  badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
+  tagline: 'GET IN TOUCH',
+  // left: the title with its echoes and the handset resting on it; right: the ways to reach + a short form
+  layout: {
+    desktop: { title: [130, 210, 200], phone: [700, 300, 250], right: [1000, 220, 782] },
+    mobile: { title: [60, 190, 190], phone: [700, 230, 240], right: [60, 1000, 960] },
+  },
+  intro: 'יש לכם רעיון? בחרו איך נוח לכם לדבר.',
+  // placeholders until the real details are provided; a click copies the value
+  details: [
+    { key: 'WHATSAPP', value: '[מספר]' },
+    { key: 'EMAIL', value: '[אימייל]' },
+    { key: 'INSTAGRAM', value: '[@שם]' },
   ],
-  // the handset rests on the top-right of TALK, the smile hangs under it
-  // the glossy handset stands beside TALK, ringing
-  phone: { src: 'assets/scene/phone2.webp', dx: 26, y: 96, w: 250 },
-  smile: { dx: 130, y: 440, w: 150 },
   form: {
-    y: 562, w: 900, mobileW: 560,
-    title: 'יש לכם רעיון? בואו נדבר.',
     fields: [
-      { id: 'name', label: 'שם מלא', type: 'text', autocomplete: 'name', half: true },
-      { id: 'reach', label: 'טלפון או אימייל', type: 'text', autocomplete: 'email', half: true },
-      { id: 'msg', label: 'ספרו לנו על הפרויקט', type: 'textarea' },
+      { id: 'name', label: 'שם', type: 'text', autocomplete: 'name' },
+      { id: 'reach', label: 'טלפון או אימייל', type: 'text', autocomplete: 'email' },
     ],
     send: 'שליחה',
-    sent: 'תודה! ההודעה נשלחה, נחזור אליכם בקרוב.',
+    sent: 'תודה! נחזור אליכם בקרוב.',
   },
-  // placeholders until the real details are provided
-  details: [
-    { key: 'EMAIL', value: '[אימייל]' },
-    { key: 'PHONE', value: '[טלפון]' },
-    { key: 'INSTAGRAM', value: '[אינסטגרם]' },
-  ],
 };
 export const SCENES = [WELCOME, PROCESS, RESULT, WORKS, CHANNEL, SKILLS, CONTACT]; // nav order (MORE belongs to 04)
 
