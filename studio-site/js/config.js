@@ -164,7 +164,7 @@ export const CHANNEL = {
   badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
   tagline: 'ON AIR',
   // the channel's logo (top right) once the file is provided, e.g. 'assets/works/ch14-logo.png'
-  logo: null,
+  logo: 'assets/scene/ch14-logo.png', badgeLogo: 'assets/scene/ch14-badge.png',
   word: 'CHANNEL 14',
   name: 'CHANNEL 14',
   cat: 'עכשיו 14 · קורס עברית ומוצרי קידום',
@@ -222,9 +222,9 @@ export const CONTACT = {
   intro: 'יש לכם רעיון? בחרו איך נוח לכם לדבר.',
   // placeholders until the real details are provided; a click copies the value
   details: [
-    { key: 'WHATSAPP', value: '[מספר]' },
-    { key: 'EMAIL', value: '[אימייל]' },
-    { key: 'INSTAGRAM', value: '[@שם]' },
+    { key: 'WHATSAPP', value: '055-663-8335' },
+    { key: 'EMAIL', value: 'nechama952@gmail.com' },
+    { key: 'INSTAGRAM', value: 'n.desighn.app' },
   ],
   form: {
     fields: [

@@ -18,8 +18,7 @@ export function createChannel(stage, cfg) {
   const b = badge(art, cfg.badge, cfg.index);
   b.root.classList.add('badge-light'); b.num.style.color = '#DCE3FF';
   const tag = el('div', 'gw-tag ch-tag', art); tag.innerHTML = `<i></i>${cfg.tagline}`; tag.setAttribute('aria-hidden', 'true');
-  const logo = cfg.logo ? el('img', 'ch-logo', art) : null;
-  if (logo) { logo.src = cfg.logo; logo.alt = 'ערוץ 14'; }
+  const logo = null; // the logo lives on the tab and in the Channel 14 page
 
   const name = el('div', 'gw-name ch-name', art); name.setAttribute('aria-hidden', 'true');
   name.innerHTML = `<div>${cfg.word}</div><div>${cfg.word}</div><div>${cfg.word}</div>`;

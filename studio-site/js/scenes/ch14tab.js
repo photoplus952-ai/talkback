@@ -18,8 +18,8 @@ function build(cfg) {
   const all = cfg.items.map((it) => ({ ...it, cap: it.cap }));
   const project = { name: cfg.name, cat: cfg.subtitle, items: all };
   panel.innerHTML = `
-    <div class="c14-top"><span class="c14-live"><i></i>ON AIR</span>${cfg.logo ? `<img class="c14-logo" src="${cfg.logo}" alt="ערוץ 14">` : ''}<button class="c14-close" type="button" aria-label="סגירה">↑</button></div>
-    <div class="c14-head"><div class="c14-big" aria-hidden="true"><div>CHANNEL 14</div><div>CHANNEL 14</div><div>CHANNEL 14</div></div>
+    <div class="c14-top"><span class="c14-live"><i></i>ON AIR</span><button class="c14-close" type="button" aria-label="סגירה">↑</button></div>
+    <div class="c14-head"><img class="c14-mark" src="${cfg.logo}" alt="עכשיו 14">
       <p class="c14-sub" dir="rtl" lang="he">${cfg.subtitle}</p></div>
     <div class="c14-feat"></div>
     <div class="c14-actions"><button class="c14-see" type="button">SEE ALL <span aria-hidden="true">→</span></button><span class="c14-count" dir="rtl">${all.length} עבודות</span></div>
@@ -58,7 +58,7 @@ export function openCh14() {
   if (!panel) build(cfgRef);
   panel.hidden = false; document.documentElement.classList.add('spot-open');
   gsap.fromTo(panel, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.inOut' });
-  gsap.fromTo(panel.querySelectorAll('.c14-big div'), { yPercent: -60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', delay: 0.35 });
+  gsap.fromTo(panel.querySelector('.c14-mark'), { y: -40, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.6)', delay: 0.35 });
   gsap.fromTo(panel.querySelectorAll('.c14-w, .c14-sub, .c14-actions'), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', delay: 0.5 });
   panel.querySelector('.c14-close').focus();
 }
@@ -74,6 +74,6 @@ export function createCh14Tab(cfg) {
   cfgRef = cfg;
   tab = el('button', 'c14-tab', document.body); tab.type = 'button';
   tab.setAttribute('aria-label', 'CHANNEL 14: פתיחת העבודות של ערוץ 14');
-  tab.innerHTML = cfg.logo ? `<img src="${cfg.logo}" alt="">` : '<span>CHANNEL</span><b>14</b>';
+  tab.innerHTML = `<img src="${cfg.badgeLogo}" alt="">`;
   tab.addEventListener('click', openCh14);
 }

@@ -365,7 +365,7 @@ html.is-static .desk-glasses { visibility: visible !important; }
 .ct-link { position: relative; display: flex; align-items: baseline; gap: 26px; width: 100%; padding: 26px 0; border: 0; border-bottom: 2px solid rgba(0,36,170,.15); background: none; cursor: pointer; text-align: left; }
 .ct-link:first-of-type { border-top: 2px solid rgba(0,36,170,.15); }
 .ct-link .k { width: 200px; flex: none; font: 500 20px 'Google Sans', sans-serif; letter-spacing: 6px; color: var(--ink); }
-.ct-link .v { font: 400 56px/1 'Archivo Black Fixed', 'Archivo Black', sans-serif; letter-spacing: -1.5px; color: var(--cobalt); transition: color .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+.ct-link .v { font: 400 40px/1 'Archivo Black Fixed', 'Archivo Black', sans-serif; letter-spacing: -1.5px; color: var(--cobalt); transition: color .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
 .ct-link .ar { margin-left: auto; font: 400 40px/1 sans-serif; color: var(--cobalt-bright); opacity: 0; transform: translateX(-12px); transition: .3s; }
 .ct-link .ok { position: absolute; right: 60px; top: 50%; transform: translateY(-50%); font: 500 20px 'Google Sans', 'Rubik', sans-serif; color: var(--cobalt-bright); opacity: 0; transition: opacity .3s; }
 .ct-link:hover .v, .ct-link:focus-visible .v { color: var(--cobalt-bright); transform: translateX(14px); }
@@ -377,7 +377,7 @@ html.is-static .desk-glasses { visibility: visible !important; }
 .ct-form .cta { flex: none; border: 0; cursor: pointer; }
 .ct-form.sent .field, .ct-form.sent .cta { opacity: .45; pointer-events: none; }
 .ct-right .cform-note { margin-top: 16px; text-align: right; }
-.ct-mobile .ct-intro { font-size: 34px; } .ct-mobile .ct-link .k { width: 220px; font-size: 24px; } .ct-mobile .ct-link .v { font-size: 64px; }
+.ct-mobile .ct-intro { font-size: 34px; } .ct-mobile .ct-link .k { width: 220px; font-size: 24px; } .ct-mobile .ct-link .v { font-size: 44px; }
 .ct-mobile .ct-form { flex-wrap: wrap; } .ct-mobile .ct-form .field { flex-basis: 100%; } .ct-mobile .ct-form .cta { font-size: 30px; padding: 22px 44px; }
 .ct-mobile .field .lab { font-size: 30px; } .ct-mobile .field input { font-size: 34px; }
 
@@ -443,3 +443,16 @@ html.spot-open .c14-tab { visibility: hidden; }
 .gw-mobile .ch-see { right: auto; left: 60px; bottom: auto; top: 1700px; height: 96px; font-size: 28px; padding: 0 44px; }
 /* SEE ALL sits right under the subtitle, so it is always in view */
 .c14-head { order: 1; } .c14-actions { order: 2; justify-content: flex-start; margin-top: clamp(14px, 2vh, 24px); } .c14-feat { order: 3; }
+
+/* Channel 14 tab: the channel's red badge, flat (no shadow) */
+.c14-tab { width: 84px; height: 104px; padding-bottom: 12px; box-shadow: none !important; background: #0838DE; }
+.c14-tab:hover, .c14-tab:focus-visible { background: #0838DE; }
+.c14-tab:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.c14-tab img { width: 58px; height: 58px; display: block; }
+@media (max-width: 759px) { .c14-tab { width: 64px; height: 82px; } .c14-tab img { width: 44px; height: 44px; } }
+/* the Channel 14 page, in the channel's own navy with its wordmark */
+.c14 { background: radial-gradient(120% 90% at 30% 20%, #1d3aa8 0%, #142a86 45%, #0b175c 100%); }
+.c14-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.c14-mark { width: clamp(220px, 30vw, 480px); height: auto; margin-top: clamp(4px, 2vh, 20px); }
+.c14-sub { text-align: center !important; }
+.c14-actions { justify-content: center !important; }
