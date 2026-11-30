@@ -175,9 +175,13 @@ html.spot-open { overflow: hidden; }
 .skx-t p { margin: 8px 0 16px; font: 400 20px/1.4 'Google Sans', 'Rubik', sans-serif; color: #DCE3FF; }
 .skx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .skx-chips i { font: 500 16px 'Google Sans', 'Rubik', sans-serif; font-style: normal; border: 1.5px solid rgba(255,255,255,.7); border-radius: 999px; padding: 7px 15px; }
-.skx-im { height: 190px; border-radius: 16px; overflow: hidden; order: -1; transform: translateY(20px) rotate(-3deg); opacity: 0; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .4s; }
-.skx-row.on .skx-im { transform: none; opacity: 1; transition-delay: .15s; }
-.skx-im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.skx-ic { order: -1; width: 190px; height: 190px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.45); display: grid; place-items: center; color: #fff;
+  opacity: 0; transform: scale(.8) rotate(-12deg); transition: opacity .4s, transform .7s cubic-bezier(.2,.8,.2,1); }
+.skx-ic svg { width: 104px; height: 104px; }
+.skx-ic svg * { stroke-dasharray: 160; stroke-dashoffset: 160; transition: stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1); }
+.skx-row.on .skx-ic { opacity: 1; transform: none; transition-delay: .15s; }
+.skx-row.on .skx-ic svg * { stroke-dashoffset: 0; transition-delay: .35s; }
+.skx-in { grid-template-columns: 190px minmax(0, 1fr) !important; align-items: center; }
 [data-layout='mobile'] .skx-h { height: 140px; grid-template-columns: 70px minmax(0, 1fr) 76px; }
 [data-layout='mobile'] .skx-he { display: none; }
 [data-layout='mobile'] .skx-n { font-size: 28px; }
@@ -187,7 +191,9 @@ html.spot-open { overflow: hidden; }
 [data-layout='mobile'] .skx-t b { font-size: 46px; }
 [data-layout='mobile'] .skx-t p { font-size: 32px; }
 [data-layout='mobile'] .skx-chips i { font-size: 28px; padding: 10px 22px; }
-[data-layout='mobile'] .skx-im { height: 300px; order: 0; }
+[data-layout='mobile'] .skx-in { grid-template-columns: 200px minmax(0, 1fr) !important; }
+[data-layout='mobile'] .skx-ic { width: 200px; height: 200px; }
+[data-layout='mobile'] .skx-ic svg { width: 110px; height: 110px; }
 @media (prefers-reduced-motion: reduce) { .skx *, .skx-b { transition: none !important; } }
 
 /* ---------------- 07 contact ---------------- */
