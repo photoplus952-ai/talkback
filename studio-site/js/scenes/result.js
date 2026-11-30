@@ -30,6 +30,12 @@ export function createResult(stage, cfg) {
   const full = photo(lid, 's3-lid-screen');
   const phone = photo(dev, 's3-phone', 'dev-phone');
   const star = photo(dev, 's3-star', 'dev-star');
+  // the lid (with its screen) opens from the hinge line; the screen is part of the lid,
+  // so its content always stays inside the frame
+  const h = cfg.hinge;
+  const ang = (Math.atan2(h.y1 - h.y0, h.x1 - h.x0) * 180) / Math.PI;
+  lid.style.transformOrigin = `${(h.x0 + h.x1) / 2}px ${(h.y0 + h.y1) / 2}px`;
+  const lidAt = (k) => `rotate(${ang}deg) scaleY(${k}) rotate(${-ang}deg)`;
   const pb = LAYERS['s3-phone'];
   phone.style.transformOrigin = `${cfg.phonePivot.x - pb.x}px ${cfg.phonePivot.y - pb.y}px`;
 
@@ -47,12 +53,16 @@ export function createResult(stage, cfg) {
       tl.fromTo(e.w.root, { y: -(e.t.y - 388), opacity: 0 }, { y: 0, opacity: 1, duration: 2.6 + i * 0.6, ease: 'power3.out' }, b0 + 2 + i * 0.4);
     });
     tl.fromTo(c.lines.map((l) => l.firstChild), { yPercent: 110 }, { yPercent: 0, duration: 2, stagger: 0.4, ease: 'power3.out' }, b0 + 5)
-      // the devices arrive whole: the laptop is open with its site on screen from the first frame
-      .fromTo(dev, { y: 90, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 4.5, ease: 'power3.out' }, c0 + 5)
-      // the screen lights up softly (inside the screen only)
-      .fromTo(full, { filter: 'brightness(1.6) saturate(0.4)' }, { filter: 'brightness(1) saturate(1)', duration: 3, ease: 'power2.out' }, b0 + 1)
-      .fromTo(phone, { x: 120, y: 30, rotate: 8, opacity: 0 }, { x: 0, y: 0, rotate: 0, opacity: 1, duration: 3.5, ease: 'power3.out' }, b0 + 2)
-      .fromTo(star, { y: 60, rotate: -40, opacity: 0, scale: 0.7 }, { y: 0, rotate: 0, opacity: 1, scale: 1, duration: 3.5, ease: 'back.out(1.6)' }, b0 + 3);
+      // the laptop arrives closed, then the lid opens up from the hinge; the screen
+      // is dark while closed and switches on as it opens
+      .fromTo(dev, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 3.5, ease: 'power3.out' }, c0 + 5)
+      .fromTo(lid, { transform: lidAt(0.04) }, { transform: lidAt(1), duration: 3.4, ease: 'power3.inOut' }, b0 - 0.6)
+      .set(lid, { transform: 'none' }, b0 + 2.81)
+      .fromTo(full, { filter: 'brightness(0.15)' }, { filter: 'brightness(1)', duration: 2.2, ease: 'power2.out' }, b0 + 1.4)
+      // the phone and the star are part of the same photo as the laptop's base, so they
+      // never leave their place (that would show a gap); they answer in place instead
+      .fromTo(phone, { scale: 1 }, { keyframes: { scale: [1, 1.045, 1] }, duration: 1.6, ease: 'power2.inOut' }, b0 + 2.9)
+      .fromTo(star, { rotate: 0, scale: 1 }, { keyframes: { rotate: [0, -12, 6, 0], scale: [1, 1.08, 1] }, duration: 2.2, ease: 'power2.inOut' }, b0 + 3.2);
 
     const [d0] = T.t34;
     tl.to(s.cam, { scale: 0.86, duration: 4.5, ease: 'power2.in' }, d0)

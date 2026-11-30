@@ -115,7 +115,7 @@ export const WORKS = {
   ],
   tagline: { text: 'SELECTED WORKS', x: 1100, y: 150, size: 24, ls: 15.9, line: { y: 188, h: 3 } },
   copy: {
-    lines: ['כמה מהפרויקטים שאנחנו גאים בהם.', 'לחצו על פרויקט כדי לראות את כולו.'],
+    lines: ['גללו כדי לעבור בין הפרויקטים.', 'לחצו על פרויקט כדי לראות אותו בגדול.'],
     left: 1100, top: 220, size: 22, lh: 30, weight: 500, color: COLORS.bright,
   },
   // the projects; a project can hold several pieces (ar = width / height)
@@ -142,10 +142,10 @@ export const WORKS = {
       { src: 'assets/works/v1.mp4', poster: 'assets/works/v1.jpg', ar: 0.778 },
     ] },
   ],
-  // the project cards: 3 x 2 on a computer, one column on phones (frame px)
-  grid: {
-    desktop: { x: 138, y: 414, w: 1644, cols: 3, gap: 26, h: 292, bottom: 0 },
-    mobile: { x: 60, y: 760, w: 960, cols: 1, gap: 32, h: 560, bottom: 280 },
+  // the showcase: projects in one long row that moves sideways as you scroll (frame px)
+  show: {
+    desktop: { x: 138, y: 420, h: 480, gapIn: 22, gapOut: 150, view: 1644 },
+    mobile: { x: 60, y: 700, h: 980, gapIn: 24, gapOut: 120, view: 960 },
   },
 };
 
@@ -176,32 +176,20 @@ export const CHANNEL = {
 /* ---------------------------------------------------------------- 06 */
 export const SKILLS = {
   id: 'skills', index: '06', label: 'WHAT WE DO', bg: '#EEEEF8',
-  layouts: { mobile: { crop: PORTRAIT, groups: {
-    head: P(138, 110, 60, 90, 1.25),
-  } } },
+  layouts: { mobile: { crop: PORTRAIT } },
   crop: { desktop: FULL },
-  badge: { x: 138, y: 110, size: 41, num: { x: 191, y: 118, size: 24 } },
-  title: [
-    { text: 'what', x: 138, y: 150, size: 116, ls: -5.8 },
-    { text: 'WE DO', x: 132, y: 252, size: 162, ls: -8 },
-  ],
-  tagline: { text: 'SKILLS & TOOLS', x: 138, y: 470, size: 24, ls: 15.9, line: { y: 508, h: 3 } },
-  copy: {
-    lines: ['כל מה שצריך כדי שרעיון יהפוך לעיצוב שעובד.'],
-    left: 138, top: 530, size: 22, lh: 32, weight: 500, color: COLORS.bright,
-  },
-  // the tools, as tags under the copy
-  tools: { x: 820, y: 850, w: 962, groups: [
+  badge: { x: 138, y: 86, size: 41, num: { x: 191, y: 94, size: 24 } },
+  label: { text: 'WHAT WE DO', x: 250, y: 92 },
+  // the tools, as tags (top right on a computer, at the end on phones)
+  tools: { groups: [
     { label: 'DESIGN TOOLS', tags: ['Figma', 'Photoshop', 'Illustrator', 'Premiere', 'After Effects'] },
     { label: 'AI TOOLS', tags: ['Claude Code', 'ChatGPT', 'ועוד'] },
   ] },
-  // the index (frame px): beside the title on a computer, under it on phones
-  list: {
-    desktop: { x: 820, y: 120, w: 962, row: 112 },
-    mobile: { x: 60, y: 640, w: 960, row: 0, bottom: 300 },
+  // the poster: one huge word per row, alternating left / right (frame px)
+  poster: {
+    desktop: { x: 138, y: 168, w: 1644, row: 132, size: 128 },
+    mobile: { x: 60, y: 210, w: 960, row: 0, size: 112 },
   },
-  // the panel that describes the field under the pointer (computer only)
-  panel: { x: 138, y: 600, w: 560 },
   items: [
     { en: 'BRANDING', he: 'מיתוג וקריאייטיב', line: 'זהות חזותית שזוכרים, מהרעיון ועד השפה המלאה.', chips: ['לוגו', 'זהות חזותית', 'ארט', 'קריאייטיב'] },
     { en: 'DIGITAL', he: 'אתרים ו־UX/UI', line: 'אתרים ואפליקציות שנוח ונעים להשתמש בהם.', chips: ['אפיון', 'UX/UI', 'עיצוב אתרים', 'בניית אתרים', 'שפה דיגיטלית לסושיאל ורשתות', 'ייעול תהליכי עבודה ב־AI'] },
