@@ -38,7 +38,7 @@ export const WELCOME = {
   crop: { desktop: FULL, mobile: [120, 240, 1790, 640] },
   badge: { x: 156, y: 236, size: 60, num: { x: 234, y: 248, size: 35 } },
   copy: {
-    lines: ['שלום ואיזה כיף שבאתם!', 'קצת בלה בלה בלה כמיטב המסורת', 'ועוד רגע אתם בפורטפוליו'],
+    lines: ['שלום ואיזה כיף שבאתם!', 'כמה כותרות קצרות ואנחנו לגמרי שם.', 'מוכנים?'],
     left: 395, top: 244, size: 20, lh: 25, weight: 500, color: COLORS.bright,
   },
   title: [
@@ -57,13 +57,13 @@ export const WELCOME = {
 export const PROCESS = {
   id: 'process', index: '02', label: 'THE PROCESS', bg: '#EEEEF8', ref: 'tools/ref/new-02.jpg',
   layouts: { mobile: { crop: PORTRAIT, groups: {
-    text: P(143, 296, 70, 160, 1.25), desk: P(931, 197, 42, 880, 1.15),
+    text: P(143, 370, 70, 250, 1.25), desk: P(931, 197, 42, 880, 1.15),
   } } },
   crop: { desktop: FULL, mobile: [120, 300, 1720, 720] },
-  badge: { x: 147, y: 296, size: 41, num: { x: 200, y: 306, size: 24 } },
+  badge: { x: 147, y: 370, size: 41, num: { x: 200, y: 380, size: 24 } },
   copy: {
-    lines: ['לפני שמתחילים, לתהליך נכון יש משקל חשוב.', 'להבין מה צריך ומה נכון לנו עסקית, ואיך אנחנו עובדים חכם.', 'חושבים את זה, בונים את זה, ומעצבים מוצר יפה. נכון.'],
-    left: 146, top: 384, size: 20, lh: 26, weight: 500, color: COLORS.bright,
+    lines: ['לתהליך נכון יש משקל חשוב.', 'להבין מה צריך ומה נכון לנו עסקית, ואיך אנחנו עובדים חכם.', 'חושבים את זה, בונים את זה, ומעצבים מוצר יפה. נכון.'],
+    left: 146, top: 428, size: 20, lh: 26, weight: 500, color: COLORS.bright,
   },
   title: [
     { text: 'TO THE', x: 143, y: 511, size: 150, ls: -16 },
@@ -110,15 +110,15 @@ export const WORKS = {
   tagline: 'SELECTED WORKS',
   // the selected projects: one screen each. `word` is the huge name behind the works.
   projects: [
-    { word: 'CHUMI', name: 'CHUMI SHENELZON', cat: 'מיתוג ואתר', items: [
+    { word: 'CHUMI', name: 'CHUMI SHENELZON', cat: 'קליניקת שנלזון · מיתוג מחדש ומעטפת שפה', items: [
       { src: 'assets/works/w5.webp', ar: 1.335, cap: 'מיתוג' },
       { src: 'assets/works/w6.webp', ar: 1.5, cap: 'אתר' },
     ] },
-    { word: 'KIRMORE', name: 'KIRMORE', cat: 'פלאיירים', items: [
+    { word: 'KIRMORE', name: 'KIRMORE', cat: 'טעימה מקמפיין פרסום', items: [
       { src: 'assets/works/w4.webp', ar: 1 },
       { src: 'assets/works/w7.webp', ar: 1.5 },
     ] },
-    { word: 'FOREVER', name: 'FOREVER', cat: 'פוסטרים למוצר', items: [
+    { word: 'FOREVER', name: 'FOREVER', cat: 'פרסומי מוצר', items: [
       { src: 'assets/works/w2.webp', ar: 0.707 },
       { src: 'assets/works/w3.webp', ar: 0.922 },
     ] },
@@ -193,10 +193,11 @@ export const SKILLS = {
     { label: 'DESIGN TOOLS', tags: ['Figma', 'Photoshop', 'Illustrator', 'Premiere', 'After Effects'] },
     { label: 'AI TOOLS', tags: ['Claude Code', 'ChatGPT', 'ועוד'] },
   ] },
-  // rows of fields (left), the glass star points at the active one, details on the right (frame px)
+  // left: the heading with its echo lines; right: the six fields in a 2 x 3 grid (frame px)
+  title: { word1: 'what', word2: 'WE DO' },
   layout: {
-    desktop: { x: 138, y: 180, row: 128, size: 118, shift: 150, star: 126, det: [1260, 330, 520], tools: [1260, 800, 520] },
-    mobile: { x: 60, y: 230, row: 116, size: 100, shift: 120, star: 104, det: [60, 980, 960], tools: [60, 1500, 960] },
+    desktop: { head: [138, 190], grid: [860, 190, 922, 2], cellH: 262, tools: [138, 820, 600] },
+    mobile: { head: [60, 160], grid: [60, 690, 960, 1], cellH: 168, tools: [60, 1720, 960] },
   },
   items: [
     { en: 'BRANDING', he: 'מיתוג וקריאייטיב', line: 'זהות חזותית שזוכרים, מהרעיון ועד השפה המלאה.', chips: ['לוגו', 'זהות חזותית', 'ארט', 'קריאייטיב'] },

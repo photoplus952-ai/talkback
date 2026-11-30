@@ -1,10 +1,11 @@
 /**
  * 04 MORE WORKS: the rest of the works, running.
  * "MORE WORKS" runs huge and pale behind, one line above and one below, each
- * its own way; between them the strip of works runs the other way. Hovering
- * the strip slows it to a stop, the work under the pointer lifts and shows its
- * name; a click opens it large. The strip runs on time (not on scroll) and
- * only while the screen is shown.
+ * its own way; between them the strip of works runs the other way.
+ * It is easy to reach every work: hovering stops the strip, it can be dragged
+ * sideways (mouse or finger), the arrow buttons move it one work at a time,
+ * and "כל העבודות" opens all the works laid out together. A click on a work
+ * opens it large. The strip runs only while the screen is shown.
  */
 import { el, badge } from '../core/text.js';
 import { srHeading } from './common.js';
@@ -55,6 +56,36 @@ export function createMore(stage, cfg) {
   stage.part(cfg.id, part);
   part.layout();
 
+  // ---- controls: arrows + "all works" ----
+  const ctrl = el('div', 'mw-ctrl', art);
+  ctrl.innerHTML = `<button class="gw-btn" type="button" data-d="-1" aria-label="אחורה">←</button><button class="gw-btn" type="button" data-d="1" aria-label="קדימה">→</button><button class="mw-all" type="button">כל העבודות <span aria-hidden="true">↗</span></button>`;
+
+  // ---- the "all works" sheet ----
+  let sheet = null;
+  function openAll() {
+    if (!sheet) {
+      sheet = el('div', 'allw', document.body); sheet.hidden = true;
+      sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'כל העבודות');
+      sheet.innerHTML = `<div class="allw-top"><button class="pv-close" type="button">← BACK</button><span class="allw-t">ALL WORKS</span><span class="allw-n">${cfg.items.length} עבודות</span></div><div class="allw-grid"></div>`;
+      const grid = sheet.querySelector('.allw-grid');
+      cfg.items.forEach((it) => {
+        const t = el('button', 'allw-it', grid); t.type = 'button';
+        t.style.setProperty('--ar', it.ar);
+        t.innerHTML = `<img src="${it.poster || it.src}" alt="" loading="lazy" decoding="async"><span class="lb" dir="rtl">${it.name} · ${it.cat}</span>`;
+        t.setAttribute('aria-label', `${it.name}, ${it.cat}`);
+        t.addEventListener('click', () => openProject([{ name: it.name, cat: it.cat, items: [it] }], 0));
+      });
+      const close = () => { sheet.hidden = true; document.documentElement.classList.remove('spot-open'); ctrl.querySelector('.mw-all').focus(); };
+      sheet.querySelector('.pv-close').addEventListener('click', close);
+      addEventListener('keydown', (e) => { if (!sheet.hidden && e.key === 'Escape' && document.querySelector('.pv')?.hidden !== false) close(); });
+    }
+    sheet.hidden = false; document.documentElement.classList.add('spot-open');
+    gsap.fromTo(sheet, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    gsap.fromTo(sheet.querySelectorAll('.allw-it'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.04, ease: 'power3.out' });
+    sheet.querySelector('.pv-close').focus();
+  }
+  ctrl.querySelector('.mw-all').addEventListener('click', openAll);
+
   // the running motion, paused while the screen is hidden
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || stage.staticMode;
   const tweens = reduced ? [] : [
@@ -64,14 +95,34 @@ export function createMore(stage, cfg) {
   ];
   const stripTw = tweens[2];
   strip.addEventListener('pointerenter', (e) => { if (stripTw && e.pointerType === 'mouse') gsap.to(stripTw, { timeScale: 0, duration: 0.6 }); });
-  strip.addEventListener('pointerleave', () => { if (stripTw) gsap.to(stripTw, { timeScale: 1, duration: 0.6 }); });
+  strip.addEventListener('pointerleave', () => { if (stripTw && !drag) gsap.to(stripTw, { timeScale: 1, duration: 0.6 }); });
+
+  // drag the strip sideways, and step it with the arrows (moves the loop's progress)
+  const loopW = () => run.scrollWidth / 2;
+  const nudge = (px, dur = 0) => {
+    if (!stripTw) return;
+    const p = stripTw.progress() - px / loopW(); // the strip runs right-to-left as progress grows backwards
+    const to = ((p % 1) + 1) % 1;
+    if (dur) gsap.to(stripTw, { progress: to, duration: dur, ease: 'power3.out' }); else stripTw.progress(to);
+  };
+  let drag = null; let moved = 0;
+  strip.addEventListener('pointerdown', (e) => { drag = { x: e.clientX }; moved = 0; if (stripTw) gsap.to(stripTw, { timeScale: 0, duration: 0.2 }); });
+  addEventListener('pointermove', (e) => {
+    if (!drag) return; const k = s.art.getBoundingClientRect().width / 1920 || 1;
+    const dx = (e.clientX - drag.x) / k; drag.x = e.clientX; moved += Math.abs(dx); nudge(-dx);
+  });
+  addEventListener('pointerup', () => { if (!drag) return; drag = null; if (stripTw && !strip.matches(':hover')) gsap.to(stripTw, { timeScale: 1, duration: 0.8 }); });
+  strip.addEventListener('click', (e) => { if (moved > 8) { e.stopPropagation(); e.preventDefault(); } }, true);
+  ctrl.querySelectorAll('.gw-btn').forEach((btn) => btn.addEventListener('click', () => {
+    if (stripTw) { gsap.to(stripTw, { timeScale: 0, duration: 0.2 }); nudge(+btn.dataset.d * 480, 0.7); gsap.delayedCall(4, () => { if (!strip.matches(':hover')) gsap.to(stripTw, { timeScale: 1, duration: 0.8 }); }); }
+  }));
   if (tweens.length) gsap.ticker.add(() => { const on = s.section.style.visibility !== 'hidden' && +getComputedStyle(s.section).opacity > 0; tweens.forEach((t) => t.paused(!on)); });
 
   function scroll(tl, T) {
     const [m0, m1] = T.t4m;
     const [b0] = T.more.build;
     tl.fromTo(s.section, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.5 }, m0 + 2.2)
-      .fromTo([b.root, b.num, tag], { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.1 }, b0)
+      .fromTo([b.root, b.num, tag, ctrl], { opacity: 0 }, { opacity: 1, duration: 1, stagger: 0.1 }, b0)
       .fromTo(words.map((w) => w.w), { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 2.2, stagger: 0.3, ease: 'power3.out' }, m0 + 2.4)
       .fromTo(strip, { x: 500, opacity: 0 }, { x: 0, opacity: 1, duration: 2.6, ease: 'power3.out' }, m1 - 1);
 

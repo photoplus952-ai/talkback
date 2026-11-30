@@ -31,11 +31,13 @@ export function headline(parent, o) {
   return { root, chars };
 }
 
-function splitWords(parent, text, cls) {
-  text.split(/(\s+)/).forEach((t) => {
-    if (!t) return;
-    if (/^\s+$/.test(t)) parent.appendChild(document.createTextNode(t));
-    else el('span', cls, parent).textContent = t;
+function splitWords(parent, text, cls, gap = false) {
+  const parts = text.split(/(\s+)/).filter(Boolean);
+  parts.forEach((t, i) => {
+    if (/^\s+$/.test(t)) { if (!gap) parent.appendChild(document.createTextNode(t)); return; }
+    const w = el('span', cls, parent); w.textContent = t;
+    // the gap between words is a margin, not a space character, so no browser can drop it
+    if (gap && i < parts.length - 1) w.style.marginInlineEnd = '0.27em';
   });
 }
 
@@ -49,7 +51,7 @@ export function copy(parent, o) {
   root.lang = 'he';
   const lines = o.lines.map((t) => {
     const line = el('div', 'copy-line', root);
-    splitWords(el('span', 'copy-in', line), t, 'cw');
+    splitWords(el('span', 'copy-in', line), t, 'cw', true);
     return line;
   });
   return { root, lines, words: [...root.querySelectorAll('.cw')] };
