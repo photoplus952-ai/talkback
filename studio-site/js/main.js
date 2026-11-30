@@ -123,7 +123,7 @@ if (!reduced) {
 
 /* headline letters lean toward the pointer (left/top offsets: GSAP owns transform) */
 const MAGNET = [
-  [-1, 6, welcome], [18, 28, process], [42, 50, result], [58, 78, works], [100, 108, channel], [115, 130, skills], [138, 147, contact],
+  [-1, 6, welcome], [18, 28, process], [42, 50, result], [58, 64, works], [86, 93, channel], [99, 105, skills], [114, 121, contact],
 ].map(([from, to, sc], gi) => ({ from, to, id: SCENES[gi].id, items: sc.titles.map((e) => ({ e, x: 0, y: 0 })), dirty: false }));
 function magnet(t) {
   for (const g of MAGNET) {

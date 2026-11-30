@@ -126,7 +126,7 @@ export const WORKS = {
   // where the works stand (frame px): side by side on a computer, one under the other on phones
   stage: {
     desktop: { box: [300, 190, 1320, 700], name: { top: 250, size: 300 }, vertical: false },
-    mobile: { box: [60, 560, 960, 1060], name: { top: 300, size: 190 }, vertical: true },
+    mobile: { box: [60, 540, 960, 960], name: { top: 300, size: 190 }, vertical: true },
   },
 };
 
@@ -138,11 +138,19 @@ export const MORE = {
   badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
   tagline: 'MORE WORKS',
   word: 'MORE WORKS',
-  // the rest of the works, running in one strip
+  // all the works, running in one strip (the selected ones too)
   items: [
-    { src: 'assets/works/w1.webp', ar: 1, name: 'טוב לדעת', cat: 'קמפיין פרינט' },
-    { src: 'assets/works/v1.mp4', poster: 'assets/works/v1.jpg', ar: 0.778, name: 'תנחתו', cat: 'סרטון פרסומי' },
+    { src: 'assets/works/w5.webp', ar: 1.335, name: 'CHUMI SHENELZON', cat: 'מיתוג' },
+    { src: 'assets/works/w2.webp', ar: 0.707, name: 'FOREVER', cat: 'פוסטר מוצר' },
+    { src: 'assets/works/w7.webp', ar: 1.5, name: 'KIRMORE', cat: 'פלאייר' },
     { src: 'assets/works/v2.mp4', poster: 'assets/works/v2.jpg', ar: 1.778, name: 'שיחה', cat: 'לוגו מונפש' },
+    { src: 'assets/works/w8.webp', ar: 1.106, name: 'ערוץ 14', cat: 'קורס עברית' },
+    { src: 'assets/works/w1.webp', ar: 1, name: 'טוב לדעת', cat: 'קמפיין פרינט' },
+    { src: 'assets/works/w6.webp', ar: 1.5, name: 'CHUMI SHENELZON', cat: 'אתר' },
+    { src: 'assets/works/w3.webp', ar: 0.922, name: 'FOREVER', cat: 'פוסטר מוצר' },
+    { src: 'assets/works/v1.mp4', poster: 'assets/works/v1.jpg', ar: 0.778, name: 'תנחתו', cat: 'סרטון פרסומי' },
+    { src: 'assets/works/w4.webp', ar: 1, name: 'KIRMORE', cat: 'פלאייר' },
+    { src: 'assets/works/w9.webp', ar: 0.592, name: 'ערוץ 14', cat: 'מוצרי קידום' },
   ],
   strip: {
     desktop: { top: 340, h: 420, word: [150, 800], size: 250 },
@@ -179,17 +187,16 @@ export const SKILLS = {
   id: 'skills', index: '06', label: 'WHAT WE DO', bg: '#EEEEF8',
   layouts: { mobile: { crop: PORTRAIT } },
   crop: { desktop: FULL },
-  badge: { x: 138, y: 86, size: 41, num: { x: 191, y: 94, size: 24 } },
-  label: { text: 'WHAT WE DO', x: 250, y: 92 },
-  // the tools, as tags (top right on a computer, at the end on phones)
+  badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
+  tagline: 'WHAT WE DO',
   tools: { groups: [
     { label: 'DESIGN TOOLS', tags: ['Figma', 'Photoshop', 'Illustrator', 'Premiere', 'After Effects'] },
     { label: 'AI TOOLS', tags: ['Claude Code', 'ChatGPT', 'ועוד'] },
   ] },
-  // the poster: one huge word per row, alternating left / right (frame px)
-  poster: {
-    desktop: { x: 138, y: 168, w: 1644, row: 132, size: 128 },
-    mobile: { x: 60, y: 210, w: 960, row: 0, size: 112 },
+  // rows of fields (left), the glass star points at the active one, details on the right (frame px)
+  layout: {
+    desktop: { x: 138, y: 180, row: 128, size: 118, shift: 150, star: 126, det: [1260, 330, 520], tools: [1260, 800, 520] },
+    mobile: { x: 60, y: 230, row: 116, size: 100, shift: 120, star: 104, det: [60, 980, 960], tools: [60, 1500, 960] },
   },
   items: [
     { en: 'BRANDING', he: 'מיתוג וקריאייטיב', line: 'זהות חזותית שזוכרים, מהרעיון ועד השפה המלאה.', chips: ['לוגו', 'זהות חזותית', 'ארט', 'קריאייטיב'] },
@@ -243,26 +250,26 @@ export const SCENES = [WELCOME, PROCESS, RESULT, WORKS, CHANNEL, SKILLS, CONTACT
  * rest = the moment each screen is shown exactly as designed.
  */
 export const TIMING = {
-  total: 146,
-  scrollLength: 16, // viewport heights
+  total: 128,
+  scrollLength: 14, // viewport heights
   t12: [4, 17],
   process: { build: [8, 20], rest: 23 },
   t23: [27, 36],
   result: { build: [33, 45], rest: 47 },
   t34: [50, 57],
-  works: { build: [55, 61], rest: 62, pan: [63, 77] },
-  t4m: [79, 84],
-  more: { build: [82, 87], rest: 88 },
-  t4c: [91, 97],
-  channel: { build: [94, 103], rest: 105 },
-  tcs: [108, 113],
-  skills: { build: [111, 116], rest: 117, slide: [118, 128] },
-  tsc: [130, 135],
-  contact: { build: [132, 141], rest: 143 },
+  works: { build: [55, 61], rest: 62 },
+  t4m: [65, 70],
+  more: { build: [68, 73], rest: 74 },
+  t4c: [77, 83],
+  channel: { build: [80, 89], rest: 91 },
+  tcs: [94, 99],
+  skills: { build: [97, 102], rest: 103 },
+  tsc: [106, 111],
+  contact: { build: [108, 117], rest: 119 },
 };
 
 export const ANCHORS = [0, TIMING.process.rest, TIMING.result.rest, TIMING.works.rest, TIMING.channel.rest, TIMING.skills.rest, TIMING.contact.rest];
 // stretches where the scroll moves content (gallery, cards): no snapping inside
 // extra resting moments for the soft lock (not in the nav)
-export const SNAPS = [(TIMING.works.pan[0] + TIMING.works.pan[1]) / 2, TIMING.works.pan[1], TIMING.more.rest];
-export const FREE = [[TIMING.skills.rest + 0.5, TIMING.skills.slide[1] + 1.5]];
+export const SNAPS = [TIMING.more.rest];
+export const FREE = [];
