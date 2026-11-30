@@ -164,7 +164,7 @@ export const CHANNEL = {
   badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
   tagline: 'ON AIR',
   // the channel's logo (top right) once the file is provided, e.g. 'assets/works/ch14-logo.png'
-  logo: 'assets/scene/ch14-logo.png', badgeLogo: 'assets/scene/ch14-badge.png',
+  logo: 'assets/scene/ch14-logo.png', badgeLogo: 'assets/scene/ch14-badge-white.png',
   word: 'CHANNEL 14',
   name: 'CHANNEL 14',
   cat: 'עכשיו 14 · קורס עברית ומוצרי קידום',
