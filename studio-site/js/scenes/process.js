@@ -10,8 +10,9 @@ import { COLORS } from '../config.js';
 import { photo, srHeading, depth, mapped, follower, hoverLift } from './common.js';
 import { LAYERS } from '../layers.generated.js';
 
-export const LAND_T = 16.5; // when the flying glasses touch the desk (see objects/glasses.js)
-const FLYOVER = { mug: 13.4, lamp: 13.9, clock: 14.4, pens: 14.9, screen: 15.2, notebook: 15.8 };
+export const LAND_T = 16; // when the flying glasses touch the desk (see objects/glasses.js)
+export const SETTLED = LAND_T + 1.3; // after the little bounce: the desk copy takes over
+const FLYOVER = { mug: 12.6, lamp: 13.1, clock: 13.6, pens: 14.1, notebook: 16.1 };
 
 export function createProcess(stage, cfg) {
   const s = stage.add(cfg, document.getElementById('scene-process'));
@@ -60,19 +61,23 @@ export function createProcess(stage, cfg) {
   function scroll(tl, T) {
     const [a0, a1] = T.t12;
     const [b0] = T.process.build;
-    tl.fromTo(s.section, { autoAlpha: 0 }, { autoAlpha: 1, duration: 2.5, ease: 'power1.out' }, a0 + 3.5)
-      .fromTo(s.cam, { rotateX: 30, scale: 1.18, yPercent: 12 }, { rotateX: 0, scale: 1, yPercent: 0, duration: a1 - a0 - 3.5, ease: 'power3.out' }, a0 + 3.5)
-      .fromTo(desk, { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 5, ease: 'power3.out' }, a0 + 3.5);
+    tlRef = tl;
+    // the desk comes in while the letters of 01 are still flying off (no empty frame);
+    // the camera has settled before the glasses come down, so they land on the right spot
+    tl.fromTo(s.section, { autoAlpha: 0 }, { autoAlpha: 1, duration: 2, ease: 'power1.out' }, a0 + 2)
+      .fromTo(s.cam, { rotateX: 30, scale: 1.18, yPercent: 12 }, { rotateX: 0, scale: 1, yPercent: 0, duration: LAND_T - 2 - (a0 + 2), ease: 'power3.out' }, a0 + 2)
+      .fromTo(desk, { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 4.5, ease: 'power3.out' }, a0 + 2);
 
     ['plant', 'lamp', 'pens', 'clock', 'mug', 'swatches', 'notebook'].forEach((k, i) => {
-      tl.fromTo(obj[k], { y: -100 }, { y: 0, duration: 1.8, ease: 'bounce.out' }, a0 + 4.5 + i * 0.55)
-        .fromTo(obj[k], { opacity: 0 }, { opacity: 1, duration: 0.5 }, a0 + 4.5 + i * 0.55);
+      tl.fromTo(obj[k], { y: -100 }, { y: 0, duration: 1.8, ease: 'bounce.out' }, a0 + 3 + i * 0.5)
+        .fromTo(obj[k], { opacity: 0 }, { opacity: 1, duration: 0.5 }, a0 + 3 + i * 0.5);
     });
-    tl.set(obj.swatches, { rotate: -17 }, a0 + 4.4);
+    tl.set(obj.swatches, { rotate: -17 }, a0 + 2.9);
+    // the laptop screen switches on as soon as the laptop is on the desk
+    tl.fromTo(screen, { opacity: 0, filter: 'brightness(2.2)' }, { opacity: 1, filter: 'brightness(1)', duration: 1.6, ease: 'power2.out' }, a0 + 4.2);
 
-    // the glasses land: the flying copy hands over to this one
-    tl.fromTo(deskGlasses, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, LAND_T)
-      .fromTo(deskGlasses, { y: -18 }, { y: 0, duration: 1.4, ease: 'bounce.out' }, LAND_T);
+    // the glasses have landed and settled: the flying copy hands over to this one (same spot, no jump)
+    tl.fromTo(deskGlasses, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, SETTLED);
 
     tl.fromTo(the.chars, { yPercent: 108 }, { yPercent: 0, duration: 2.6, stagger: 0.3, ease: 'power4.out' }, b0)
       .fromTo(proc.root, { clipPath: 'inset(-10% 100% -10% -3%)' }, { clipPath: 'inset(-10% -3% -10% -3%)', duration: 4.5, ease: 'power1.inOut' }, b0 + 1.2)
@@ -88,8 +93,7 @@ export function createProcess(stage, cfg) {
     react(tl, obj.lamp, FLYOVER.lamp, { rotate: -2.6 });
     react(tl, obj.clock, FLYOVER.clock, { y: -7 }, 'bounce.out');
     react(tl, obj.pens, FLYOVER.pens, { rotate: 3.5 });
-    tl.fromTo(screen, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 2.5, ease: 'power3.out' }, FLYOVER.screen)
-      .to(obj.notebook, { y: -9, duration: 1.2, ease: 'power2.out' }, FLYOVER.notebook)
+    tl.to(obj.notebook, { y: -9, duration: 1.2, ease: 'power2.out' }, FLYOVER.notebook)
       .to(obj.notebook, { y: 0, duration: 2.2, ease: 'bounce.out' }, FLYOVER.notebook + 1.2)
       .to(obj.swatches, { rotate: 0, duration: 3, ease: 'back.out(1.6)' }, LAND_T + 1);
     react(tl, obj.plant, LAND_T + 1.8, { rotate: 4.5 });
@@ -100,9 +104,15 @@ export function createProcess(stage, cfg) {
       .to(s.section, { autoAlpha: 0, duration: 2.5, ease: 'power2.in' }, c0 + 3.5);
   }
 
+  // the desk follows the pointer only once the glasses lie on it (so they land exactly)
+  let tlRef = null;
   const fDesk = follower(desk, (nx, ny) => ({ rotateY: nx * 7, rotateX: -ny * 5, x: nx * 18 }), 1.1);
   const fText = follower(text, (nx, ny) => ({ x: nx * -16, y: ny * -10 }), 1.2);
-  function pointer(nx, ny) { fDesk(nx, ny); fText(nx, ny); }
+  function pointer(nx, ny) {
+    const t = tlRef ? tlRef.time() : 0;
+    const on = t > SETTLED && t < 40;
+    fDesk(on ? nx : 0, on ? ny : 0); fText(nx, ny);
+  }
   [...Object.values(obj), deskGlasses].forEach((o) => hoverLift(o, { scale: 1.06 }));
 
   return { s, scroll, pointer, titles: [...the.chars, ...proc.chars] };

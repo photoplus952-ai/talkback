@@ -49,7 +49,8 @@ export function createResult(stage, cfg) {
   const h = cfg.hinge;
   const ang = (Math.atan2(h.y1 - h.y0, h.x1 - h.x0) * 180) / Math.PI;
   lid.style.transformOrigin = `${(h.x0 + h.x1) / 2}px ${(h.y0 + h.y1) / 2}px`;
-  const lidOpen = (deg) => `rotate(${ang}deg) rotateX(${deg}deg) rotate(${-ang}deg)`;
+  // the lid opens as seen from the front: it grows up from the hinge line (2D, so the photo never distorts)
+  const lidOpen = (k) => `rotate(${ang}deg) scaleY(${k}) rotate(${-ang}deg)`;
   const pb = LAYERS['s3-phone'];
   phone.style.transformOrigin = `${cfg.phonePivot.x - pb.x}px ${cfg.phonePivot.y - pb.y}px`;
 
@@ -68,12 +69,13 @@ export function createResult(stage, cfg) {
     });
     tl.fromTo(c.lines.map((l) => l.firstChild), { yPercent: 110 }, { yPercent: 0, duration: 2, stagger: 0.4, ease: 'power3.out' }, b0 + 5)
       .fromTo(dev, { yPercent: 8, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 4, ease: 'power3.out' }, c0 + 5)
-      .fromTo(lid, { transform: lidOpen(82) }, { transform: lidOpen(0), duration: 4.5, ease: 'power2.inOut' }, b0 + 0.5)
-      // once open, drop the 3D transform so the screen is drawn flat and sharp
-      .set(lid, { transform: 'none' }, b0 + 5.02)
-      .fromTo(blank, { opacity: 0 }, { opacity: 1, duration: 1 }, b0 + 4.5)
-      .fromTo(blocks, { opacity: 0, y: 14, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1.3, stagger: 0.5, ease: 'power3.out' }, b0 + 5.2)
-      .fromTo(full, { opacity: 0 }, { opacity: 1, duration: 1 }, b0 + 5.2 + 0.5 * blocks.length + 0.8)
+      .fromTo(lid, { transform: lidOpen(0.06) }, { transform: lidOpen(1.025), duration: 2.6, ease: 'power3.out' }, b0 + 0.8)
+      .to(lid, { transform: lidOpen(1), duration: 1, ease: 'power2.inOut' }, b0 + 3.4)
+      .set(lid, { transform: 'none' }, b0 + 4.45)
+      // the screen is dark while it opens, then the site loads block by block
+      .fromTo(blank, { opacity: 1 }, { opacity: 1, duration: 0.01 }, b0)
+      .fromTo(blocks, { opacity: 0, y: 14, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 1.3, stagger: 0.5, ease: 'power3.out' }, b0 + 4.2)
+      .fromTo(full, { opacity: 0 }, { opacity: 1, duration: 1 }, b0 + 4.2 + 0.5 * blocks.length + 0.8)
       .fromTo(phone, { rotateY: -38, rotateZ: 4, x: 80, opacity: 0 }, { rotateY: 0, rotateZ: 0, x: 0, opacity: 1, duration: 4, ease: 'power3.out' }, b0 + 5.5)
       .fromTo(star, { y: 60, rotateY: -70, rotate: -14, opacity: 0, scale: 0.85 }, { y: 0, rotateY: 0, rotate: 0, opacity: 1, scale: 1, duration: 4, ease: 'back.out(1.3)' }, b0 + 4.5);
 

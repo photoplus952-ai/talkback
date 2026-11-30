@@ -1,7 +1,7 @@
 # Studio site: scroll story
 
-Five 1920×1080 scenes as one continuous, scroll-scrubbed story:
-You're welcome → to the process → and the result → ready TO SEE? → so let's TALK.
+Seven 1920×1080 scenes as one continuous, scroll-scrubbed story:
+You're welcome → to the process → and the result → ready TO SEE? → ON AIR (Channel 14) → what WE DO → so let's TALK.
 The blue sunglasses fly from scene 01 and land on the desk in scene 02.
 
 No build step. Serve the folder with any static server:
@@ -28,8 +28,11 @@ js/core/text.js         headlines (per-letter), Hebrew copy, taglines, badge
 js/scenes/welcome.js    01: letters rise; smile drawn; letters scatter on scroll
 js/scenes/process.js    02: desk builds; glasses land
 js/scenes/result.js     03: RESULT stamp + echoes; lid opens; screen loads
-js/scenes/works.js      04: justified wall, B&W → colour, spotlight viewer
-js/scenes/contact.js    05: handset drops on the title, form with thank-you state
+js/scenes/works.js      04: works in groups, B&W → colour, page glides up
+js/scenes/channel.js    05: Channel 14 on cobalt, works switch on like a TV
+js/scenes/skills.js     06: skill cards sliding sideways with the scroll
+js/scenes/contact.js    07: centred title + handset, centred form
+js/scenes/spotlight.js  the large view of a work (04 and 05)
 js/objects/glasses.js   the glasses' flight path (01 → 02)
 assets/scene/           glasses, smile, telephone cut-outs
 assets/works/           portfolio images and videos
@@ -39,7 +42,8 @@ assets/works/           portfolio images and videos
 * **Text / positions:** `js/config.js` (pixels of the 1920×1080 frame; phone
   layouts are in `layouts.mobile` of each scene).
 * **Pace:** `TIMING` and `ANCHORS` in `js/config.js` (one timeline, 0–100).
-* **Works:** `WORKS.items` in `js/config.js`.
+* **Works:** `WORKS.groups` (and `CHANNEL.items`) in `js/config.js`.
+* **Skills:** `SKILLS.items` in `js/config.js`.
 
 ## Libraries (CDN, pinned)
 GSAP 3.12.5 + ScrollTrigger · Lenis 1.1.13 · Google Fonts.

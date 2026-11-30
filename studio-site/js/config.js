@@ -1,5 +1,5 @@
 /**
- * Every text and position of the five screens.
+ * Every text and position of the seven screens.
  *
  * Units: pixels of the 1920x1080 Figma frames (file "The Flying Idea —
  * Studio Frames", page "עמוד 3"). Text positions are the top-left of the
@@ -105,9 +105,9 @@ export const RESULT = {
 export const WORKS = {
   id: 'works', index: '04', label: 'READY TO SEE?', bg: '#EEEEF8',
   layouts: { mobile: { crop: PORTRAIT, groups: {
-    head: P(134, 90, 70, 110, 1.35), copy: P(1100, 150, 120, 590, 1.25),
+    head: P(134, 90, 60, 40, 1.3), copy: P(1100, 150, 60, 470, 1.25),
   } } },
-  crop: { desktop: FULL, mobile: [60, 100, 1800, 950] },
+  crop: { desktop: FULL },
   badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
   title: [
     { text: 'ready', x: 138, y: 130, size: 116, ls: -5.8 },
@@ -115,47 +115,124 @@ export const WORKS = {
   ],
   tagline: { text: 'SELECTED WORKS', x: 1100, y: 150, size: 24, ls: 15.9, line: { y: 188, h: 3 } },
   copy: {
-    lines: ['כמה מהעבודות שאנחנו גאים בהן.', 'לחצו על עבודה כדי לראות אותה בגדול.'],
-    right: 1760, top: 220, size: 22, lh: 30, weight: 500, color: COLORS.bright,
+    lines: ['כמה מהעבודות שאנחנו גאים בהן, לפי תחום.', 'לחצו על עבודה כדי לראות אותה בגדול.'],
+    left: 1100, top: 220, size: 22, lh: 30, weight: 500, color: COLORS.bright,
   },
-  // the wall: every work whole, at its own proportions (ar = width / height)
-  wall: { desktop: { x: 120, y: 430, w: 1680, h: 600, rows: [6, 5] }, mobile: { x: 50, y: 760, w: 980, h: 1100, rows: [3, 3, 2, 3] } },
-  // the gallery: name / category show on hover and in the large view
-  items: [
-    { src: 'assets/works/w1.webp', name: 'טוב לדעת', cat: 'קמפיין פרינט', ar: 1 },
-    { src: 'assets/works/w2.webp', name: 'FOREVER', cat: 'פוסטר מוצר', ar: 0.707 },
-    { src: 'assets/works/v1.mp4', poster: 'assets/works/v1.jpg', name: 'תנחתו', cat: 'סרטון פרסומי', ar: 0.778 },
-    { src: 'assets/works/w3.webp', name: 'FOREVER', cat: 'פוסטר מוצר', ar: 0.922 },
-    { src: 'assets/works/w4.webp', name: 'KIRMORE', cat: 'פלאייר', ar: 1 },
-    { src: 'assets/works/w5.webp', name: 'CHUMI SHENELZON', cat: 'מיתוג', ar: 1.335 },
-    { src: 'assets/works/v2.mp4', poster: 'assets/works/v2.jpg', name: 'שיחה', cat: 'לוגו מונפש', ar: 1.778 },
-    { src: 'assets/works/w6.webp', name: 'CHUMI SHENELZON', cat: 'אתר', ar: 1.5 },
-    { src: 'assets/works/w7.webp', name: 'KIRMORE', cat: 'פלאייר', ar: 1.5 },
-    { src: 'assets/works/w8.webp', name: 'ערוץ 14', cat: 'קורס עברית', ar: 1.106 },
-    { src: 'assets/works/w9.webp', name: 'ערוץ 14', cat: 'מוצרי קידום', ar: 0.592 },
+  // the works, in groups. ar = width / height (every work is shown whole)
+  groups: [
+    { en: 'PRINT & ADS', he: 'פרינט ופרסום', items: [
+      { src: 'assets/works/w1.webp', name: 'טוב לדעת', cat: 'קמפיין פרינט', ar: 1 },
+      { src: 'assets/works/w2.webp', name: 'FOREVER', cat: 'פוסטר מוצר', ar: 0.707 },
+      { src: 'assets/works/w3.webp', name: 'FOREVER', cat: 'פוסטר מוצר', ar: 0.922 },
+      { src: 'assets/works/w4.webp', name: 'KIRMORE', cat: 'פלאייר', ar: 1 },
+      { src: 'assets/works/w7.webp', name: 'KIRMORE', cat: 'פלאייר', ar: 1.5 },
+    ] },
+    { en: 'BRANDING & WEB', he: 'מיתוג ואתרים', items: [
+      { src: 'assets/works/w5.webp', name: 'CHUMI SHENELZON', cat: 'מיתוג', ar: 1.335 },
+      { src: 'assets/works/w6.webp', name: 'CHUMI SHENELZON', cat: 'אתר', ar: 1.5 },
+    ] },
+    { en: 'MOTION', he: 'וידאו ואנימציה', items: [
+      { src: 'assets/works/v1.mp4', poster: 'assets/works/v1.jpg', name: 'תנחתו', cat: 'סרטון פרסומי', ar: 0.778 },
+      { src: 'assets/works/v2.mp4', poster: 'assets/works/v2.jpg', name: 'שיחה', cat: 'לוגו מונפש', ar: 1.778 },
+    ] },
   ],
+  // how the groups sit: each line is one justified row; {g, n} = n works of group g
+  // (all rows share the title's left edge x and the page's right edge x + w)
+  gallery: {
+    desktop: { x: 138, y: 450, w: 1644, gap: 18, groupGap: 70, label: 64, lineGap: 56, bottom: 60,
+      lines: [[{ g: 0, n: 5 }], [{ g: 1, n: 2 }, { g: 2, n: 2 }]] },
+    mobile: { x: 60, y: 760, w: 960, gap: 16, groupGap: 0, label: 80, lineGap: 40, bottom: 260,
+      lines: [[{ g: 0, n: 3 }], [{ g: 0, n: 2 }], [{ g: 1, n: 2 }], [{ g: 2, n: 2 }]] },
+  },
 };
 
 /* ---------------------------------------------------------------- 05 */
-export const CONTACT = {
-  id: 'contact', index: '05', label: 'SO LET’S TALK', bg: '#F1F1F7',
+export const CHANNEL = {
+  id: 'channel', index: '05', label: 'ON AIR', bg: '#0024AA',
   layouts: { mobile: { crop: PORTRAIT, groups: {
-    head: P(132, 150, 60, 120, 0.86), info: P(138, 790, 70, 640, 1.25), form: P(1300, 220, 120, 950, 1.75),
+    head: P(138, 150, 60, 110, 1.05), works: P(880, 160, 30, 960, 1.1),
   } } },
   crop: { desktop: FULL },
-  badge: { x: 139, y: 150, size: 41, num: { x: 192, y: 158, size: 24 } },
-  // the same build as 01: a huge two-line title with the blue object on it
+  badge: { x: 138, y: 150, size: 41, num: { x: 191, y: 158, size: 24 } },
+  live: { x: 260, y: 150, text: 'LIVE' },
   title: [
-    { text: 'so let’s', x: 140, y: 196, size: 180, ls: -9 },
-    { text: 'TALK', x: 132, y: 372, size: 300, ls: -15 },
+    { text: 'ON', x: 128, y: 196, size: 300, ls: -15, color: '#FFFFFF' },
+    { text: 'AIR', x: 128, y: 470, size: 300, ls: -15, color: '#FFFFFF' },
   ],
-  // the handset rests on the title, the smile hangs under it like on 01
-  phone: { src: 'assets/scene/phone.png', x: 770, y: 86, w: 500 },
-  smile: { x: 1000, y: 402, w: 230 },
-  tagline: { text: 'LET’S MAKE IT HAPPEN', x: 138, y: 790, size: 26, w: 700, line: { y: 830, h: 4 } },
+  tagline: { text: 'CHANNEL 14', x: 138, y: 820, size: 26, w: 520, color: '#FFFFFF', line: { y: 860, h: 4 } },
   copy: {
-    lines: ['יש לכם רעיון? בואו נדבר.', 'נשמח לשמוע על הפרויקט הבא שלכם.'],
-    left: 139, top: 870, size: 24, lh: 34, weight: 500, color: COLORS.bright,
+    lines: ['פרויקט נבחר: עיצוב עבור ערוץ 14.', 'קורס עברית, מוצרי קידום ועוד.'],
+    left: 138, top: 892, size: 24, lh: 34, weight: 500, color: '#DCE3FF',
+  },
+  items: [
+    { src: 'assets/works/w8.webp', name: 'ערוץ 14', cat: 'קורס עברית', ar: 1.106, x: 880, y: 250, w: 640, rot: -3 },
+    { src: 'assets/works/w9.webp', name: 'ערוץ 14', cat: 'מוצרי קידום', ar: 0.592, x: 1400, y: 160, w: 400, rot: 4 },
+  ],
+};
+
+/* ---------------------------------------------------------------- 06 */
+export const SKILLS = {
+  id: 'skills', index: '06', label: 'WHAT WE DO', bg: '#EEEEF8',
+  layouts: { mobile: { crop: PORTRAIT, groups: {
+    head: P(138, 110, 60, 110, 1.25),
+  } } },
+  crop: { desktop: FULL },
+  badge: { x: 138, y: 110, size: 41, num: { x: 191, y: 118, size: 24 } },
+  title: [
+    { text: 'what', x: 138, y: 150, size: 116, ls: -5.8 },
+    { text: 'WE DO', x: 132, y: 252, size: 162, ls: -8 },
+  ],
+  tagline: { text: 'SKILLS & TOOLS', x: 1100, y: 170, size: 24, ls: 15.9, line: { y: 208, h: 3 } },
+  copy: {
+    lines: ['כל מה שצריך כדי שרעיון יהפוך לעיצוב שעובד.', 'גללו כדי לראות את כל היכולות.'],
+    left: 1100, top: 240, size: 22, lh: 30, weight: 500, color: COLORS.bright,
+  },
+  // the cards row (frame px); it slides sideways with the scroll
+  cards: {
+    desktop: { x: 138, y: 470, w: 400, h: 480, gap: 28, view: 1644 },
+    mobile: { x: 60, y: 600, w: 700, h: 1000, gap: 32, view: 960 },
+  },
+  items: [
+    { en: 'UX / UI', he: 'אפיון ועיצוב UX/UI', line: 'מערכות ואפליקציות שנוח ונעים להשתמש בהן.' },
+    { en: 'WEB', he: 'עיצוב ובניית אתרים', line: 'מהסקיצה הראשונה ועד אתר חי ועובד.' },
+    { en: 'COPY', he: 'קופי וכתיבה שיווקית', line: 'מילים שמדברות לקהל ומביאות תוצאות.' },
+    { en: 'BRANDING', he: 'מיתוג ועיצוב חזותי חזק', line: 'זהות ברורה ובולטת שזוכרים.' },
+    { en: 'ART', he: 'ארט וקריאייטיב', line: 'רעיונות מקוריים שתופסים את העין.' },
+    { en: 'ADOBE', he: 'שליטה מלאה בתוכנות Adobe', line: 'פוטושופ, אילוסטרייטור, אינדיזיין, אפטר אפקטס ועוד.' },
+    { en: 'MOTION', he: 'וידאו ואנימציה', line: 'סרטונים, לוגו מונפש ותוכן שזז.' },
+    { en: 'STRATEGY', he: 'אסטרטגיית פרסום, שיווק ומכירות', line: 'תכנון קמפיינים שמביאים לקוחות.' },
+    { en: 'AI', he: 'בינה מלאכותית', line: 'כלים חכמים שמזרזים ומעשירים את העבודה.' },
+    { en: 'PRINT', he: 'פרינט והכנה לדפוס', line: 'קבצים מוכנים לדפוס, מדויקים עד המילימטר.' },
+  ],
+};
+
+/* ---------------------------------------------------------------- 07 */
+export const CONTACT = {
+  id: 'contact', index: '07', label: 'SO LET’S TALK', bg: '#F1F1F7',
+  layouts: { mobile: { crop: PORTRAIT, groups: {
+    head: [540 - 960 * 0.82, 190, 0.82], form: [540 - 960 * 1.75, -260, 1.75],
+  } } },
+  crop: { desktop: FULL },
+  // everything is centred on the page (cx); y = top of each line
+  cx: 960,
+  badge: { y: 40, size: 41, num: { size: 24 } },
+  title: [
+    { text: 'so let’s', y: 84, size: 120, ls: -6 },
+    { text: 'TALK', y: 186, size: 250, ls: -12 },
+  ],
+  // the handset rests on the top-right of TALK, the smile hangs under it
+  phone: { src: 'assets/scene/phone.png', dx: 300, y: 124, w: 300 },
+  smile: { dx: 130, y: 440, w: 150 },
+  form: {
+    y: 562, w: 900, mobileW: 560,
+    title: 'יש לכם רעיון? בואו נדבר.',
+    fields: [
+      { id: 'name', label: 'שם מלא', type: 'text', autocomplete: 'name', half: true },
+      { id: 'reach', label: 'טלפון או אימייל', type: 'text', autocomplete: 'email', half: true },
+      { id: 'msg', label: 'ספרו לנו על הפרויקט', type: 'textarea' },
+    ],
+    send: 'שליחה',
+    sent: 'תודה! ההודעה נשלחה, נחזור אליכם בקרוב.',
   },
   // placeholders until the real details are provided
   details: [
@@ -163,39 +240,31 @@ export const CONTACT = {
     { key: 'PHONE', value: '[טלפון]' },
     { key: 'INSTAGRAM', value: '[אינסטגרם]' },
   ],
-  detailsBox: { x: 139, y: 970 },
-  // the form: real fields; sending needs a form service (see README)
-  form: {
-    x: 1300, y: 220, w: 480,
-    title: 'השאירו פרטים ונחזור אליכם',
-    fields: [
-      { id: 'name', label: 'שם מלא', type: 'text', autocomplete: 'name' },
-      { id: 'reach', label: 'טלפון או אימייל', type: 'text', autocomplete: 'email' },
-      { id: 'msg', label: 'ספרו לנו על הפרויקט', type: 'textarea' },
-    ],
-    send: 'שליחה',
-    sent: 'תודה! ההודעה נשלחה, נחזור אליכם בקרוב.',
-  },
 };
-
-export const SCENES = [WELCOME, PROCESS, RESULT, WORKS, CONTACT];
+export const SCENES = [WELCOME, PROCESS, RESULT, WORKS, CHANNEL, SKILLS, CONTACT];
 
 /**
  * Scroll script: one master timeline, 0..100, scrubbed by scroll.
  * rest = the moment each screen is shown exactly as designed.
  */
 export const TIMING = {
-  total: 100,
-  scrollLength: 10, // viewport heights
+  total: 131,
+  scrollLength: 14, // viewport heights
   t12: [4, 17],
-  process: { build: [11, 22], rest: 25 },
-  t23: [28, 37],
-  result: { build: [34, 46], rest: 48 },
-  t34: [51, 58],
-  works: { build: [56, 64], colour: [62, 76], rest: 80 },
-  t45: [86, 91],
-  contact: { build: [88, 97], rest: 99 },
+  process: { build: [8, 20], rest: 23 },
+  t23: [27, 36],
+  result: { build: [33, 45], rest: 47 },
+  t34: [50, 57],
+  works: { build: [55, 62], rest: 63, pan: [64, 77], colour: [60, 76] },
+  t4c: [80, 86],
+  channel: { build: [83, 92], rest: 94 },
+  tcs: [97, 102],
+  skills: { build: [100, 105], rest: 106, slide: [107, 117] },
+  tsc: [119, 124],
+  contact: { build: [121, 128], rest: 130 },
 };
 
 // resting moments used by the soft scroll lock and by the navigation
-export const ANCHORS = [0, TIMING.process.rest, TIMING.result.rest, TIMING.works.rest, TIMING.contact.rest];
+export const ANCHORS = [0, TIMING.process.rest, TIMING.result.rest, TIMING.works.rest, TIMING.channel.rest, TIMING.skills.rest, TIMING.contact.rest];
+// stretches where the scroll moves content (gallery, cards): no snapping inside
+export const FREE = [[TIMING.works.rest + 0.5, TIMING.works.pan[1] + 1.5], [TIMING.skills.rest + 0.5, TIMING.skills.slide[1] + 1.5]];

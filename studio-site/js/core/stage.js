@@ -68,7 +68,7 @@ export class Stage {
         el.style.transform = dx || dy || k !== 1 ? `translate3d(${dx}px, ${dy}px, 0) scale(${k})` : '';
       }
       const [cx, cy, cw, ch] = (lay && lay.crop) || s.cfg.crop[this.mode] || s.cfg.crop.desktop;
-      const h = staticMode ? s.section.clientHeight || vh : vh;
+      const h = vh; // tall static sections keep their top aligned with the first screen
       const availW = vw * (1 - pad.x * 2);
       const availH = h * (1 - pad.top - pad.bottom);
       const sc = Math.min(availW / cw, availH / ch);

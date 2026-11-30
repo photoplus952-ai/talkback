@@ -1,13 +1,15 @@
 /**
- * Boot: builds the five screens and the flying glasses, and one master
+ * Boot: builds the seven screens and the flying glasses, and one master
  * timeline that the scroll scrubs (so everything plays backwards too).
  */
-import { SCENES, TIMING, ANCHORS, WELCOME, PROCESS, RESULT, WORKS, CONTACT } from './config.js';
+import { SCENES, TIMING, ANCHORS, FREE, WELCOME, PROCESS, RESULT, WORKS, CHANNEL, SKILLS, CONTACT } from './config.js';
 import { Stage } from './core/stage.js';
 import { createWelcome } from './scenes/welcome.js';
 import { createProcess } from './scenes/process.js';
 import { createResult } from './scenes/result.js';
 import { createWorks } from './scenes/works.js';
+import { createChannel } from './scenes/channel.js';
+import { createSkills } from './scenes/skills.js';
 import { createContact } from './scenes/contact.js';
 import { Glasses } from './objects/glasses.js';
 
@@ -23,8 +25,10 @@ const welcome = createWelcome(stage, WELCOME);
 const process = createProcess(stage, PROCESS);
 const result = createResult(stage, RESULT);
 const works = createWorks(stage, WORKS);
+const channel = createChannel(stage, CHANNEL);
+const skills = createSkills(stage, SKILLS);
 const contact = createContact(stage, CONTACT);
-const scenes = [welcome, process, result, works, contact];
+const scenes = [welcome, process, result, works, channel, skills, contact];
 
 /* reference overlay: ?ref=1 or Alt+R */
 function refOverlay(on) {
@@ -57,6 +61,8 @@ function trySnap() {
   if (!introDone || !lenis) return;
   const span = st.end - st.start;
   const t = ((lenis.scroll - st.start) / span) * TIMING.total;
+  // inside the gallery / the cards the scroll moves content: never pull back
+  if (FREE.some(([a, b]) => t > a && t < b)) return;
   let best = null;
   for (const a of snapPoints) if (Math.abs(t - a) < 6 && (best === null || Math.abs(t - a) < Math.abs(t - best))) best = a;
   if (best === null || Math.abs(t - best) < 0.2) return;
@@ -115,7 +121,7 @@ if (!reduced) {
 
 /* headline letters lean toward the pointer (left/top offsets: GSAP owns transform) */
 const MAGNET = [
-  [-1, 6, welcome], [20, 30, process], [42, 52, result], [56, 88, works], [94, 101, contact],
+  [-1, 6, welcome], [18, 28, process], [42, 51, result], [58, 80, works], [88, 98, channel], [102, 120, skills], [124, 132, contact],
 ].map(([from, to, sc], gi) => ({ from, to, id: SCENES[gi].id, items: sc.titles.map((e) => ({ e, x: 0, y: 0 })), dirty: false }));
 function magnet(t) {
   for (const g of MAGNET) {
