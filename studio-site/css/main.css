@@ -380,3 +380,16 @@ html.is-static .desk-glasses { visibility: visible !important; }
 .ct-mobile .ct-intro { font-size: 34px; } .ct-mobile .ct-link .k { width: 220px; font-size: 24px; } .ct-mobile .ct-link .v { font-size: 64px; }
 .ct-mobile .ct-form { flex-wrap: wrap; } .ct-mobile .ct-form .field { flex-basis: 100%; } .ct-mobile .ct-form .cta { font-size: 30px; padding: 22px 44px; }
 .ct-mobile .field .lab { font-size: 30px; } .ct-mobile .field input { font-size: 34px; }
+
+/* ---------------- 03 the code-drawn laptop (straight front view) ---------------- */
+.lap { position: absolute; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 46px 40px rgba(10,18,64,.32)); }
+.lap-lid { position: relative; width: 87%; padding: 15px 15px 27px; border-radius: 26px 26px 8px 8px; background: linear-gradient(#202128, #121318);
+  box-shadow: inset 0 0 0 2px #3a3c46, inset 0 0 0 4px #15161b; }
+.lap-cam { position: absolute; left: 50%; top: 5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #34363f; }
+.lap-scr { position: relative; aspect-ratio: 16 / 10; border-radius: 5px; overflow: hidden; background: #fff; }
+.lap-scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.lap-dark { position: absolute; inset: 0; background: #0c0d12; }
+.lap-glare { position: absolute; inset: 0; width: 60%; background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.45) 50%, transparent 80%); mix-blend-mode: screen; pointer-events: none; }
+.lap-base { position: relative; width: 100%; height: 30px; margin-top: -1px; border-radius: 3px 3px 26px 26px / 3px 3px 22px 22px;
+  background: linear-gradient(#f1f2f6 0%, #d6d8e0 45%, #a9acb7 100%); box-shadow: inset 0 2px 0 #ffffff; }
+.lap-base i { position: absolute; left: 50%; top: 0; width: 140px; height: 10px; margin-left: -70px; border-radius: 0 0 12px 12px; background: linear-gradient(#c3c6cf, #d9dbe2); }

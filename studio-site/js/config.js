@@ -39,7 +39,7 @@ export const WELCOME = {
   badge: { x: 156, y: 236, size: 60, num: { x: 234, y: 248, size: 35 } },
   copy: {
     lines: ['שלום ואיזה כיף שבאתם!', 'כמה כותרות קצרות ואנחנו לגמרי שם.', 'מוכנים?'],
-    left: 395, top: 244, size: 20, lh: 25, weight: 500, color: COLORS.bright,
+    left: 395, top: 236, size: 20, lh: 29, weight: 500, color: COLORS.bright,
   },
   title: [
     { text: 'You’re', x: 150, y: 288, size: 278, ls: -21 },
@@ -63,7 +63,7 @@ export const PROCESS = {
   badge: { x: 147, y: 370, size: 41, num: { x: 200, y: 380, size: 24 } },
   copy: {
     lines: ['לתהליך נכון יש משקל חשוב.', 'להבין מה צריך ומה נכון לנו עסקית, ואיך אנחנו עובדים חכם.', 'חושבים את זה, בונים את זה, ומעצבים מוצר יפה. נכון.'],
-    left: 146, top: 428, size: 20, lh: 26, weight: 500, color: COLORS.bright,
+    left: 146, top: 418, size: 20, lh: 29, weight: 500, color: COLORS.bright,
   },
   title: [
     { text: 'TO THE', x: 143, y: 511, size: 150, ls: -16 },
@@ -81,7 +81,7 @@ export const PROCESS = {
 export const RESULT = {
   id: 'result', index: '03', label: 'THE RESULT', bg: '#ECEDFA', ref: 'tools/ref/new-03.jpg',
   layouts: { mobile: { crop: PORTRAIT, groups: {
-    type: P(138, 284, 70, 200, 1.3), devices: P(835, 290, 78, 850, 1.3), copy: P(1533, 553, 624, 1690, 1.6),
+    type: P(138, 284, 70, 200, 1.3), devices: P(870, 330, 60, 850, 1.3), copy: P(1533, 553, 624, 1690, 1.6),
   } } },
   crop: { desktop: FULL, mobile: [110, 270, 1700, 700] },
   badge: { x: 140, y: 206, size: 41, num: { x: 193, y: 214, size: 24 } },
@@ -93,12 +93,12 @@ export const RESULT = {
   ],
   copy: {
     lines: ['וכאן נכנס עיצוב טוב', 'כשזה קורה, התוצאה מדברת', 'לבד. אנחנו כאן כדי לתת לה', 'את השפה שלה.'],
-    right: 1774, top: 553, size: 20, lh: 25, weight: 500, color: COLORS.bright,
+    right: 1774, top: 553, size: 20, lh: 29, weight: 500, color: COLORS.bright,
   },
   // device photo layers: frame px = x + refX * scale
   devices: { x: 648, y: -260, scale: 0.848 },
-  hinge: { x0: 300, y0: 1127, x1: 840, y1: 1083 },
-  phonePivot: { x: 860, y: 1160 },
+  // the code-drawn laptop, in the devices layer's px (the phone stands in front of its right side)
+  laptop: { x: 290, y: 710, w: 720 },
 };
 
 /* ---------------------------------------------------------------- 04 */
