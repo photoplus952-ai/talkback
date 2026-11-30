@@ -182,24 +182,23 @@ export const SKILLS = {
     { text: 'what', x: 138, y: 150, size: 116, ls: -5.8 },
     { text: 'WE DO', x: 132, y: 252, size: 162, ls: -8 },
   ],
-  tagline: { text: 'SKILLS & TOOLS', x: 1100, y: 170, size: 24, ls: 15.9, line: { y: 208, h: 3 } },
+  tagline: { text: 'SKILLS & TOOLS', x: 138, y: 470, size: 24, ls: 15.9, line: { y: 508, h: 3 } },
   copy: {
-    lines: ['כל מה שצריך כדי שרעיון יהפוך לעיצוב שעובד.', 'כלים: Adobe ובינה מלאכותית.', 'העבירו את העכבר על תחום כדי לראות דוגמה.'],
-    left: 1100, top: 240, size: 22, lh: 30, weight: 500, color: COLORS.bright,
+    lines: ['כל מה שצריך כדי שרעיון יהפוך לעיצוב שעובד.', 'כלים: Adobe ובינה מלאכותית.', 'לחצו על תחום כדי לפתוח אותו.'],
+    left: 138, top: 540, size: 22, lh: 32, weight: 500, color: COLORS.bright,
   },
-  // six tiles, 3 x 2 on a computer, one column on phones (frame px)
-  grid: {
-    desktop: { x: 138, y: 450, w: 1644, cols: 3, gap: 28, h: 262, bottom: 0 },
-    mobile: { x: 60, y: 520, w: 960, cols: 1, gap: 28, h: 300, bottom: 280 },
+  // the index (frame px): beside the title on a computer, under it on phones
+  list: {
+    desktop: { x: 760, y: 118, w: 1022 },
+    mobile: { x: 60, y: 830, w: 960, bottom: 280 },
   },
-  // the skills, merged so nothing repeats; `inc` = what each one covers
   items: [
-    { en: 'BRANDING', he: 'מיתוג וקריאייטיב', inc: 'לוגו, זהות חזותית, ארט ורעיונות', img: 'assets/works/w5.webp' },
-    { en: 'DIGITAL', he: 'אתרים ו־UX/UI', inc: 'אפיון, עיצוב ובניית אתרים ואפליקציות', img: 'assets/works/w6.webp' },
-    { en: 'BROADCAST', he: 'עיצוב לשידור', inc: 'מסכים, סטים ושפה גרפית לאולפן', img: 'assets/works/w8.webp' },
-    { en: 'MOTION', he: 'וידאו, אנימציה וצילום', inc: 'סרטונים, לוגו מונפש, צילומי תדמית וסושיאל', img: 'assets/works/v1.jpg' },
-    { en: 'MARKETING', he: 'אסטרטגיה וקופי', inc: 'תכנון קמפיינים וכתיבה שיווקית שמוכרת', img: 'assets/works/w1.webp' },
-    { en: 'PRINT', he: 'פרינט ודפוס', inc: 'פלאיירים, פוסטרים וקבצים מוכנים לדפוס', img: 'assets/works/w4.webp' },
+    { en: 'BRANDING', he: 'מיתוג וקריאייטיב', line: 'זהות חזותית שזוכרים, מהרעיון ועד השפה המלאה.', chips: ['לוגו', 'זהות חזותית', 'ארט', 'קריאייטיב'], img: 'assets/works/w5.webp' },
+    { en: 'DIGITAL', he: 'אתרים ו־UX/UI', line: 'אתרים ואפליקציות שנוח ונעים להשתמש בהם.', chips: ['אפיון', 'UX/UI', 'עיצוב אתרים', 'בניית אתרים'], img: 'assets/works/w6.webp' },
+    { en: 'BROADCAST', he: 'עיצוב לשידור', line: 'כל מה שרואים על המסך ובאולפן.', chips: ['מסכי שידור', 'סטים לאולפן', 'שפת אולפן', 'פתיחים'], img: 'assets/works/w8.webp' },
+    { en: 'MOTION', he: 'וידאו, אנימציה וצילום', line: 'תוכן שזז ומספר סיפור.', chips: ['סרטונים', 'לוגו מונפש', 'צילומי תדמית', 'סושיאל'], img: 'assets/works/v1.jpg' },
+    { en: 'MARKETING', he: 'אסטרטגיה וקופי', line: 'קמפיינים ומילים שמביאים לקוחות.', chips: ['אסטרטגיה', 'שיווק ומכירות', 'קופי'], img: 'assets/works/w1.webp' },
+    { en: 'PRINT', he: 'פרינט ודפוס', line: 'מודפס, מדויק ומוכן לדפוס.', chips: ['פלאיירים', 'פוסטרים', 'הכנה לדפוס'], img: 'assets/works/w4.webp' },
   ],
 };
 
