@@ -184,34 +184,22 @@ export const SKILLS = {
   ],
   tagline: { text: 'SKILLS & TOOLS', x: 1100, y: 170, size: 24, ls: 15.9, line: { y: 208, h: 3 } },
   copy: {
-    lines: ['כל מה שצריך כדי שרעיון יהפוך לעיצוב שעובד.', 'העבירו את העכבר על יכולת כדי לראות דוגמה.'],
+    lines: ['כל מה שצריך כדי שרעיון יהפוך לעיצוב שעובד.', 'כלים: Adobe ובינה מלאכותית.', 'העבירו את העכבר על תחום כדי לראות דוגמה.'],
     left: 1100, top: 240, size: 22, lh: 30, weight: 500, color: COLORS.bright,
   },
-  // the list: three groups side by side (one column on phones); frame px
-  list: {
-    desktop: { x: 138, y: 420, w: 1644, cols: 3, colGap: 56, head: 70, row: 100, bottom: 0 },
-    mobile: { x: 60, y: 520, w: 960, cols: 1, colGap: 0, head: 96, row: 132, gapAfter: 40, bottom: 300 },
+  // six tiles, 3 x 2 on a computer, one column on phones (frame px)
+  grid: {
+    desktop: { x: 138, y: 450, w: 1644, cols: 3, gap: 28, h: 262, bottom: 0 },
+    mobile: { x: 60, y: 520, w: 960, cols: 1, gap: 28, h: 300, bottom: 280 },
   },
-  groups: [
-    { en: 'DESIGN', he: 'עיצוב', items: [
-      { en: 'UX / UI', he: 'אפיון ועיצוב UX/UI', line: 'מערכות ואפליקציות שנוח ונעים להשתמש בהן.', img: 'assets/works/w6.webp' },
-      { en: 'WEB', he: 'עיצוב ובניית אתרים', line: 'מהסקיצה הראשונה ועד אתר חי ועובד.', img: 'assets/works/w6.webp' },
-      { en: 'BRANDING', he: 'מיתוג ועיצוב חזותי חזק', line: 'זהות ברורה ובולטת שזוכרים.', img: 'assets/works/w5.webp' },
-      { en: 'ART', he: 'ארט וקריאייטיב', line: 'רעיונות מקוריים שתופסים את העין.', img: 'assets/works/w2.webp' },
-      { en: 'ADOBE', he: 'שליטה מלאה בתוכנות Adobe', line: 'פוטושופ, אילוסטרייטור, אינדיזיין, אפטר אפקטס ועוד.', img: 'assets/works/w3.webp' },
-    ] },
-    { en: 'BROADCAST & VIDEO', he: 'שידור ווידאו', items: [
-      { en: 'STUDIO', he: 'עיצוב מסכים וסטים לאולפן', line: 'מסכי שידור ותפאורה לאולפני טלוויזיה.', img: 'assets/works/w8.webp' },
-      { en: 'BROADCAST', he: 'עיצוב ופיתוח שפת אולפן', line: 'שפה גרפית שלמה לשידור: פתיחים, כותרות ומעברים.', img: 'assets/works/v2.jpg' },
-      { en: 'MOTION', he: 'וידאו ואנימציה', line: 'סרטונים, לוגו מונפש ותוכן שזז.', img: 'assets/works/v1.jpg' },
-      { en: 'PHOTO', he: 'צילום תוכן, תדמית וסושיאל', line: 'צילומים שמספרים את הסיפור של המותג.', img: 'assets/works/w7.webp' },
-    ] },
-    { en: 'MARKETING & CONTENT', he: 'שיווק ותוכן', items: [
-      { en: 'STRATEGY', he: 'אסטרטגיית פרסום, שיווק ומכירות', line: 'תכנון קמפיינים שמביאים לקוחות.', img: 'assets/works/w1.webp' },
-      { en: 'COPY', he: 'קופי וכתיבה שיווקית', line: 'מילים שמדברות לקהל ומביאות תוצאות.', img: 'assets/works/w1.webp' },
-      { en: 'AI', he: 'בינה מלאכותית', line: 'כלים חכמים שמזרזים ומעשירים את העבודה.', img: 'assets/works/w4.webp' },
-      { en: 'PRINT', he: 'פרינט והכנה לדפוס', line: 'קבצים מוכנים לדפוס, מדויקים עד המילימטר.', img: 'assets/works/w4.webp' },
-    ] },
+  // the skills, merged so nothing repeats; `inc` = what each one covers
+  items: [
+    { en: 'BRANDING', he: 'מיתוג וקריאייטיב', inc: 'לוגו, זהות חזותית, ארט ורעיונות', img: 'assets/works/w5.webp' },
+    { en: 'DIGITAL', he: 'אתרים ו־UX/UI', inc: 'אפיון, עיצוב ובניית אתרים ואפליקציות', img: 'assets/works/w6.webp' },
+    { en: 'BROADCAST', he: 'עיצוב לשידור', inc: 'מסכים, סטים ושפה גרפית לאולפן', img: 'assets/works/w8.webp' },
+    { en: 'MOTION', he: 'וידאו, אנימציה וצילום', inc: 'סרטונים, לוגו מונפש, צילומי תדמית וסושיאל', img: 'assets/works/v1.jpg' },
+    { en: 'MARKETING', he: 'אסטרטגיה וקופי', inc: 'תכנון קמפיינים וכתיבה שיווקית שמוכרת', img: 'assets/works/w1.webp' },
+    { en: 'PRINT', he: 'פרינט ודפוס', inc: 'פלאיירים, פוסטרים וקבצים מוכנים לדפוס', img: 'assets/works/w4.webp' },
   ],
 };
 
