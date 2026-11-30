@@ -255,8 +255,8 @@ export const SCENES = [WELCOME, PROCESS, RESULT, WORKS, CHANNEL, SKILLS, CONTACT
  * rest = the moment each screen is shown exactly as designed.
  */
 export const TIMING = {
-  total: 128,
-  scrollLength: 14, // viewport heights
+  total: 136,
+  scrollLength: 15, // viewport heights
   t12: [4, 17],
   process: { build: [8, 20], rest: 23 },
   t23: [27, 36],
@@ -264,13 +264,13 @@ export const TIMING = {
   t34: [50, 57],
   works: { build: [55, 61], rest: 62 },
   t4m: [65, 70],
-  more: { build: [68, 73], rest: 74 },
-  t4c: [77, 83],
-  channel: { build: [80, 89], rest: 91 },
-  tcs: [94, 99],
-  skills: { build: [97, 102], rest: 103 },
-  tsc: [106, 111],
-  contact: { build: [108, 117], rest: 119 },
+  more: { build: [68, 73], rest: 76 }, // a long, calm stop: the gallery is used here
+  t4c: [85, 91],
+  channel: { build: [88, 97], rest: 99 },
+  tcs: [102, 107],
+  skills: { build: [105, 110], rest: 111 },
+  tsc: [114, 119],
+  contact: { build: [116, 125], rest: 127 },
 };
 
 export const ANCHORS = [0, TIMING.process.rest, TIMING.result.rest, TIMING.works.rest, TIMING.channel.rest, TIMING.skills.rest, TIMING.contact.rest];

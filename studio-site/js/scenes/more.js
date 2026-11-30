@@ -64,7 +64,7 @@ export function createMore(stage, cfg) {
   let sheet = null;
   function openAll() {
     if (!sheet) {
-      sheet = el('div', 'allw', document.body); sheet.hidden = true;
+      sheet = el('div', 'allw', document.body); sheet.hidden = true; sheet.setAttribute('data-lenis-prevent', '');
       sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'כל העבודות');
       sheet.innerHTML = `<div class="allw-top"><button class="pv-close" type="button">← BACK</button><span class="allw-t">ALL WORKS</span><span class="allw-n" dir="rtl">${cfg.items.length} עבודות</span></div><div class="allw-grid"></div>`;
       const grid = sheet.querySelector('.allw-grid');
@@ -100,6 +100,7 @@ export function createMore(stage, cfg) {
   let drag = null; let moved = 0; let resumeT = null;
   strip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(); });
   strip.addEventListener('pointerleave', () => { if (!drag) resume(); });
+  strip.addEventListener('dragstart', (e) => e.preventDefault());
   strip.addEventListener('pointerdown', (e) => { drag = { x: e.clientX }; moved = 0; goal = null; hold(); });
   addEventListener('pointermove', (e) => {
     if (!drag) return; const k = s.art.getBoundingClientRect().width / 1920 || 1;

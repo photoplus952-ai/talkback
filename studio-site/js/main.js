@@ -57,6 +57,11 @@ function buildTimeline() {
 
 /* soft lock: when scrolling stops near a resting moment, ease onto it */
 const snapPoints = [...ANCHORS, ...SNAPS].sort((a, b) => a - b);
+/* while a work, a project or the all-works sheet is open, the story behind must not scroll */
+new MutationObserver(() => {
+  if (!lenis) return;
+  if (root.classList.contains('spot-open')) lenis.stop(); else lenis.start();
+}).observe(root, { attributes: true, attributeFilter: ['class'] });
 let snapTimer = 0; let snapping = false;
 function queueSnap() { clearTimeout(snapTimer); if (!snapping && st) snapTimer = setTimeout(trySnap, 170); }
 function trySnap() {
@@ -66,7 +71,7 @@ function trySnap() {
   // inside the gallery / the cards the scroll moves content: never pull back
   if (FREE.some(([a, b]) => t > a && t < b)) return;
   let best = null;
-  for (const a of snapPoints) if (Math.abs(t - a) < 6 && (best === null || Math.abs(t - a) < Math.abs(t - best))) best = a;
+  for (const a of snapPoints) if (Math.abs(t - a) < 7 && (best === null || Math.abs(t - a) < Math.abs(t - best))) best = a;
   if (best === null || Math.abs(t - best) < 0.2) return;
   snapping = true;
   lenis.scrollTo(st.start + span * (best / TIMING.total), {
@@ -123,7 +128,7 @@ if (!reduced) {
 
 /* headline letters lean toward the pointer (left/top offsets: GSAP owns transform) */
 const MAGNET = [
-  [-1, 6, welcome], [18, 28, process], [42, 50, result], [58, 64, works], [86, 93, channel], [99, 105, skills], [114, 121, contact],
+  [-1, 6, welcome], [18, 28, process], [42, 50, result], [58, 64, works], [94, 101, channel], [107, 113, skills], [122, 129, contact],
 ].map(([from, to, sc], gi) => ({ from, to, id: SCENES[gi].id, items: sc.titles.map((e) => ({ e, x: 0, y: 0 })), dirty: false }));
 function magnet(t) {
   for (const g of MAGNET) {

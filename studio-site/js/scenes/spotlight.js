@@ -11,7 +11,7 @@ const q = (c) => box.querySelector(c);
 const isVideo = (it) => it.src.endsWith('.mp4');
 
 function build() {
-  box = el('div', 'pv', document.body); box.hidden = true;
+  box = el('div', 'pv', document.body); box.hidden = true; box.setAttribute('data-lenis-prevent', '');
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'פרויקט');
   box.innerHTML = `<div class="pv-top"><button class="pv-close" type="button">← ALL WORKS</button><span class="pv-count" aria-hidden="true"></span></div>
     <div class="pv-head"><div class="pv-num" aria-hidden="true"></div><div class="pv-name"></div><div class="pv-cat" dir="rtl" lang="he"></div></div>
