@@ -8,7 +8,7 @@
  */
 
 export const FONTS = {
-  display: "'Archivo Black', 'Archivo', 'Arial Black', sans-serif",
+  display: "'Archivo Black Fixed', 'Archivo Black', 'Archivo', 'Arial Black', sans-serif",
   text: "'Google Sans', 'Rubik', system-ui, sans-serif",
   latin: "'Google Sans', 'Google Sans Flex', 'Rubik', sans-serif",
 };
@@ -32,14 +32,14 @@ const P = (bx, by, X, Y, k) => [X - bx * k, Y - by * k, k];
 export const WELCOME = {
   id: 'welcome', index: '01', label: 'YOU’RE WELCOME', bg: '#F1F1F7', ref: 'tools/ref/new-01.png',
   layouts: { mobile: { crop: PORTRAIT, groups: {
-    head: P(185, 271, 70, 330, 1.6), title: P(150, 341, 70, 540, 0.71),
-    shades: P(1082, 313, 200, 930, 0.95), tag: P(199, 795, 90, 1480, 0.85),
+    head: P(185, 236, 70, 330, 1.6), title: P(150, 341, 70, 540, 0.71),
+    shades: P(1082, 313, 200, 930, 0.95), tag: P(199, 832, 90, 1480, 0.85),
   } } },
   crop: { desktop: FULL, mobile: [120, 240, 1790, 640] },
-  badge: { x: 156, y: 271, size: 60, num: { x: 234, y: 283, size: 35 } },
+  badge: { x: 156, y: 236, size: 60, num: { x: 234, y: 248, size: 35 } },
   copy: {
     lines: ['שלום ואיזה כיף שבאתם!', 'קצת בלה בלה בלה כמיטב המסורת', 'ועוד רגע אתם בפורטפוליו'],
-    left: 395, top: 286, size: 20, lh: 25, weight: 500, color: COLORS.bright,
+    left: 395, top: 244, size: 20, lh: 25, weight: 500, color: COLORS.bright,
   },
   title: [
     { text: 'You’re', x: 150, y: 288, size: 278, ls: -21 },
@@ -48,7 +48,7 @@ export const WELCOME = {
   // the smile under the glasses (drawn as a line, so it can be "signed")
   // the smile: a crescent like the rotated ')' in Figma (filled shape)
   smile: { x: 1411, y: 640, w: 245, h: 174 },
-  tagline: { text: 'IT ALL STARTS HERE', under: 2, x: 150, y: 795, size: 35, w: 940, line: { y: 838, h: 4 } },
+  tagline: { text: 'IT ALL STARTS HERE', under: 2, x: 150, y: 832, size: 35, w: 940, line: { y: 875, h: 4 } },
   // the glasses at rest (centre, width) — see objects/glasses.js
   glasses: { x: 1494, y: 491, w: 824 },
 };
@@ -57,19 +57,19 @@ export const WELCOME = {
 export const PROCESS = {
   id: 'process', index: '02', label: 'THE PROCESS', bg: '#EEEEF8', ref: 'tools/ref/new-02.jpg',
   layouts: { mobile: { crop: PORTRAIT, groups: {
-    text: P(143, 333, 70, 180, 1.25), desk: P(931, 197, 42, 880, 1.15),
+    text: P(143, 296, 70, 160, 1.25), desk: P(931, 197, 42, 880, 1.15),
   } } },
   crop: { desktop: FULL, mobile: [120, 300, 1720, 720] },
-  badge: { x: 147, y: 333, size: 41, num: { x: 200, y: 343, size: 24 } },
+  badge: { x: 147, y: 296, size: 41, num: { x: 200, y: 306, size: 24 } },
   copy: {
     lines: ['לפני שמתחילים, לתהליך נכון יש משקל חשוב.', 'להבין מה צריך ומה נכון לנו עסקית, ואיך אנחנו עובדים חכם.', 'חושבים את זה, בונים את זה, ומעצבים מוצר יפה. נכון.'],
-    left: 146, top: 432, size: 20, lh: 24, weight: 500, color: COLORS.bright,
+    left: 146, top: 384, size: 20, lh: 26, weight: 500, color: COLORS.bright,
   },
   title: [
     { text: 'TO THE', x: 143, y: 511, size: 150, ls: -16 },
     { text: 'PROCESS', x: 146, y: 648, size: 149, ls: -7.4 },
   ],
-  tagline: { text: 'FROM STRATEGY TO EXECUTION', x: 145, y: 790, size: 24, w: 734, line: { y: 826, h: 3 } },
+  tagline: { text: 'FROM STRATEGY TO EXECUTION', x: 145, y: 814, size: 24, w: 734, line: { y: 850, h: 3 } },
   // desk photo layers: frame px = deskX + refX * deskScale (layers are in the old frame's px)
   desk: { x: 931, y: 197, scale: 0.919, refY0: 826 },
   swatchPivot: { x: 186, y: 1318 },
@@ -115,34 +115,37 @@ export const WORKS = {
   ],
   tagline: { text: 'SELECTED WORKS', x: 1100, y: 150, size: 24, ls: 15.9, line: { y: 188, h: 3 } },
   copy: {
-    lines: ['כמה מהעבודות שאנחנו גאים בהן, לפי תחום.', 'לחצו על עבודה כדי לראות אותה בגדול.'],
+    lines: ['כמה מהפרויקטים שאנחנו גאים בהם.', 'לחצו על פרויקט כדי לראות את כולו.'],
     left: 1100, top: 220, size: 22, lh: 30, weight: 500, color: COLORS.bright,
   },
-  // the works, in groups. ar = width / height (every work is shown whole)
-  groups: [
-    { en: 'PRINT & ADS', he: 'פרינט ופרסום', items: [
-      { src: 'assets/works/w1.webp', name: 'טוב לדעת', cat: 'קמפיין פרינט', ar: 1 },
-      { src: 'assets/works/w2.webp', name: 'FOREVER', cat: 'פוסטר מוצר', ar: 0.707 },
-      { src: 'assets/works/w3.webp', name: 'FOREVER', cat: 'פוסטר מוצר', ar: 0.922 },
-      { src: 'assets/works/w4.webp', name: 'KIRMORE', cat: 'פלאייר', ar: 1 },
-      { src: 'assets/works/w7.webp', name: 'KIRMORE', cat: 'פלאייר', ar: 1.5 },
+  // the projects; a project can hold several pieces (ar = width / height)
+  projects: [
+    { name: 'CHUMI SHENELZON', cat: 'מיתוג ואתר', items: [
+      { src: 'assets/works/w5.webp', ar: 1.335, cap: 'מיתוג' },
+      { src: 'assets/works/w6.webp', ar: 1.5, cap: 'אתר' },
     ] },
-    { en: 'BRANDING & WEB', he: 'מיתוג ואתרים', items: [
-      { src: 'assets/works/w5.webp', name: 'CHUMI SHENELZON', cat: 'מיתוג', ar: 1.335 },
-      { src: 'assets/works/w6.webp', name: 'CHUMI SHENELZON', cat: 'אתר', ar: 1.5 },
+    { name: 'FOREVER', cat: 'פוסטרים למוצר', items: [
+      { src: 'assets/works/w2.webp', ar: 0.707 },
+      { src: 'assets/works/w3.webp', ar: 0.922 },
     ] },
-    { en: 'MOTION', he: 'וידאו ואנימציה', items: [
-      { src: 'assets/works/v1.mp4', poster: 'assets/works/v1.jpg', name: 'תנחתו', cat: 'סרטון פרסומי', ar: 0.778 },
-      { src: 'assets/works/v2.mp4', poster: 'assets/works/v2.jpg', name: 'שיחה', cat: 'לוגו מונפש', ar: 1.778 },
+    { name: 'שיחה', cat: 'לוגו מונפש', items: [
+      { src: 'assets/works/v2.mp4', poster: 'assets/works/v2.jpg', ar: 1.778 },
+    ] },
+    { name: 'טוב לדעת', cat: 'קמפיין פרינט', items: [
+      { src: 'assets/works/w1.webp', ar: 1 },
+    ] },
+    { name: 'KIRMORE', cat: 'פלאיירים', items: [
+      { src: 'assets/works/w4.webp', ar: 1 },
+      { src: 'assets/works/w7.webp', ar: 1.5 },
+    ] },
+    { name: 'תנחתו', cat: 'סרטון פרסומי', items: [
+      { src: 'assets/works/v1.mp4', poster: 'assets/works/v1.jpg', ar: 0.778 },
     ] },
   ],
-  // how the groups sit: each line is one justified row; {g, n} = n works of group g
-  // (all rows share the title's left edge x and the page's right edge x + w)
-  gallery: {
-    desktop: { x: 138, y: 450, w: 1644, gap: 18, groupGap: 70, label: 64, lineGap: 56, bottom: 60,
-      lines: [[{ g: 0, n: 5 }], [{ g: 1, n: 2 }, { g: 2, n: 2 }]] },
-    mobile: { x: 60, y: 760, w: 960, gap: 16, groupGap: 0, label: 80, lineGap: 40, bottom: 260,
-      lines: [[{ g: 0, n: 3 }], [{ g: 0, n: 2 }], [{ g: 1, n: 2 }], [{ g: 2, n: 2 }]] },
+  // the project cards: 3 x 2 on a computer, one column on phones (frame px)
+  grid: {
+    desktop: { x: 138, y: 414, w: 1644, cols: 3, gap: 26, h: 292, bottom: 0 },
+    mobile: { x: 60, y: 760, w: 960, cols: 1, gap: 32, h: 560, bottom: 280 },
   },
 };
 
@@ -184,19 +187,21 @@ export const SKILLS = {
   ],
   tagline: { text: 'SKILLS & TOOLS', x: 138, y: 470, size: 24, ls: 15.9, line: { y: 508, h: 3 } },
   copy: {
-    lines: ['כל מה שצריך כדי שרעיון יהפוך לעיצוב שעובד.', 'לחצו על תחום כדי לפתוח אותו.'],
-    left: 138, top: 540, size: 22, lh: 32, weight: 500, color: COLORS.bright,
+    lines: ['כל מה שצריך כדי שרעיון יהפוך לעיצוב שעובד.'],
+    left: 138, top: 530, size: 22, lh: 32, weight: 500, color: COLORS.bright,
   },
   // the tools, as tags under the copy
-  tools: { x: 138, y: 650, w: 560, groups: [
+  tools: { x: 820, y: 850, w: 962, groups: [
     { label: 'DESIGN TOOLS', tags: ['Figma', 'Photoshop', 'Illustrator', 'Premiere', 'After Effects'] },
     { label: 'AI TOOLS', tags: ['Claude Code', 'ChatGPT', 'ועוד'] },
   ] },
   // the index (frame px): beside the title on a computer, under it on phones
   list: {
-    desktop: { x: 760, y: 118, w: 1022 },
-    mobile: { x: 60, y: 1080, w: 960, bottom: 280 },
+    desktop: { x: 820, y: 120, w: 962, row: 112 },
+    mobile: { x: 60, y: 640, w: 960, row: 0, bottom: 300 },
   },
+  // the panel that describes the field under the pointer (computer only)
+  panel: { x: 138, y: 600, w: 560 },
   items: [
     { en: 'BRANDING', he: 'מיתוג וקריאייטיב', line: 'זהות חזותית שזוכרים, מהרעיון ועד השפה המלאה.', chips: ['לוגו', 'זהות חזותית', 'ארט', 'קריאייטיב'] },
     { en: 'DIGITAL', he: 'אתרים ו־UX/UI', line: 'אתרים ואפליקציות שנוח ונעים להשתמש בהם.', chips: ['אפיון', 'UX/UI', 'עיצוב אתרים', 'בניית אתרים', 'שפה דיגיטלית לסושיאל ורשתות', 'ייעול תהליכי עבודה ב־AI'] },

@@ -6,7 +6,7 @@
  */
 import { headline, copy, tagline, badge, el } from '../core/text.js';
 import { srHeading, follower } from './common.js';
-import { openSpot, playOnHover } from './spotlight.js';
+import { openProject, playOnHover } from './spotlight.js';
 
 export function createChannel(stage, cfg) {
   const s = stage.add(cfg, document.getElementById('scene-channel'));
@@ -28,7 +28,7 @@ export function createChannel(stage, cfg) {
     t.type = 'button';
     t.setAttribute('aria-label', `${it.name}, ${it.cat}. פתיחה בגדול`);
     t.innerHTML = `<span class="tv-in"><img src="${it.src}" alt="" loading="lazy" decoding="async"></span><span class="tv-flash"></span><span class="lbl" dir="rtl"><b>${it.name}</b> · ${it.cat}</span>`;
-    t.addEventListener('click', () => openSpot(cfg.items, i));
+    t.addEventListener('click', () => openProject([{ name: 'ערוץ 14', cat: 'קורס עברית ומוצרי קידום', items: cfg.items.map((x) => ({ ...x, cap: x.cat })) }], 0));
     playOnHover(t);
     return t;
   });
