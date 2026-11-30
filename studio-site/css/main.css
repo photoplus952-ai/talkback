@@ -145,28 +145,38 @@ html.spot-open { overflow: hidden; }
 .tv:focus-visible { outline: 4px solid #fff; outline-offset: 6px; }
 [data-layout='mobile'] .tv .lbl { opacity: 1; transform: none; font-size: 24px; }
 
-/* ---------------- 06 what we do: cards ---------------- */
-.cards { list-style: none; margin: 0; padding: 0; will-change: transform; }
-.card { position: absolute; border-radius: 28px; pointer-events: auto; }
-.card-in { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 36px; border-radius: 28px;
-  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
-.card:hover .card-in { transform: translateY(-14px) rotate(-1.2deg); box-shadow: 0 40px 60px -28px rgba(10,18,64,.5); }
-.card-0 .card-in { background: var(--cobalt-bright); color: #fff; }
-.card-1 .card-in { background: #fff; color: var(--cobalt); box-shadow: 0 1px 0 rgba(0,36,170,.08); }
-.card-2 .card-in { background: #D9E0FB; color: var(--cobalt); }
-.card-n { font: 500 22px 'Google Sans', sans-serif; letter-spacing: 3px; opacity: .8; }
-.card-en { margin-top: auto; font: 400 64px/0.95 'Archivo Black', sans-serif; letter-spacing: -2px; white-space: nowrap; }
-.card-he { margin-top: 22px; font: 700 26px/1.25 'Google Sans', 'Rubik', sans-serif; text-align: right; }
-.card-line { margin-top: 10px; font: 400 20px/1.4 'Google Sans', 'Rubik', sans-serif; text-align: right; opacity: .85; }
-.card-arrow { position: absolute; top: 30px; right: 30px; width: 46px; height: 46px; border-radius: 50%; border: 2px solid currentColor; opacity: .5; }
-.card-arrow::after { content: ''; position: absolute; left: 13px; top: 13px; width: 14px; height: 14px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
-[data-layout='mobile'] .card-in { padding: 56px; border-radius: 40px; }
-[data-layout='mobile'] .card { border-radius: 40px; }
-[data-layout='mobile'] .card-n { font-size: 34px; }
-[data-layout='mobile'] .card-en { font-size: 110px; }
-[data-layout='mobile'] .card-he { font-size: 46px; }
-[data-layout='mobile'] .card-line { font-size: 34px; }
-[data-layout='mobile'] .card-arrow { width: 72px; height: 72px; top: 50px; right: 50px; }
+/* ---------------- 06 what we do: the skills list ---------------- */
+.skills { position: absolute; left: 0; top: 0; }
+.sk-head { position: absolute; display: flex; align-items: baseline; gap: 14px; padding-top: 18px; color: var(--cobalt); overflow: hidden; }
+.sk-hn { font: 500 17px 'Google Sans', sans-serif; letter-spacing: 2px; color: var(--cobalt-bright); }
+.sk-hen { font: 500 17px 'Google Sans', sans-serif; letter-spacing: 4px; }
+.sk-hhe { margin-left: auto; font: 700 22px 'Google Sans', 'Rubik', sans-serif; }
+.sk-hl { position: absolute; left: 0; right: 0; bottom: 10px; height: 3px; background: var(--cobalt); }
+.sk-row { position: absolute; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 0 18px; overflow: hidden;
+  border-bottom: 1.5px solid rgba(0,36,170,.18); color: var(--cobalt); cursor: default; pointer-events: auto; outline: none; }
+.sk-fill { position: absolute; inset: 0; background: var(--cobalt-bright); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.7,0,.2,1); }
+.sk-en { position: relative; display: flex; font: 400 52px/1 'Archivo Black', sans-serif; letter-spacing: -1.5px; white-space: nowrap; }
+.sk-en .ch { display: inline-flex; flex-direction: column; height: 1em; overflow: hidden; }
+.sk-en .ch > span { display: block; height: 1em; transition: transform .5s cubic-bezier(.7,0,.2,1); transition-delay: calc(var(--i) * 22ms); }
+.sk-he { position: relative; font: 500 18px/1.3 'Google Sans', 'Rubik', sans-serif; color: var(--ink); text-align: left; transition: color .4s; }
+.sk-row.on .sk-fill, .sk-row:hover .sk-fill, .sk-row:focus-visible .sk-fill { transform: scaleX(1); }
+.sk-row.on .ch > span, .sk-row:hover .ch > span, .sk-row:focus-visible .ch > span { transform: translateY(-100%); color: #fff; }
+.sk-row.on .sk-he, .sk-row:hover .sk-he, .sk-row:focus-visible .sk-he { color: #DCE3FF; }
+.sk-pop { position: absolute; z-index: 5; width: 240px; pointer-events: none; opacity: 0; transform: rotate(-4deg) scale(.7); transform-origin: 30% 50%;
+  transition: opacity .3s, transform .45s cubic-bezier(.2,.8,.2,1); }
+.sk-pop.on { opacity: 1; transform: rotate(-4deg) scale(1); }
+.sk-pimg { display: block; width: 240px; height: 300px; border-radius: 18px; overflow: hidden; background: #DDE3FB; box-shadow: 0 34px 50px -22px rgba(10,18,64,.55); }
+.sk-pimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sk-pline { display: block; margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #fff; color: var(--cobalt); text-align: right;
+  font: 500 17px/1.35 'Google Sans', 'Rubik', sans-serif; box-shadow: 0 14px 24px -16px rgba(10,18,64,.5); }
+[data-layout='mobile'] .sk-hn, [data-layout='mobile'] .sk-hen { font-size: 24px; }
+[data-layout='mobile'] .sk-hhe { font-size: 34px; }
+[data-layout='mobile'] .sk-en { font-size: 68px; }
+[data-layout='mobile'] .sk-he { font-size: 30px; }
+[data-layout='mobile'] .sk-pop, [data-layout='mobile'] .sk-pimg { width: 300px; }
+[data-layout='mobile'] .sk-pimg { height: 360px; }
+[data-layout='mobile'] .sk-pline { font-size: 26px; }
+@media (prefers-reduced-motion: reduce) { .sk-fill, .sk-en .ch > span, .sk-pop { transition: none; } }
 
 /* ---------------- 07 contact ---------------- */
 .phone { filter: drop-shadow(0 30px 26px rgba(10,18,64,.22)); }
@@ -238,7 +248,6 @@ html.js:not(.ready) .viewport { opacity: 0; }
 /* ---------------- static / reduced motion ---------------- */
 html.is-static .viewport { position: relative; inset: auto; contain: none; overflow: visible; }
 html.is-static .scene { position: relative; height: 100vh; min-height: 540px; overflow: hidden; }
-html.is-static .scene .cards { transform: none !important; }
 html.is-static .scroller, html.is-static .fly-layer { display: none; }
 html.is-static .scene-nav::after { display: none; }
 html.is-static .desk-glasses { visibility: visible !important; }
