@@ -110,6 +110,10 @@ export const WORKS = {
   tagline: 'SELECTED WORKS',
   // the selected projects: one screen each. `word` is the huge name behind the works.
   projects: [
+    { word: 'FOREVER', name: 'FOREVER', cat: 'פרסומי מוצר', items: [
+      { src: 'assets/works/w2.webp', ar: 0.707 },
+      { src: 'assets/works/w3.webp', ar: 0.922 },
+    ] },
     { word: 'CHUMI', name: 'CHUMI SHENELZON', cat: 'קליניקת שנלזון · מיתוג מחדש ומעטפת שפה', items: [
       { src: 'assets/works/w5.webp', ar: 1.335, cap: 'מיתוג' },
       { src: 'assets/works/w6.webp', ar: 1.5, cap: 'אתר' },
@@ -117,10 +121,6 @@ export const WORKS = {
     { word: 'KIRMORE', name: 'KIRMORE', cat: 'טעימה מקמפיין פרסום', items: [
       { src: 'assets/works/w4.webp', ar: 1 },
       { src: 'assets/works/w7.webp', ar: 1.5 },
-    ] },
-    { word: 'FOREVER', name: 'FOREVER', cat: 'פרסומי מוצר', items: [
-      { src: 'assets/works/w2.webp', ar: 0.707 },
-      { src: 'assets/works/w3.webp', ar: 0.922 },
     ] },
   ],
   // where the works stand (frame px): side by side on a computer, one under the other on phones
@@ -167,18 +167,21 @@ export const CHANNEL = {
   crop: { desktop: FULL },
   badge: { x: 138, y: 150, size: 41, num: { x: 191, y: 158, size: 24 } },
   live: { x: 260, y: 150, text: 'LIVE' },
+  // a huge outlined 14 behind the works, and the megaphone calling out next to the title
+  big: null,
+  megaphone: { x: 560, y: 470, w: 300 },
   title: [
-    { text: 'ON', x: 128, y: 196, size: 300, ls: -15, color: '#FFFFFF' },
-    { text: 'AIR', x: 128, y: 470, size: 300, ls: -15, color: '#FFFFFF' },
+    { text: 'CHANNEL', x: 134, y: 214, size: 118, ls: -4, color: '#FFFFFF' },
+    { text: '14', x: 118, y: 300, size: 470, ls: -26, color: '#FFFFFF' },
   ],
-  tagline: { text: 'CHANNEL 14', x: 138, y: 820, size: 26, w: 520, color: '#FFFFFF', line: { y: 860, h: 4 } },
+  tagline: { text: 'ON AIR', x: 138, y: 820, size: 26, w: 300, color: '#FFFFFF', line: { y: 860, h: 4 } },
   copy: {
     lines: ['פרויקט נבחר: עיצוב עבור ערוץ 14.', 'קורס עברית, מוצרי קידום ועוד.'],
     left: 138, top: 892, size: 24, lh: 34, weight: 500, color: '#DCE3FF',
   },
   items: [
-    { src: 'assets/works/w8.webp', name: 'ערוץ 14', cat: 'קורס עברית', ar: 1.106, x: 880, y: 250, w: 640, rot: -3 },
-    { src: 'assets/works/w9.webp', name: 'ערוץ 14', cat: 'מוצרי קידום', ar: 0.592, x: 1400, y: 160, w: 400, rot: 4 },
+    { src: 'assets/works/w8.webp', name: 'ערוץ 14', cat: 'קורס עברית', ar: 1.106, x: 960, y: 270, w: 600, rot: -3 },
+    { src: 'assets/works/w9.webp', name: 'ערוץ 14', cat: 'מוצרי קידום', ar: 0.592, x: 1440, y: 170, w: 380, rot: 4 },
   ],
 };
 
@@ -196,8 +199,8 @@ export const SKILLS = {
   // left: the heading with its echo lines; right: the six fields in a 2 x 3 grid (frame px)
   title: { word1: 'what', word2: 'WE DO' },
   layout: {
-    desktop: { head: [138, 190], grid: [860, 190, 922, 2], cellH: 262, tools: [138, 820, 600] },
-    mobile: { head: [60, 160], grid: [60, 690, 960, 1], cellH: 168, tools: [60, 1720, 960] },
+    desktop: { head: [138, 190], grid: [860, 190, 922, 2], cellH: 262, tools: [138, 820, 600], mouse: [455, 150, 330] },
+    mobile: { head: [60, 160], grid: [60, 690, 960, 1], cellH: 168, tools: [60, 1720, 960], mouse: [600, 110, 330] },
   },
   items: [
     { en: 'BRANDING', he: 'מיתוג וקריאייטיב', line: 'זהות חזותית שזוכרים, מהרעיון ועד השפה המלאה.', chips: ['לוגו', 'זהות חזותית', 'ארט', 'קריאייטיב'] },
@@ -211,9 +214,9 @@ export const SKILLS = {
 
 /* ---------------------------------------------------------------- 07 */
 export const CONTACT = {
-  id: 'contact', index: '07', label: 'SO LET’S TALK', bg: '#F1F1F7',
+  id: 'contact', index: '07', label: 'SO LET’S TALK', bg: '#0838DE',
   layouts: { mobile: { crop: PORTRAIT, groups: {
-    head: [540 - 960 * 0.82, 190, 0.82], form: [540 - 960 * 1.75, -260, 1.75],
+    head: [470 - 960 * 0.72, 220, 0.72], form: [540 - 960 * 1.75, -260, 1.75],
   } } },
   crop: { desktop: FULL },
   // everything is centred on the page (cx); y = top of each line
@@ -224,7 +227,8 @@ export const CONTACT = {
     { text: 'TALK', y: 186, size: 250, ls: -12 },
   ],
   // the handset rests on the top-right of TALK, the smile hangs under it
-  phone: { src: 'assets/scene/phone.png', dx: 300, y: 124, w: 300 },
+  // the glossy handset stands beside TALK, ringing
+  phone: { src: 'assets/scene/phone2.webp', dx: 26, y: 96, w: 250 },
   smile: { dx: 130, y: 440, w: 150 },
   form: {
     y: 562, w: 900, mobileW: 560,

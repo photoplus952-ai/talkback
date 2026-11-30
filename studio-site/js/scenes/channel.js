@@ -3,6 +3,8 @@
  * A screen of its own on cobalt, like a broadcast: an ON AIR light that
  * pulses, a huge white title, and the Channel 14 works switching on like a
  * TV screen (a bright line that opens into the picture). Click = large view.
+ * So it is clear at once that this is Channel 14, the title is CHANNEL over a
+ * huge 14, and a megaphone next to it sends out sound waves.
  */
 import { headline, copy, tagline, badge, el } from '../core/text.js';
 import { srHeading, follower } from './common.js';
@@ -22,6 +24,11 @@ export function createChannel(stage, cfg) {
   const words = cfg.title.map((t) => headline(gHead, t));
   const tag = tagline(gHead, cfg.tagline);
   const c = copy(gHead, cfg.copy);
+
+  const M = cfg.megaphone;
+  const mega = el('div', 'ch-mega', gHead, { left: `${M.x}px`, top: `${M.y}px`, width: `${M.w}px`, height: `${M.w * 1002 / 1115}px` });
+  mega.innerHTML = '<i class="ch-wave"></i><i class="ch-wave"></i><i class="ch-wave"></i><div class="ch-mega-in"><img src="assets/scene/megaphone.webp" alt="מגפון כחול"></div>';
+  const megaIn = mega.querySelector('.ch-mega-in');
 
   const cards = cfg.items.map((it, i) => {
     const t = el('button', 'tv', gWorks, { left: `${it.x}px`, top: `${it.y}px`, width: `${it.w}px`, height: `${it.w / it.ar}px`, rotate: `${it.rot}deg` });
@@ -56,9 +63,12 @@ export function createChannel(stage, cfg) {
         .fromTo(t.querySelector('.tv-flash'), { opacity: 1 }, { opacity: 0, duration: 1.6, ease: 'power2.out' }, at + 1.2);
     });
 
+    // the 14 draws in, the megaphone swings in and starts calling
+    tl.fromTo(mega, { x: -200, rotate: -25, opacity: 0 }, { x: 0, rotate: 0, opacity: 1, duration: 2, ease: 'back.out(1.6)' }, b0 + 1.4);
+
     const [f0] = T.tcs;
     tl.to(cards, { y: -60, opacity: 0, duration: 2, stagger: 0.2, ease: 'power2.in' }, f0)
-      .to([...words.map((w) => w.root), tag.root, tag.line, c.root, b.root, b.num, live], { opacity: 0, y: -30, duration: 2, ease: 'power2.in' }, f0)
+      .to([...words.map((w) => w.root), tag.root, tag.line, c.root, b.root, b.num, live, mega], { opacity: 0, y: -30, duration: 2, ease: 'power2.in' }, f0)
       .to(s.section, { autoAlpha: 0, duration: 1.6 }, f0 + 2);
   }
 

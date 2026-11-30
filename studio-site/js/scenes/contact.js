@@ -26,9 +26,9 @@ export function createContact(stage, cfg) {
   const smile = el('div', 'smile', gHead, { top: `${S.y}px`, width: `${S.w}px`, height: `${S.w * 174 / 245}px` });
   smile.innerHTML = '<img src="assets/scene/smile.png" alt="">';
   const Ph = cfg.phone;
-  const phone = el('div', 'phone', gHead, { top: `${Ph.y}px`, width: `${Ph.w}px`, height: `${Ph.w * 456 / 694}px` });
-  phone.innerHTML = '<div class="float"><img src="assets/scene/phone.png" alt="שפופרת טלפון כחולה"></div>';
-  const float = phone.firstChild; const handset = float.firstChild;
+  const phone = el('div', 'phone', gHead, { top: `${Ph.y}px`, width: `${Ph.w}px`, height: `${Ph.w * 1108 / 889}px` });
+  phone.innerHTML = `<i class="ring-wave"></i><i class="ring-wave"></i><div class="float"><img src="${Ph.src}" alt="שפופרת טלפון כחולה"></div>`;
+  const float = phone.querySelector('.float'); const handset = float.firstChild;
 
   // ---- the form ----
   const F = cfg.form;
@@ -70,7 +70,7 @@ export function createContact(stage, cfg) {
       const tr = CX + talk.offsetWidth / 2;
       const bw = b.root.offsetWidth + 14 + b.num.offsetWidth;
       b.root.style.left = `${CX - bw / 2}px`; b.num.style.left = `${CX - bw / 2 + b.root.offsetWidth + 14}px`;
-      phone.style.left = `${tr - Ph.w + Ph.dx}px`;
+      phone.style.left = `${tr + Ph.dx}px`;
       smile.style.left = `${tr - S.dx - S.w / 2}px`;
     },
   };
