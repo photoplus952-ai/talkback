@@ -164,7 +164,7 @@ export const CHANNEL = {
   badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
   tagline: 'ON AIR',
   // the channel's logo (top right) once the file is provided, e.g. 'assets/works/ch14-logo.png'
-  logo: 'assets/scene/ch14-logo.png', badgeLogo: 'assets/scene/ch14-badge-white.png',
+  logo: 'assets/scene/ch14-logo.png', badgeLogo: 'assets/scene/ch14-badge-white.png', badgeLogoColor: 'assets/scene/ch14-badge.png',
   word: 'CHANNEL 14',
   name: 'CHANNEL 14',
   cat: 'עכשיו 14 · גרפיקה לשידור ולמסכי האולפן',
@@ -178,6 +178,7 @@ export const CHANNEL = {
   // the Channel 14 page: the studio as its opening picture, then every work
   hero: { src: 'assets/works/ch14-studio-wide.webp', ar: 1.777, cap: 'גרפיקה למסכי האולפן' },
   tv: 'assets/works/ch14-tv.webp',
+  intro: 'גרפיקה שרצה כל יום על המסך: כרטיסי ציטוט, גרפיקה לשידור החי ותוכן למסכי האולפן של עכשיו 14.',
   all: [
     { src: 'assets/works/ch14-screen-pilber.webp', ar: 1.443, cap: 'גרפיקה בשידור' },
     { src: 'assets/works/ch14-studio-onefamily.webp', ar: 0.563, cap: 'גרפיקה למסכי האולפן · OneFamily' },
