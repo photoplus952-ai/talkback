@@ -177,6 +177,7 @@ export const CHANNEL = {
   ],
   // the Channel 14 page: the studio as its opening picture, then every work
   hero: { src: 'assets/works/ch14-studio-wide.webp', ar: 1.777, cap: 'גרפיקה למסכי האולפן' },
+  tv: 'assets/works/ch14-tv.webp',
   all: [
     { src: 'assets/works/ch14-screen-pilber.webp', ar: 1.443, cap: 'גרפיקה בשידור' },
     { src: 'assets/works/ch14-studio-onefamily.webp', ar: 0.563, cap: 'גרפיקה למסכי האולפן · OneFamily' },

@@ -20,11 +20,11 @@ function build(cfg) {
   const list = works.map((it) => ({ name: 'CHANNEL 14', cat: it.cap, items: [it] }));
   panel.innerHTML = `
     <div class="c14-top"><span class="c14-live"><i></i>ON AIR</span><span class="c14-count" dir="rtl">${works.length} עבודות</span><button class="c14-close" type="button" aria-label="סגירה">↑</button></div>
-    <button class="c14-hero" type="button" aria-label="${cfg.hero.cap}. פתיחה בגדול"><img src="${cfg.hero.src}" alt=""><span class="c14-shade"></span>
-      <span class="c14-head"><span class="c14-big" aria-hidden="true"><span>CHANNEL 14</span><span>CHANNEL 14</span><span>CHANNEL 14</span></span>
-      <span class="c14-sub" dir="rtl" lang="he">${cfg.subtitle}</span></span></button>
+    <div class="c14-hero"><span class="c14-head"><span class="c14-big" aria-hidden="true"><span>CHANNEL 14</span><span>CHANNEL 14</span><span>CHANNEL 14</span></span>
+      <span class="c14-sub" dir="rtl" lang="he">${cfg.subtitle}</span></span>
+      <button class="c14-tv" type="button" aria-label="כרטיס ציטוט על מסך. פתיחה בגדול"><img src="${cfg.tv}" alt="מסך טלוויזיה עם גרפיקה של ערוץ 14"></button></div>
     <div class="c14-grid"></div>`;
-  panel.querySelector('.c14-hero').addEventListener('click', () => openProject(list, 0));
+  panel.querySelector('.c14-tv').addEventListener('click', () => openProject(list, works.findIndex((w) => w.src.includes('trump'))));
   const grid = panel.querySelector('.c14-grid');
   cfg.all.forEach((it, i) => {
     const b = el('button', 'c14-it', grid); b.type = 'button'; b.style.setProperty('--ar', it.ar);
@@ -45,7 +45,7 @@ export function openCh14() {
   panel.hidden = false; document.documentElement.classList.add('spot-open');
   gsap.fromTo(panel, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.inOut' });
   gsap.fromTo(panel.querySelectorAll('.c14-big span'), { yPercent: -60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', delay: 0.35 });
-  gsap.fromTo(panel.querySelector('.c14-hero img'), { scale: 1.12 }, { scale: 1, duration: 1.6, ease: 'power3.out' });
+  gsap.fromTo(panel.querySelector('.c14-tv'), { x: 160, rotate: 6, opacity: 0 }, { x: 0, rotate: 0, opacity: 1, duration: 1.2, ease: 'power3.out', delay: 0.4 });
   gsap.fromTo(panel.querySelectorAll('.c14-it, .c14-sub'), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', delay: 0.5 });
   panel.querySelector('.c14-close').focus();
 }

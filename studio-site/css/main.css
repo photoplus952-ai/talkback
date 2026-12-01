@@ -533,3 +533,18 @@ html.spot-open .c14-tab { visibility: hidden; }
 .c14-it:hover .lb, .c14-it:focus-visible .lb { opacity: 1; transform: none; }
 .c14-it:focus-visible, .c14-hero:focus-visible { box-shadow: 0 0 0 4px #fff; outline: none; }
 @media (hover: none) { .c14-it .lb { opacity: 1; transform: none; } }
+
+/* Channel 14 page hero: the title beside a TV mock-up (no photo behind) */
+.c14-hero { display: flex; align-items: center; gap: clamp(10px, 2vw, 40px); height: auto !important; min-height: clamp(280px, 56vh, 600px); padding: clamp(18px, 3vw, 48px) !important;
+  cursor: default !important; background: radial-gradient(90% 120% at 80% 40%, #2a4fd8 0%, #0c2a9c 55%, #0a1f78 100%) !important; }
+.c14-hero .c14-head { position: relative !important; inset: auto !important; flex: 1 1 52%; min-width: 0; }
+.c14-tv { flex: 1 1 48%; min-width: 0; padding: 0; border: 0; background: none; cursor: zoom-in; filter: drop-shadow(0 40px 40px rgba(0,0,30,.55)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.c14-tv img { display: block; width: 100%; height: auto; max-height: 52vh; object-fit: contain; }
+.c14-tv:hover, .c14-tv:focus-visible { transform: translateY(-8px) rotate(-1deg); outline: none; }
+.c14-hero .c14-big { font-size: clamp(40px, 6.4vw, 128px) !important; }
+@media (max-width: 759px) { .c14-hero { flex-direction: column; align-items: stretch; } .c14-tv img { max-height: 34vh; margin: 0 auto; } }
+.c14-hero { direction: ltr; overflow: visible !important; }
+.c14-tv { flex: 0 0 auto; height: clamp(240px, 50vh, 540px); display: flex; justify-content: flex-end; }
+.c14-tv img { height: 100%; width: auto; max-height: none; }
+@media (max-width: 759px) { .c14-tv { height: 30vh; justify-content: center; order: -1; } }
+.c14-hero .c14-tv img { position: static; inset: auto; object-fit: contain; }
