@@ -20,9 +20,12 @@ function build(cfg) {
   const list = works.map((it) => ({ name: 'CHANNEL 14', cat: it.cap, items: [it] }));
   panel.innerHTML = `
     <div class="c14-top"><span class="c14-live"><i></i>ON AIR</span><span class="c14-count" dir="rtl">${works.length} עבודות</span><button class="c14-close" type="button" aria-label="סגירה">↑</button></div>
-    <div class="c14-hero"><span class="c14-head"><span class="c14-big" aria-hidden="true"><span>CHANNEL 14</span><span>CHANNEL 14</span><span>CHANNEL 14</span></span>
-      <span class="c14-sub" dir="rtl" lang="he">${cfg.subtitle}</span></span>
-      <button class="c14-tv" type="button" aria-label="כרטיס ציטוט על מסך. פתיחה בגדול"><img src="${cfg.tv}" alt="מסך טלוויזיה עם גרפיקה של ערוץ 14"></button></div>
+    <div class="c14-hero">
+      <span class="c14-echo" aria-hidden="true"><span>CHANNEL 14</span><span>CHANNEL 14</span><span>CHANNEL 14</span></span>
+      <img class="c14-mark" src="${cfg.logo}" alt="עכשיו 14">
+      <button class="c14-tv" type="button" aria-label="כרטיס ציטוט על מסך. פתיחה בגדול"><img src="${cfg.tv}" alt="מסך טלוויזיה עם גרפיקה של ערוץ 14"></button>
+      <span class="c14-cap"><b>CHANNEL 14</b><span class="c14-sub" dir="rtl" lang="he">${cfg.subtitle}</span></span>
+      <i class="c14-stripe" aria-hidden="true"></i></div>
     <div class="c14-grid"></div>`;
   panel.querySelector('.c14-tv').addEventListener('click', () => openProject(list, works.findIndex((w) => w.src.includes('trump'))));
   const grid = panel.querySelector('.c14-grid');
@@ -44,9 +47,10 @@ export function openCh14() {
   if (!panel) build(cfgRef);
   panel.hidden = false; document.documentElement.classList.add('spot-open');
   gsap.fromTo(panel, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.inOut' });
-  gsap.fromTo(panel.querySelectorAll('.c14-big span'), { yPercent: -60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', delay: 0.35 });
-  gsap.fromTo(panel.querySelector('.c14-tv'), { x: 160, rotate: 6, opacity: 0 }, { x: 0, rotate: 0, opacity: 1, duration: 1.2, ease: 'power3.out', delay: 0.4 });
-  gsap.fromTo(panel.querySelectorAll('.c14-it, .c14-sub'), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', delay: 0.5 });
+  gsap.fromTo(panel.querySelectorAll('.c14-echo span'), { yPercent: -60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', delay: 0.35 });
+  gsap.fromTo(panel.querySelector('.c14-tv'), { y: 80, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1.2, ease: 'power3.out', delay: 0.45 });
+  gsap.fromTo(panel.querySelector('.c14-stripe'), { scaleX: 0 }, { scaleX: 1, transformOrigin: '100% 50%', duration: 1, ease: 'expo.inOut', delay: 0.3 });
+  gsap.fromTo(panel.querySelectorAll('.c14-it, .c14-cap, .c14-mark'), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: 'power3.out', delay: 0.5 });
   panel.querySelector('.c14-close').focus();
 }
 

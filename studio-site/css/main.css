@@ -557,3 +557,36 @@ html.spot-open .c14-tab { visibility: hidden; }
 .c14-hero .c14-tv { margin-left: -7%; }
 @media (max-width: 759px) { .c14-hero .c14-head { flex: none !important; } }
 .c14-hero .c14-tv { margin-left: -2.5%; }
+
+/* ===== Channel 14 page hero, final: name behind, TV in front, studio floor, broadcast stripe ===== */
+.c14 .c14-hero { position: relative !important; display: block !important; direction: ltr; height: clamp(420px, 74vh, 760px) !important; min-height: 0 !important;
+  padding: 0 !important; border-radius: 22px; overflow: hidden !important; cursor: default !important;
+  background: radial-gradient(70% 60% at 50% 42%, #2c55d6 0%, #13339f 38%, #0a1f6e 70%, #061447 100%) !important; }
+.c14 .c14-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(6,20,71,0), rgba(6,20,71,.85)); }
+.c14-echo { position: absolute; left: 0; right: 0; top: 7%; text-align: center; font-family: 'Archivo Black Fixed', 'Archivo Black', sans-serif;
+  font-size: clamp(56px, 13vw, 250px); line-height: .82; letter-spacing: -.045em; white-space: nowrap; pointer-events: none; }
+.c14-echo span { display: block; }
+.c14-echo span:nth-child(1) { color: rgba(255,255,255,.92); } .c14-echo span:nth-child(2) { color: rgba(255,255,255,.26); } .c14-echo span:nth-child(3) { color: rgba(255,255,255,.1); }
+.c14 .c14-hero .c14-tv { position: absolute; left: 50%; bottom: 13%; height: 62%; width: auto; margin: 0 !important; transform: translateX(-50%); z-index: 2;
+  display: block; filter: drop-shadow(0 40px 40px rgba(0,0,30,.6)); -webkit-box-reflect: below 2px linear-gradient(transparent 78%, rgba(255,255,255,.22)); }
+.c14 .c14-hero .c14-tv img { position: static; height: 100%; width: auto; max-height: none; }
+.c14 .c14-hero .c14-tv:hover, .c14 .c14-hero .c14-tv:focus-visible { transform: translateX(-50%) translateY(-8px); }
+.c14-mark { position: absolute; right: clamp(18px, 2.6vw, 44px); top: clamp(16px, 2.6vw, 40px); width: clamp(120px, 13vw, 220px); height: auto; z-index: 3; }
+.c14-cap { position: absolute; left: clamp(18px, 2.6vw, 44px); bottom: clamp(26px, 4.4vh, 48px); z-index: 3; display: flex; flex-direction: column; gap: 6px; color: #fff; }
+.c14-cap b { font: 400 clamp(18px, 1.6vw, 28px)/1 'Archivo Black Fixed', 'Archivo Black', sans-serif; letter-spacing: -.5px; }
+.c14-cap .c14-sub { margin: 0 !important; text-align: left !important; font-size: clamp(14px, 1.2vw, 20px) !important; color: #DCE3FF; }
+.c14-stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; z-index: 3; background: linear-gradient(#fff 0 3px, #E30A13 3px 100%); }
+@media (max-width: 759px) {
+  .c14 .c14-hero { height: 70vh !important; }
+  .c14-echo { top: 16%; font-size: 17vw; }
+  .c14 .c14-hero .c14-tv { height: 44%; bottom: 20%; }
+  .c14-cap { right: 18px; }
+}
+.c14 .c14-hero .c14-mark { position: absolute !important; left: auto !important; right: clamp(18px, 2.6vw, 44px) !important; top: clamp(16px, 2.6vw, 40px) !important;
+  width: clamp(110px, 11vw, 190px) !important; height: auto !important; margin: 0 !important; }
+.c14 .c14-hero .c14-tv { left: 0 !important; right: 0 !important; margin: 0 auto !important; width: max-content !important; transform: none; }
+.c14 .c14-hero .c14-tv:hover, .c14 .c14-hero .c14-tv:focus-visible { transform: translateY(-8px); }
+.c14 .c14-echo { top: 15%; font-size: clamp(50px, 11.5vw, 230px); }
+.c14 .c14-hero .c14-mark { width: clamp(96px, 9vw, 160px) !important; }
+@media (max-width: 759px) { .c14 .c14-echo { top: 20%; font-size: 12.5vw; } }
