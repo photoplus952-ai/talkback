@@ -77,12 +77,12 @@ body { background: var(--bg); color: var(--ink); font-family: 'Rubik', system-ui
 
 /* ---------------- 04 selected works (one screen per project) ---------------- */
 #scene-more { background: #EEEEF8; z-index: 12; }
-.gw-tag { left: 250px; top: 102px; font: 500 22px 'Google Sans', sans-serif; letter-spacing: 14px; color: var(--ink); }
+.gw-tag { left: 250px; top: 102px; font: 500 22px 'Google Sans', sans-serif; letter-spacing: 7px; color: var(--ink); }
 .gw-box { left: 0; top: 0; width: 1920px; height: 1080px; }
 .gw-box > * { position: absolute; }
 .gw-mobile .gw-box { width: 1080px; height: 1920px; }
 .gw-ctrl { right: 140px; top: 78px; display: flex; align-items: center; gap: 18px; pointer-events: auto; z-index: 6; }
-.gw-count { font: 500 22px 'Google Sans', sans-serif; letter-spacing: 6px; color: var(--ink); min-width: 120px; text-align: center; }
+.gw-count { font: 500 22px 'Google Sans', sans-serif; letter-spacing: 3px; color: var(--ink); min-width: 120px; text-align: center; }
 .gw-btn { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--cobalt); background: rgba(238,238,248,.8); color: var(--cobalt); font: 400 28px/1 sans-serif; cursor: pointer;
   transition: background .25s, color .25s, transform .3s cubic-bezier(.2,.8,.2,1); }
 .gw-btn:hover, .gw-btn:focus-visible { background: var(--cobalt-bright); border-color: var(--cobalt-bright); color: #fff; outline: none; transform: scale(1.06); }
@@ -232,7 +232,7 @@ html.spot-open { overflow: hidden; }
 .kv-badge { position: absolute; left: 0; top: 26px; width: 40px; height: 40px; border-radius: 18%; background: var(--cobalt-bright); opacity: 0; transform: scale(.5) rotate(-45deg);
   transition: opacity .3s, transform .45s cubic-bezier(.2,.8,.2,1); }
 .kv-badge svg { width: 100%; height: 100%; display: block; }
-.kv-en { margin-left: auto; font: 500 16px 'Google Sans', sans-serif; letter-spacing: 5px; color: var(--ink); }
+.kv-en { margin-left: auto; font: 500 16px 'Google Sans', sans-serif; letter-spacing: 3px; color: var(--ink); }
 .kv-he { display: block; margin-top: 18px; font: 700 34px/1.2 'Google Sans', 'Rubik', sans-serif; text-align: right; }
 .kv-line { margin: 8px 0 0; font: 400 21px/1.45 'Google Sans', 'Rubik', sans-serif; color: var(--ink); text-align: right; }
 .kv-cell:hover .kv-rule::after, .kv-cell:focus-visible .kv-rule::after { transform: scaleX(1); }
@@ -244,7 +244,7 @@ html.spot-open { overflow: hidden; }
 .kv-mouse-in, .kv-mouse-in img { display: block; width: 100%; height: 100%; }
 .kv-click { position: absolute; left: 30%; top: 22%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 3px solid var(--cobalt-bright); opacity: 0; }
 .kv-tg { display: flex; flex-direction: column; gap: 8px; }
-.kv-tl { font: 500 15px 'Google Sans', sans-serif; letter-spacing: 5px; color: var(--ink); }
+.kv-tl { font: 500 15px 'Google Sans', sans-serif; letter-spacing: 3px; color: var(--ink); }
 .kv-tt { display: flex; flex-wrap: wrap; gap: 8px; }
 .kv-tt i { font: 500 17px 'Google Sans', 'Rubik', sans-serif; font-style: normal; color: var(--cobalt); border: 1.5px solid rgba(0,36,170,.3); border-radius: 999px; padding: 6px 14px; }
 .kv-mobile .kv-he { font-size: 44px; } .kv-mobile .kv-line { font-size: 30px; }
@@ -460,3 +460,51 @@ html.spot-open .c14-tab { visibility: hidden; }
 .c14-tab:hover, .c14-tab:focus-visible { transform: translateY(0) !important; background: #0024AA !important; }
 .c14-tab:hover .c14-tab-t, .c14-tab:focus-visible .c14-tab-t { color: #fff; }
 @media (max-width: 759px) { .c14-tab { width: 46px !important; height: 128px !important; right: 16px !important; gap: 10px !important; border-radius: 0 0 23px 23px !important; } .c14-tab img { width: 30px !important; height: 30px !important; } .c14-tab-t { font-size: 9px !important; letter-spacing: 3px !important; } }
+
+/* phones: Hebrew copy large enough to read */
+[data-layout='mobile'] .copy { font-size: 34px !important; line-height: 1.45 !important; }
+[data-layout='mobile'] .gw-tag { letter-spacing: 4px; }
+[data-layout='mobile'] .kv-he { font-size: 52px; } [data-layout='mobile'] .kv-line { font-size: 34px; } [data-layout='mobile'] .kv-n, [data-layout='mobile'] .kv-en { font-size: 26px; }
+
+/* ---------------- 07 let's talk: spotlight title, magnetic buttons, blue form band ---------------- */
+.kt-title { font: 400 250px/.86 'Archivo Black Fixed', 'Archivo Black', sans-serif; letter-spacing: -.045em; text-align: center; white-space: nowrap; color: #C8D2F4; pointer-events: none; }
+.kt-title span { display: inline-block; }
+.kt-spot { color: #0024AA; clip-path: circle(0px at 50% 50%); }
+.kt-phone { z-index: 3; pointer-events: none; filter: drop-shadow(0 30px 28px rgba(10,18,64,.3)); }
+.kt-phone img { width: 100%; height: 100%; display: block; }
+.kt-tiles { display: flex; gap: 28px; pointer-events: auto; z-index: 2; }
+.kt-tile { flex: 1; min-width: 0; padding: 30px 34px; border: 0; border-radius: 30px; background: #fff; color: #0024AA; cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 30px 50px -36px rgba(10,18,64,.5); transition: background .3s, color .3s; }
+.kt-tile .k { font: 500 18px 'Google Sans', sans-serif; letter-spacing: 3px; opacity: .65; }
+.kt-tile .v { font: 400 38px/1.05 'Archivo Black Fixed', 'Archivo Black', sans-serif; letter-spacing: -1px; overflow-wrap: anywhere; }
+.kt-tile .h { display: flex; justify-content: space-between; align-items: center; font: 500 21px 'Google Sans', 'Rubik', sans-serif; opacity: .8; }
+.kt-tile .h i { font-style: normal; font-size: 26px; transform: scaleX(-1); transition: transform .3s; }
+.kt-tile:hover, .kt-tile:focus-visible { background: #0838DE; color: #fff; outline: none; }
+.kt-tile:hover .h i { transform: scaleX(-1) translateX(6px); }
+.kt-band { left: -2000px; width: 5920px; height: 3000px; background: #0838DE; }
+.kt-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 22px 40px; pointer-events: auto; z-index: 2; color: #fff; }
+.kt-intro { flex-basis: 100%; font: 700 34px 'Google Sans', 'Rubik', sans-serif; text-align: right; margin-bottom: 8px; }
+.kt-field { position: relative; flex: 1; min-width: 0; display: block; padding-top: 30px; border-bottom: 2px solid rgba(255,255,255,.45); transition: border-color .3s; }
+.kt-field .lab { position: absolute; right: 0; top: 40px; font: 400 24px 'Google Sans', 'Rubik', sans-serif; color: #DCE3FF; pointer-events: none; transition: top .35s cubic-bezier(.2,.8,.2,1), font-size .35s; }
+.kt-field input { display: block; width: 100%; border: 0; background: none; padding: 8px 0 12px; font: 500 28px 'Google Sans', 'Rubik', sans-serif; color: #fff; caret-color: #fff; outline: none; direction: rtl; }
+.kt-field:focus-within, .kt-field.filled { border-color: #fff; }
+.kt-field:focus-within .lab, .kt-field.filled .lab { top: 0; font-size: 17px; }
+.kt-field.err { border-color: #FFB4A8; animation: shake .4s; }
+.kt-send { flex: none; display: flex; align-items: center; gap: 14px; height: 76px; padding: 0 40px; border: 0; border-radius: 999px; background: #fff; color: #0838DE;
+  font: 700 26px 'Rubik', sans-serif; cursor: pointer; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.kt-send:hover, .kt-send:focus-visible { transform: translateY(-3px) scale(1.03); outline: none; }
+.kt-send .cta-arrow svg path { stroke: #0838DE; }
+.kt-note { flex-basis: 100%; font: 500 24px 'Google Sans', 'Rubik', sans-serif; text-align: right; min-height: 30px; }
+.kt-form.sent .kt-field, .kt-form.sent .kt-send { opacity: .5; pointer-events: none; }
+.kt-mobile .kt-title { white-space: normal; text-align: left; line-height: .9; }
+.kt-mobile .kt-tiles { flex-direction: column; gap: 22px; }
+.kt-mobile .kt-tile .k { font-size: 24px; } .kt-mobile .kt-tile .v { font-size: 50px; } .kt-mobile .kt-tile .h { font-size: 28px; }
+.kt-mobile .kt-form { flex-direction: column; align-items: stretch; gap: 26px; }
+.kt-mobile .kt-intro { font-size: 44px; }
+.kt-mobile .kt-field .lab { font-size: 34px; top: 46px; } .kt-mobile .kt-field input { font-size: 38px; }
+.kt-mobile .kt-field:focus-within .lab, .kt-mobile .kt-field.filled .lab { font-size: 24px; }
+.kt-mobile .kt-send { align-self: flex-end; height: 100px; font-size: 34px; padding: 0 50px; }
+.kt-mobile .gw-tag { font-size: 26px; }
+.kt-tile .v { font-size: 32px; }
+/* phones, screen 02: the copy goes under the tagline so it never meets the title */
+[data-layout='mobile'] #scene-process .copy { font-size: 22px !important; transform: translateY(-6px); }

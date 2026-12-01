@@ -32,14 +32,14 @@ const P = (bx, by, X, Y, k) => [X - bx * k, Y - by * k, k];
 export const WELCOME = {
   id: 'welcome', index: '01', label: 'YOU’RE WELCOME', bg: '#F1F1F7', ref: 'tools/ref/new-01.png',
   layouts: { mobile: { crop: PORTRAIT, groups: {
-    head: P(185, 236, 70, 330, 1.6), title: P(150, 341, 70, 540, 0.71),
-    shades: P(1082, 313, 200, 930, 0.95), tag: P(199, 832, 90, 1480, 0.85),
+    head: P(156, 236, 70, 330, 1.6), title: P(150, 341, 70, 540, 0.71),
+    shades: P(1082, 313, 200, 930, 0.95), tag: P(150, 832, 70, 1400, 1.35),
   } } },
   crop: { desktop: FULL, mobile: [120, 240, 1790, 640] },
   badge: { x: 156, y: 236, size: 60, num: { x: 234, y: 248, size: 35 } },
   copy: {
     lines: ['שלום ואיזה כיף שבאתם!', 'כמה כותרות קצרות ואנחנו לגמרי שם.', 'מוכנים?'],
-    left: 395, top: 236, size: 20, lh: 29, weight: 500, color: COLORS.bright,
+    left: 150, top: 912, size: 22, lh: 32, weight: 500, color: COLORS.bright,
   },
   title: [
     { text: 'You’re', x: 150, y: 288, size: 278, ls: -21 },
@@ -48,7 +48,7 @@ export const WELCOME = {
   // the smile under the glasses (drawn as a line, so it can be "signed")
   // the smile: a crescent like the rotated ')' in Figma (filled shape)
   smile: { x: 1411, y: 640, w: 245, h: 174 },
-  tagline: { text: 'IT ALL STARTS HERE', under: 2, x: 150, y: 832, size: 35, w: 940, line: { y: 875, h: 4 } },
+  tagline: { text: 'IT ALL STARTS HERE', under: 2, x: 150, y: 832, size: 35, w: 640, line: { y: 875, h: 4 } },
   // the glasses at rest (centre, width) — see objects/glasses.js
   glasses: { x: 1494, y: 491, w: 824 },
 };
@@ -69,7 +69,7 @@ export const PROCESS = {
     { text: 'TO THE', x: 143, y: 511, size: 150, ls: -16 },
     { text: 'PROCESS', x: 146, y: 648, size: 149, ls: -7.4 },
   ],
-  tagline: { text: 'FROM STRATEGY TO EXECUTION', x: 145, y: 814, size: 24, w: 734, line: { y: 850, h: 3 } },
+  tagline: { text: 'FROM STRATEGY TO EXECUTION', x: 145, y: 814, size: 24, w: 560, line: { y: 850, h: 3 } },
   // desk photo layers: frame px = deskX + refX * deskScale (layers are in the old frame's px)
   desk: { x: 931, y: 197, scale: 0.919, refY0: 826 },
   swatchPivot: { x: 186, y: 1318 },
@@ -152,7 +152,7 @@ export const MORE = {
   ],
   strip: {
     desktop: { top: 340, h: 420, word: [150, 800], size: 250 },
-    mobile: { top: 640, h: 640, word: [300, 1400], size: 220 },
+    mobile: { top: 600, h: 820, word: [300, 1460], size: 220 },
   },
 };
 
@@ -214,22 +214,24 @@ export const CONTACT = {
   crop: { desktop: FULL },
   badge: { x: 138, y: 90, size: 41, num: { x: 191, y: 98, size: 24 } },
   tagline: 'GET IN TOUCH',
-  // left: the title with its echoes and the handset resting on it; right: the ways to reach + a short form
+  // top: the title (pale, a cobalt "spotlight" follows the pointer) and the handset;
+  // middle: three magnetic buttons; bottom: a cobalt band with the form in one row
   layout: {
-    desktop: { title: [130, 210, 200], phone: [700, 300, 250], right: [1000, 220, 782] },
-    mobile: { title: [60, 190, 190], phone: [700, 230, 240], right: [60, 1000, 960] },
+    desktop: { title: [0, 160, 1920, 250], phone: [1530, 90, 230], tiles: [138, 470, 1644, 230, 1], band: 770, form: [138, 840, 1644] },
+    mobile: { title: [60, 170, 960, 230], phone: [760, 130, 250], tiles: [60, 640, 960, 190, 0], band: 1300, form: [60, 1370, 960] },
   },
-  intro: 'יש לכם רעיון? בחרו איך נוח לכם לדבר.',
+  intro: 'השאירו פרטים ונחזור אליכם עוד היום',
   // placeholders until the real details are provided; a click copies the value
   details: [
-    { key: 'WHATSAPP', value: '055-663-8335' },
-    { key: 'EMAIL', value: 'nechama952@gmail.com' },
-    { key: 'INSTAGRAM', value: 'n.desighn.app' },
+    { key: 'WHATSAPP', value: '055-663-8335', he: 'שלחו הודעה' },
+    { key: 'EMAIL', value: 'nechama952@gmail.com', he: 'כתבו מייל' },
+    { key: 'INSTAGRAM', value: 'n.desighn.app', he: 'עקבו' },
   ],
   form: {
     fields: [
       { id: 'name', label: 'שם', type: 'text', autocomplete: 'name' },
       { id: 'reach', label: 'טלפון או אימייל', type: 'text', autocomplete: 'email' },
+      { id: 'msg', label: 'על מה נדבר?', type: 'text', autocomplete: 'off' },
     ],
     send: 'שליחה',
     sent: 'תודה! נחזור אליכם בקרוב.',
