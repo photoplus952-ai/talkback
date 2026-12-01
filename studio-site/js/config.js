@@ -167,13 +167,28 @@ export const CHANNEL = {
   logo: 'assets/scene/ch14-logo.png', badgeLogo: 'assets/scene/ch14-badge-white.png',
   word: 'CHANNEL 14',
   name: 'CHANNEL 14',
-  cat: 'עכשיו 14 · קורס עברית ומוצרי קידום',
+  cat: 'עכשיו 14 · גרפיקה לשידור ולמסכי האולפן',
   // the tab's own page (top-right tab on every screen)
-  subtitle: 'עיצוב לשידור ולדיגיטל · עכשיו 14',
+  subtitle: 'גרפיקה למסכי האולפן, לשידור ולדיגיטל · עכשיו 14',
+  // screen 05 shows these two large
   items: [
+    { src: 'assets/works/ch14-screen-pilber.webp', ar: 1.443, cap: 'גרפיקה בשידור' },
+    { src: 'assets/works/ch14-quote-trump.webp', ar: 1.713, cap: 'כרטיס ציטוט' },
+  ],
+  // the Channel 14 page: the studio as its opening picture, then every work
+  hero: { src: 'assets/works/ch14-studio-wide.webp', ar: 1.777, cap: 'גרפיקה למסכי האולפן' },
+  all: [
+    { src: 'assets/works/ch14-screen-pilber.webp', ar: 1.443, cap: 'גרפיקה בשידור' },
+    { src: 'assets/works/ch14-studio-onefamily.webp', ar: 0.563, cap: 'גרפיקה למסכי האולפן · OneFamily' },
+    { src: 'assets/works/ch14-screen-elections.webp', ar: 1.778, cap: 'גרפיקה בשידור · בחירות' },
+    { src: 'assets/works/ch14-quote-trump.webp', ar: 1.713, cap: 'כרטיס ציטוט' },
+    { src: 'assets/works/ch14-quote-ashkenazi.webp', ar: 0.799, cap: 'כרטיס ציטוט' },
+    { src: 'assets/works/ch14-quote-barrot.webp', ar: 1.778, cap: 'כרטיס ציטוט' },
+    { src: 'assets/works/ch14-quote-bengurion.webp', ar: 1.775, cap: 'כרטיס ציטוט' },
     { src: 'assets/works/w8.webp', ar: 1.106, cap: 'קורס עברית' },
     { src: 'assets/works/w9.webp', ar: 0.592, cap: 'מוצרי קידום' },
   ],
+
   stage: {
     desktop: { box: [440, 350, 1040, 520], name: { top: 150, size: 210 }, vertical: false },
     mobile: { box: [60, 540, 960, 960], name: { top: 300, size: 150 }, vertical: true },
