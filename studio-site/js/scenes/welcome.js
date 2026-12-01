@@ -16,6 +16,8 @@ export function createWelcome(stage, cfg) {
   const LG = (n) => stage.group(cfg.id, n, el('div', 'layout', art));
   const gHead = LG('head'); const gTitle = LG('title'); const gShades = LG('shades'); const gTag = LG('tag');
   const b = badge(gHead, cfg.badge, cfg.index);
+  // the copy sits at the top, right after the badge number, on the badge's top line
+  const c = copy(gHead, cfg.copy);
   const titleBox = el('div', 'depth', gTitle);
   const words = cfg.title.map((t) => headline(titleBox, t));
   const chars = words.flatMap((w) => w.chars);
@@ -25,7 +27,6 @@ export function createWelcome(stage, cfg) {
   const svg = el('div', 'smile', gShades, { left: `${S.x}px`, top: `${S.y}px`, width: `${S.w}px`, height: `${S.h}px` });
   svg.innerHTML = '<img src="assets/scene/smile.png" alt="">';
   const tag = tagline(gTag, cfg.tagline);
-  const c = copy(gTag, cfg.copy);
 
 
   function intro(tl) {

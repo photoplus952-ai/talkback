@@ -33,13 +33,13 @@ export const WELCOME = {
   id: 'welcome', index: '01', label: 'YOU’RE WELCOME', bg: '#F1F1F7', ref: 'tools/ref/new-01.png',
   layouts: { mobile: { crop: PORTRAIT, groups: {
     head: P(156, 236, 70, 330, 1.6), title: P(150, 341, 70, 540, 0.71),
-    shades: P(1082, 313, 200, 930, 0.95), tag: P(150, 832, 70, 1400, 1.35),
+    shades: P(1082, 313, 200, 930, 0.95), tag: P(150, 832, 70, 1440, 1.2),
   } } },
   crop: { desktop: FULL, mobile: [120, 240, 1790, 640] },
   badge: { x: 156, y: 236, size: 60, num: { x: 234, y: 248, size: 35 } },
   copy: {
     lines: ['שלום ואיזה כיף שבאתם!', 'כמה כותרות קצרות ואנחנו לגמרי שם.', 'מוכנים?'],
-    left: 150, top: 912, size: 22, lh: 32, weight: 500, color: COLORS.bright,
+    left: 316, top: 238, size: 20, lh: 29, weight: 500, color: COLORS.bright,
   },
   title: [
     { text: 'You’re', x: 150, y: 288, size: 278, ls: -21 },

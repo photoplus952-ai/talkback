@@ -508,3 +508,4 @@ html.spot-open .c14-tab { visibility: hidden; }
 .kt-tile .v { font-size: 32px; }
 /* phones, screen 02: the copy goes under the tagline so it never meets the title */
 [data-layout='mobile'] #scene-process .copy { font-size: 22px !important; transform: translateY(-6px); }
+[data-layout='mobile'] #scene-welcome .copy { font-size: 20px !important; }
