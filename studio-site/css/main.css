@@ -548,3 +548,12 @@ html.spot-open .c14-tab { visibility: hidden; }
 .c14-tv img { height: 100%; width: auto; max-height: none; }
 @media (max-width: 759px) { .c14-tv { height: 30vh; justify-content: center; order: -1; } }
 .c14-hero .c14-tv img { position: static; inset: auto; object-fit: contain; }
+/* title on the left, the TV on the right, overlapping the title a little */
+.c14-hero .c14-head { order: 0 !important; position: relative; z-index: 1; }
+.c14-hero .c14-tv { order: 1 !important; margin-left: -9%; position: relative; z-index: 2; height: clamp(260px, 54vh, 580px); }
+@media (max-width: 759px) { .c14-hero .c14-tv { order: 1 !important; margin: -40px 0 0 18%; height: 28vh; } }
+.c14-hero { justify-content: center; }
+.c14-hero .c14-head { flex: 0 1 auto !important; }
+.c14-hero .c14-tv { margin-left: -7%; }
+@media (max-width: 759px) { .c14-hero .c14-head { flex: none !important; } }
+.c14-hero .c14-tv { margin-left: -2.5%; }
